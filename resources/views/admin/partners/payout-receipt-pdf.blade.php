@@ -7,16 +7,21 @@
     @include('admin.components.pdf-styles', ['orientation' => 'portrait'])
 </head>
 <body>
+@php
+    $voucherFirm = $payout->firm ?? $payout->share?->firm ?? $partner->firm ?? null;
+    $hasCustomAuthBlock = true;
+@endphp
 @include('admin.components.pdf-action-bar', [
     'title' => 'Profit Payout Voucher #' . $payout->id,
     'orientation' => 'portrait',
+    'firm' => $voucherFirm,
     'backUrl' => route('partners.show', $partner->id)
 ])
 
 @include('admin.components.pdf-header', [
     'title' => 'Partner Profit Payout Voucher',
     'subtitle' => 'Profit Distribution Payment Acknowledgement',
-    'firm' => $payout->firm ?? $partner->firm ?? null,
+    'firm' => $voucherFirm,
     'docRef' => 'PPV-' . str_pad($payout->id, 5, '0', STR_PAD_LEFT),
     'hideState' => true,
     'hideOwner' => true,
@@ -83,11 +88,13 @@
 
 @include('admin.components.pdf-signature', [
     'leftRole' => 'Received By (' . $partner->name . ')',
-    'rightRole' => 'Authorized Signatory',
-    'firm' => $payout->firm ?? $partner->firm ?? null,
+    'rightRole' => 'Authorized Signatory / ' . ($voucherFirm?->firm_name ?? 'Authorized Firm'),
+    'firm' => $voucherFirm,
 ])
 
 @include('admin.components.pdf-footer', [
+    'firm' => $voucherFirm,
+    'skipSignature' => true,
     'hideFooterNote' => true,
     'hideFooterFirm' => true,
 ])

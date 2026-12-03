@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+@php
+    $statementFirm = $partner->firm ?? $partner->shares->first()?->firm ?? null;
+    $hasCustomAuthBlock = true;
+@endphp
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Partner Profit Statement - {{ $partner->name }} - Delawala Management</title>
+    <title>Partner Profit Statement - {{ $partner->name }}{{ $statementFirm?->firm_name ? ' - ' . $statementFirm->firm_name : '' }}</title>
     @include('admin.components.pdf-styles', ['orientation' => 'landscape'])
 </head>
 <body>
 @include('admin.components.pdf-action-bar', [
     'title' => 'Partner Profit Statement: ' . $partner->name,
     'orientation' => 'landscape',
+    'firm' => $statementFirm,
     'backUrl' => route('partners.show', $partner->id)
 ])
 
 @include('admin.components.pdf-header', [
     'title' => 'Partner Profit Share & Payout Statement',
     'subtitle' => ($partner->is_silent ? 'Confidential Partner Arrangement (Internal Admin Record)' : 'Partner Profit Distribution & Settlement Ledger'),
-    'firm' => $partner->firm ?? null,
+    'firm' => $statementFirm,
     'docRef' => 'PRT-' . str_pad($partner->id, 5, '0', STR_PAD_LEFT),
     'hideState' => true,
     'hideOwner' => true,
@@ -112,11 +117,13 @@
 
 @include('admin.components.pdf-signature', [
     'leftRole' => 'Partner Acknowledgement (' . $partner->name . ')',
-    'rightRole' => 'Authorized Signatory',
-    'firm' => $partner->firm ?? null,
+    'rightRole' => 'Authorized Signatory / ' . ($statementFirm?->firm_name ?? 'Authorized Firm'),
+    'firm' => $statementFirm,
 ])
 
 @include('admin.components.pdf-footer', [
+    'firm' => $statementFirm,
+    'skipSignature' => true,
     'hideFooterNote' => true,
     'hideFooterFirm' => true,
 ])

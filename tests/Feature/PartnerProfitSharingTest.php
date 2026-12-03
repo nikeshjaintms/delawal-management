@@ -824,4 +824,53 @@ class PartnerProfitSharingTest extends TestCase
             'amount'           => 0,
         ])->assertSessionHasErrors('amount');
     }
+
+    public function test_partner_pdfs_use_target_firm_branding_and_single_signature(): void
+    {
+        $this->actingAs($this->admin)->withSession(['login_type' => 'admin']);
+
+        $otherFirm = Firm::create([
+            'firm_name' => 'ESSA DEVELOPERS',
+            'status'    => 'active',
+        ]);
+
+        $partner = Partner::create([
+            'firm_id'   => $otherFirm->id,
+            'name'      => 'ZAFAR DELAWALA',
+            'is_silent' => false,
+            'status'    => 'active',
+        ]);
+
+        $share = PartnerShare::create([
+            'firm_id'          => $otherFirm->id,
+            'partner_id'       => $partner->id,
+            'scope_type'       => PartnerShare::SCOPE_FIRM,
+            'share_percentage' => 30,
+            'status'           => 'active',
+        ]);
+
+        $payout = PartnerPayout::create([
+            'firm_id'          => $otherFirm->id,
+            'partner_id'       => $partner->id,
+            'partner_share_id' => $share->id,
+            'payout_date'      => '2026-11-21',
+            'amount'           => 1000000,
+        ]);
+
+        $voucherResp = $this->get(route('partners.payouts.receipt-pdf', [$partner->id, $payout->id]))
+            ->assertOk()
+            ->assertSee('ESSA DEVELOPERS')
+            ->assertSee('Authorized Signatory / ESSA DEVELOPERS')
+            ->assertDontSee('Authorized Signatory / Delawala Test Firm');
+
+        $this->assertSame(1, substr_count($voucherResp->getContent(), 'delawala-signature-block'));
+
+        $statementResp = $this->get(route('partners.detail-pdf', $partner->id))
+            ->assertOk()
+            ->assertSee('ESSA DEVELOPERS')
+            ->assertSee('Authorized Signatory / ESSA DEVELOPERS')
+            ->assertDontSee('Authorized Signatory / Delawala Test Firm');
+
+        $this->assertSame(1, substr_count($statementResp->getContent(), 'delawala-signature-block'));
+    }
 }

@@ -574,7 +574,7 @@ class PartnerController extends Controller
             abort(404);
         }
 
-        $payout->load(['firm', 'partner', 'share.project', 'share.propertyMaster', 'share.property', 'paymentMode']);
+        $payout->load(['firm', 'partner.firm', 'share.firm', 'share.project', 'share.propertyMaster', 'share.property', 'paymentMode']);
         $metrics = $payout->share ? $this->profitService->calculateForShare($payout->share) : null;
 
         return view('admin.partners.payout-receipt-pdf', compact('partner', 'payout', 'metrics'));
