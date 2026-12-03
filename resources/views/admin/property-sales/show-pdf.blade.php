@@ -151,11 +151,14 @@
 </table>
 @endif
 
-@php $hasCustomAuthBlock = true; @endphp
+@php
+    $hasCustomAuthBlock = true;
+    $saleFirm = resolvePdfFirm(['sale' => $sale], $sale->firm ?? null);
+@endphp
 @include('admin.components.pdf-signature', [
     'leftRole' => 'Purchaser Signature',
-    'rightRole' => 'Authorized Signatory / ' . ($sale->firm->firm_name ?? getActiveFirmName()),
-    'firm' => $sale->firm ?: ($sale->property?->project?->firm)
+    'rightRole' => 'Authorized Signatory / ' . ($saleFirm?->firm_name ?? getActiveFirmName()),
+    'firm' => $saleFirm
 ])
 
 @include('admin.components.pdf-footer')

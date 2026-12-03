@@ -74,7 +74,7 @@
         </div>
         <div class="info-row">
             <span class="info-label">Disbursing Firm:</span>
-            <span class="info-val">{{ $expense->firm->firm_name ?? '—' }}</span>
+            <span class="info-val">{{ resolvePdfFirm(['expense' => $expense], $expense->firm ?? null)?->firm_name ?? '—' }}</span>
         </div>
         <div class="info-row">
             <span class="info-label">Payment Account:</span>
@@ -118,11 +118,14 @@
     <strong>Amount in Words:</strong> {{ numberToWordsIndian($expAmt) }}
 </div>
 
-@php $hasCustomAuthBlock = true; @endphp
+@php
+    $hasCustomAuthBlock = true;
+    $expenseFirm = resolvePdfFirm(['expense' => $expense], $expense->firm ?? null);
+@endphp
 @include('admin.components.pdf-signature', [
     'leftRole' => 'Receiver / Payee Signature',
-    'rightRole' => 'Authorized Signatory / ' . ($expense->firm->firm_name ?? getActiveFirmName()),
-    'firm' => $expense->firm ?: ($expense->project?->firm)
+    'rightRole' => 'Authorized Signatory / ' . ($expenseFirm?->firm_name ?? getActiveFirmName()),
+    'firm' => $expenseFirm
 ])
 
 @include('admin.components.pdf-footer')

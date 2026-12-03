@@ -39,7 +39,7 @@
         }
     }
 
-    $activeFirm = $invoice->firm ?? (session('firm_id') ? \App\Models\Firm::find(session('firm_id')) : \App\Models\Firm::first());
+    $activeFirm = resolvePdfFirm(['invoice' => $invoice ?? null], $invoice->firm ?? null);
     $firmDisplayName = $activeFirm->firm_name ?? '';
     $firmGstNo = !empty($activeFirm?->gst_no) ? $activeFirm->gst_no : null;
     $firmAddress = $activeFirm->address ?? '';
@@ -629,6 +629,7 @@
 @include('admin.components.pdf-action-bar', [
     'title' => $invHeading . ' #' . ($invoice->invoice_no ?? 'INV'),
     'orientation' => 'portrait',
+    'firm' => $activeFirm,
     'backUrl' => isset($invoice->id) ? route('invoices.show', $invoice->id) : route('invoices.index')
 ])
 

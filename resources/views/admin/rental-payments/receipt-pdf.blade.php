@@ -113,11 +113,14 @@
     <strong>Amount in Words:</strong> {{ numberToWordsIndian($pdAmt) }}
 </div>
 
-@php $hasCustomAuthBlock = true; @endphp
+@php
+    $hasCustomAuthBlock = true;
+    $receiptFirm = resolvePdfFirm(get_defined_vars(), $rentalPayment->firm ?? null);
+@endphp
 @include('admin.components.pdf-signature', [
     'leftRole' => 'Tenant Acknowledgment',
-    'rightRole' => 'Authorized Signatory & Stamp',
-    'firm' => $rentalPayment->rental?->firm ?: ($rentalPayment->rental?->property?->project?->firm)
+    'rightRole' => 'Authorized Signatory / ' . ($receiptFirm?->firm_name ?? getActiveFirmName()),
+    'firm' => $receiptFirm
 ])
 
 @include('admin.components.pdf-footer')

@@ -88,11 +88,14 @@
     </div>
 </div>
 
-@php $hasCustomAuthBlock = true; @endphp
+@php
+    $hasCustomAuthBlock = true;
+    $rntFirm = resolvePdfFirm(['rental' => $rental], $rental->firm ?? null);
+@endphp
 @include('admin.components.pdf-signature', [
     'leftRole' => 'Tenant Signature',
-    'rightRole' => 'Authorized Signatory / ' . ($rntFirm->firm_name ?? getActiveFirmName()),
-    'firm' => $rental->firm ?: ($rental->property?->project?->firm)
+    'rightRole' => 'Authorized Signatory / ' . ($rntFirm?->firm_name ?? getActiveFirmName()),
+    'firm' => $rntFirm
 ])
 
 @include('admin.components.pdf-footer')

@@ -3,7 +3,7 @@
     $docSubtitle    = $subtitle ?? null;
     $docDate        = $date ?? now()->format('d M Y, h:i A');
     $isBw           = $isBw ?? true;
-    $activeFirm     = getActiveFirm($firm ?? ($reportFirm ?? null));
+    $activeFirm     = resolvePdfFirm(get_defined_vars(), $firm ?? ($reportFirm ?? ($selectedFirm ?? null)));
     $projectName    = $projectName ?? null;
     $hideState      = $hideState ?? false;
     $hideOwner      = $hideOwner ?? false;

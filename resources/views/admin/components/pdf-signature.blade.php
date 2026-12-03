@@ -1,5 +1,5 @@
 @php
-    $activeFirm = getActiveFirm($firm ?? ($reportFirm ?? null));
+    $activeFirm = resolvePdfFirm(get_defined_vars(), $firm ?? ($reportFirm ?? ($selectedFirm ?? null)));
     $firmDisplayName = $activeFirm->firm_name ?? 'Authorized Firm';
     
     // Check specific signature passed in or fallback to firm digital signature

@@ -2,7 +2,7 @@
     $pageTitle = $title ?? ($pdfTitle ?? 'Document');
     $fileName = $fileName ?? (\Illuminate\Support\Str::slug($pageTitle) . '-' . date('Ymd-Hi'));
     $orientation = $orientation ?? 'portrait';
-    $barFirm = getActiveFirm($firm ?? ($reportFirm ?? null));
+    $barFirm = resolvePdfFirm(get_defined_vars(), $firm ?? ($reportFirm ?? ($selectedFirm ?? null)));
     $hasBarSig = $barFirm?->hasDigitalSignature() ?? false;
     $barSigUrl = $barFirm?->digital_signature_url;
     $barFirmName = $barFirm->firm_name ?? 'PDF Document';

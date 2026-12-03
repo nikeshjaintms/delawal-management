@@ -31,7 +31,7 @@
     </div>
     <div class="stat-box s-purple">
         <div class="s-label">Associated Firm</div>
-        <div class="s-value" style="font-size:12px;">{{ $customer->firm->firm_name ?? 'Delawala Management' }}</div>
+        <div class="s-value" style="font-size:12px;">{{ resolveFirmFromModel($customer)?->firm_name ?? getActiveFirmName() }}</div>
     </div>
     <div class="stat-box s-green">
         <div class="s-label">KYC Status</div>
@@ -53,7 +53,7 @@
         <div class="col-heading"><i class="fa-solid fa-location-dot"></i> Billing Address &amp; Registration</div>
         <div class="info-row"><span class="info-label">Full Address:</span><span class="info-val">{{ $customer->address ?: '—' }}</span></div>
         <div class="info-row"><span class="info-label">City:</span><span class="info-val">{{ $customer->city ?: 'Dahegam, Gujarat' }}</span></div>
-        <div class="info-row"><span class="info-label">Registered Firm:</span><span class="info-val">{{ $customer->firm->firm_name ?? 'Delawala Management' }}</span></div>
+        <div class="info-row"><span class="info-label">Registered Firm:</span><span class="info-val">{{ resolveFirmFromModel($customer)?->firm_name ?? getActiveFirmName() }}</span></div>
         <div class="info-row"><span class="info-label">Account Enrolled:</span><span class="info-val">{{ $customer->created_at ? $customer->created_at->format('d M Y') : '—' }}</span></div>
     </div>
 </div>

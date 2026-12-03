@@ -2,7 +2,7 @@
     $footerNote = $note ?? 'Confidential & Proprietary • Delawala Management ERP';
     $footerDate = $date ?? now()->format('d M Y, h:i A');
     $skipSignature = $skipSignature ?? false;
-    $activeFirm = getActiveFirm($firm ?? ($reportFirm ?? null));
+    $activeFirm = resolvePdfFirm(get_defined_vars(), $firm ?? ($reportFirm ?? ($selectedFirm ?? null)));
     $firmDisplayName = $activeFirm->firm_name ?? 'COMPANY';
     $firmCity = $activeFirm->city ?? 'Bharuch';
     $firmGst = !empty($activeFirm->gst_no) ? (' &bull; GSTIN: ' . $activeFirm->gst_no) : '';

@@ -1,0 +1,421 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Booking;
+use App\Models\Customer;
+use App\Models\Expense;
+use App\Models\Firm;
+use App\Models\Project;
+use App\Models\Property;
+use App\Models\PropertySale;
+use App\Models\Rental;
+use App\Models\RentalPayment;
+use App\Models\Role;
+use App\Models\User;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+use Tests\TestCase;
+
+class PdfFirmResolutionTest extends TestCase
+{
+    protected Firm $topFirm;
+    protected Firm $essaFirm;
+    protected User $admin;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->createMinimalSchema();
+
+        $adminRole = Role::create(['name' => 'Super Admin', 'description' => 'Admin']);
+
+        $this->topFirm = Firm::create([
+            'firm_name' => 'DELAWALA PROPERTIES',
+            'status'    => 'active',
+        ]);
+
+        $this->essaFirm = Firm::create([
+            'firm_name' => 'ESSA DEVELOPERS',
+            'status'    => 'active',
+        ]);
+
+        $this->admin = User::create([
+            'name'     => 'Admin User',
+            'email'    => 'admin@test.local',
+            'password' => bcrypt('secret'),
+            'role_id'  => $adminRole->id,
+            'firm_id'  => null,
+            'status'   => 'active',
+        ]);
+    }
+
+    private function createMinimalSchema(): void
+    {
+        Schema::create('roles', function (Blueprint $t) {
+            $t->id();
+            $t->string('name');
+            $t->string('role_name')->nullable();
+            $t->string('description')->nullable();
+            $t->timestamps();
+        });
+
+        Schema::create('permissions', function (Blueprint $t) {
+            $t->id();
+            $t->string('name')->nullable();
+            $t->string('key')->nullable();
+            $t->timestamps();
+        });
+
+        Schema::create('role_permissions', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedBigInteger('role_id');
+            $t->unsignedBigInteger('permission_id');
+            $t->timestamps();
+        });
+
+        Schema::create('firms', function (Blueprint $t) {
+            $t->id();
+            $t->string('firm_name');
+            $t->string('owner_name')->nullable();
+            $t->string('email')->nullable();
+            $t->string('mobile')->nullable();
+            $t->string('address')->nullable();
+            $t->string('city')->nullable();
+            $t->string('state')->nullable();
+            $t->string('pincode')->nullable();
+            $t->string('gst_no')->nullable();
+            $t->string('firm_logo')->nullable();
+            $t->string('digital_signature')->nullable();
+            $t->string('status')->default('active');
+            $t->timestamps();
+        });
+
+        Schema::create('users', function (Blueprint $t) {
+            $t->id();
+            $t->string('name');
+            $t->string('email')->unique();
+            $t->string('password');
+            $t->foreignId('role_id')->nullable();
+            $t->foreignId('firm_id')->nullable();
+            $t->string('role')->nullable();
+            $t->string('status')->default('active');
+            $t->timestamps();
+        });
+
+        Schema::create('projects', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('firm_id')->nullable();
+            $t->string('project_name');
+            $t->timestamps();
+        });
+
+        Schema::create('property_masters', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('firm_id')->nullable();
+            $t->string('property_name');
+            $t->timestamps();
+        });
+
+        Schema::create('properties', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('firm_id')->nullable();
+            $t->foreignId('project_id')->nullable();
+            $t->foreignId('property_master_id')->nullable();
+            $t->string('property_name');
+            $t->string('property_code')->nullable();
+            $t->timestamps();
+        });
+
+        Schema::create('customers', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('firm_id')->nullable();
+            $t->string('name');
+            $t->string('mobile')->nullable();
+            $t->string('status')->default('active');
+            $t->timestamps();
+        });
+
+        Schema::create('bookings', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('firm_id')->nullable();
+            $t->foreignId('property_id')->nullable();
+            $t->foreignId('customer_id')->nullable();
+            $t->string('booking_code')->nullable();
+            $t->date('booking_date')->nullable();
+            $t->decimal('total_amount', 15, 2)->default(0);
+            $t->decimal('final_amount', 15, 2)->default(0);
+            $t->decimal('booking_amount', 15, 2)->default(0);
+            $t->decimal('remaining_amount', 15, 2)->default(0);
+            $t->string('status')->default('confirmed');
+            $t->string('payment_status')->default('pending');
+            $t->timestamps();
+        });
+
+        Schema::create('property_sales', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('firm_id')->nullable();
+            $t->foreignId('property_id')->nullable();
+            $t->foreignId('customer_id')->nullable();
+            $t->string('agreement_no')->nullable();
+            $t->date('sale_date')->nullable();
+            $t->decimal('sale_amount', 15, 2)->default(0);
+            $t->decimal('booking_amount', 15, 2)->default(0);
+            $t->decimal('remaining_amount', 15, 2)->default(0);
+            $t->string('sale_status')->default('sold');
+            $t->timestamps();
+        });
+
+        Schema::create('expenses', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('firm_id')->nullable();
+            $t->foreignId('project_id')->nullable();
+            $t->foreignId('property_id')->nullable();
+            $t->date('expense_date')->nullable();
+            $t->string('expense_title')->nullable();
+            $t->decimal('amount', 15, 2)->default(0);
+            $t->string('approval_status')->default('Approved');
+            $t->timestamps();
+        });
+
+        Schema::create('rentals', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('firm_id')->nullable();
+            $t->foreignId('property_id')->nullable();
+            $t->string('agreement_no')->nullable();
+            $t->decimal('rent_amount', 15, 2)->default(0);
+            $t->decimal('security_deposit', 15, 2)->default(0);
+            $t->string('rental_status')->default('active');
+            $t->timestamps();
+        });
+
+        Schema::create('rental_payments', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('firm_id')->nullable();
+            $t->foreignId('rental_id')->nullable();
+            $t->foreignId('property_id')->nullable();
+            $t->decimal('rent_amount', 15, 2)->default(0);
+            $t->decimal('maintenance_amount', 15, 2)->default(0);
+            $t->decimal('paid_amount', 15, 2)->default(0);
+            $t->decimal('pending_amount', 15, 2)->default(0);
+            $t->string('payment_mode')->nullable();
+            $t->string('payment_status')->default('paid');
+            $t->date('payment_date')->nullable();
+            $t->timestamps();
+        });
+
+        Schema::create('incomes', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('firm_id')->nullable();
+            $t->foreignId('property_id')->nullable();
+            $t->decimal('amount', 15, 2)->default(0);
+            $t->timestamps();
+        });
+
+        Schema::create('booking_property', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedBigInteger('booking_id');
+            $t->unsignedBigInteger('property_id');
+            $t->timestamps();
+        });
+
+        Schema::create('property_sale_property', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedBigInteger('property_sale_id');
+            $t->unsignedBigInteger('property_id');
+            $t->timestamps();
+        });
+
+        Schema::create('expense_property', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedBigInteger('expense_id');
+            $t->unsignedBigInteger('property_id');
+            $t->timestamps();
+        });
+
+        Schema::create('payments', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('firm_id')->nullable();
+            $t->foreignId('property_sale_id')->nullable();
+            $t->decimal('payment_amount', 15, 2)->default(0);
+            $t->date('payment_date')->nullable();
+            $t->string('payment_mode')->nullable();
+            $t->string('transaction_ref')->nullable();
+            $t->timestamps();
+        });
+
+        Schema::create('audit_logs', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedBigInteger('user_id')->nullable();
+            $t->string('user_name')->nullable();
+            $t->string('user_role')->nullable();
+            $t->string('module_name')->nullable();
+            $t->string('action_type')->nullable();
+            $t->text('description')->nullable();
+            $t->string('ip_address')->nullable();
+            $t->timestamps();
+        });
+    }
+
+    private function assertEssaRenderedThroughout(string $html): void
+    {
+        $this->assertStringContainsString('<span class="pdf-bar-badge">ESSA DEVELOPERS</span>', $html);
+        $this->assertStringContainsString('<div class="dph-company-name">ESSA DEVELOPERS</div>', $html);
+        $this->assertStringContainsString("formData.append('firm_id', '{$this->essaFirm->id}')", $html);
+        $this->assertStringContainsString('Authorized Signatory / ESSA DEVELOPERS', $html);
+        $this->assertSame(1, substr_count($html, 'delawala-signature-block'));
+        $this->assertStringNotContainsString('DELAWALA PROPERTIES', $html);
+    }
+
+    public function test_entity_pdfs_use_related_firm_even_when_top_firm_is_active_in_session(): void
+    {
+        // Create ESSA data without session firm contamination first
+        $essaProject = Project::create([
+            'firm_id'      => $this->essaFirm->id,
+            'project_name' => 'Essa Heights',
+        ]);
+
+        $essaProp = Property::create([
+            'firm_id'       => null,
+            'project_id'    => $essaProject->id,
+            'property_name' => 'Plot 101',
+        ]);
+
+        $essaCustomer = Customer::create([
+            'firm_id' => $this->essaFirm->id,
+            'name'    => 'Buyer One',
+        ]);
+
+        // 1. Booking with firm_id=null -> falls back through property->project->firm = ESSA DEVELOPERS
+        $booking = Booking::create([
+            'firm_id'        => null,
+            'property_id'    => $essaProp->id,
+            'customer_id'    => $essaCustomer->id,
+            'booking_code'   => 'BK-101',
+            'final_amount'   => 1000000,
+            'booking_amount' => 200000,
+        ]);
+        $booking->setRelation('firm', null);
+        $booking->setRelation('customer', $essaCustomer);
+        $booking->setRelation('property', $essaProp);
+        $essaProp->setRelation('project', $essaProject);
+        $essaProject->setRelation('firm', $this->essaFirm);
+
+        // Now activate DELAWALA PROPERTIES (top firm) in session & auth
+        $this->actingAs($this->admin)->withSession(['login_type' => 'admin', 'firm_id' => $this->topFirm->id]);
+
+        $bookingHtml = view('admin.bookings.show-pdf', ['booking' => $booking, 'commission' => null])->render();
+        $this->assertEssaRenderedThroughout($bookingHtml);
+
+        // 2. Expense with firm_id=null -> resolves via project->firm = ESSA DEVELOPERS
+        $expense = new Expense([
+            'firm_id'       => null,
+            'project_id'    => $essaProject->id,
+            'expense_title' => 'Cement Purchase',
+            'amount'        => 50000,
+        ]);
+        $expense->id = 1;
+        $expense->setRelation('project', $essaProject);
+        $expenseHtml = view('admin.expenses.show-pdf', compact('expense'))->render();
+        $this->assertEssaRenderedThroughout($expenseHtml);
+
+        // 3. Property Sale for ESSA DEVELOPERS
+        $sale = PropertySale::create([
+            'firm_id'     => $this->essaFirm->id,
+            'property_id' => $essaProp->id,
+            'customer_id' => $essaCustomer->id,
+            'sale_amount' => 1500000,
+        ]);
+        $sale->setRelation('firm', $this->essaFirm);
+        $sale->setRelation('customer', $essaCustomer);
+        $sale->setRelation('property', $essaProp);
+        $saleHtml = view('admin.property-sales.show-pdf', compact('sale'))->render();
+        $this->assertEssaRenderedThroughout($saleHtml);
+
+        // 4. Rental Agreement (previously broken undefined $rntFirm!)
+        $rental = Rental::create([
+            'firm_id'     => $this->essaFirm->id,
+            'property_id' => $essaProp->id,
+            'rent_amount' => 25000,
+        ]);
+        $rental->setRelation('firm', $this->essaFirm);
+        $rental->setRelation('property', $essaProp);
+        $rentalHtml = view('admin.rentals.show-pdf', compact('rental'))->render();
+        $this->assertEssaRenderedThroughout($rentalHtml);
+
+        // 5. Rental Payment Receipt (firm_id=null -> resolves via rental->firm, previously missing firm on bar/header/footer)
+        $rentalPayment = new RentalPayment([
+            'firm_id'     => null,
+            'rental_id'   => $rental->id,
+            'rent_amount' => 25000,
+            'paid_amount' => 25000,
+        ]);
+        $rentalPayment->id = 1;
+        $rentalPayment->setRelation('rental', $rental);
+        $receiptHtml = view('admin.rental-payments.receipt-pdf', compact('rentalPayment', 'rental'))->render();
+        $this->assertEssaRenderedThroughout($receiptHtml);
+    }
+
+    public function test_list_and_report_pdfs_resolve_from_filters_or_single_firm_rows(): void
+    {
+        $this->actingAs($this->admin)->withSession(['login_type' => 'admin', 'firm_id' => $this->topFirm->id]);
+
+        $essaBooking = Booking::create([
+            'firm_id'      => $this->essaFirm->id,
+            'booking_code' => 'BK-ESSA',
+            'final_amount' => 500000,
+        ]);
+        $essaBooking->setRelation('firm', $this->essaFirm);
+
+        // List view containing only ESSA DEVELOPERS bookings resolves ESSA DEVELOPERS automatically
+        $singleFirmListHtml = view('admin.bookings.pdf', [
+            'bookings' => collect([$essaBooking]),
+            'totalCount' => 1,
+        ])->render();
+        $this->assertStringContainsString('<span class="pdf-bar-badge">ESSA DEVELOPERS</span>', $singleFirmListHtml);
+        $this->assertStringContainsString('<div class="dph-company-name">ESSA DEVELOPERS</div>', $singleFirmListHtml);
+        $this->assertStringNotContainsString('DELAWALA PROPERTIES', $singleFirmListHtml);
+
+        // Mixed-firm list without firm_id filter falls back to session/active top firm (DELAWALA PROPERTIES)
+        $delawalaBooking = Booking::create([
+            'firm_id'      => $this->topFirm->id,
+            'booking_code' => 'BK-DEL',
+            'final_amount' => 400000,
+        ]);
+        $delawalaBooking->setRelation('firm', $this->topFirm);
+
+        $mixedListHtml = view('admin.bookings.pdf', [
+            'bookings' => collect([$essaBooking, $delawalaBooking]),
+            'totalCount' => 2,
+        ])->render();
+        $this->assertStringContainsString('<span class="pdf-bar-badge">DELAWALA PROPERTIES</span>', $mixedListHtml);
+        $this->assertStringContainsString('<div class="dph-company-name">DELAWALA PROPERTIES</div>', $mixedListHtml);
+
+        // Request ?firm_id=2 resolves ESSA DEVELOPERS for aggregate reports like profit-loss-pdf
+        request()->merge(['firm_id' => $this->essaFirm->id]);
+        $plHtml = view('admin.reports.profit-loss-pdf', [
+            'totalRevenue' => 0,
+            'totalCostOfSales' => 0,
+            'grossProfit' => 0,
+            'totalOperatingExpenses' => 0,
+            'netProfitLoss' => 0,
+            'propertySalesRevenue' => 0,
+            'rentalRevenue' => 0,
+            'otherIncome' => 0,
+            'propertyPurchaseCost' => 0,
+            'materialPurchaseCost' => 0,
+            'grossProfitMargin' => 0,
+            'brokerCommissions' => 0,
+            'operatingExpenses' => 0,
+            'loanEmiPaid' => 0,
+            'expenseByCategory' => [],
+        ])->render();
+        $this->assertStringContainsString('<span class="pdf-bar-badge">ESSA DEVELOPERS</span>', $plHtml);
+        $this->assertStringContainsString('<div class="dph-company-name">ESSA DEVELOPERS</div>', $plHtml);
+        $this->assertStringContainsString("formData.append('firm_id', '{$this->essaFirm->id}')", $plHtml);
+        $this->assertStringContainsString('<span>ESSA DEVELOPERS &bull;', $plHtml);
+        $this->assertSame(1, substr_count($plHtml, 'delawala-signature-block'));
+        $this->assertStringNotContainsString('DELAWALA PROPERTIES', $plHtml);
+    }
+}

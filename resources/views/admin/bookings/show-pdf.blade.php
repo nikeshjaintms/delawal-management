@@ -226,11 +226,14 @@ $otherBookings = \App\Models\Booking::where('customer_id', $booking->customer_id
         </tbody>
     </table>
 
-    @php $hasCustomAuthBlock = true; @endphp
+    @php
+        $hasCustomAuthBlock = true;
+        $bookingFirm = resolvePdfFirm(['booking' => $booking], $booking->firm ?? null);
+    @endphp
     @include('admin.components.pdf-signature', [
     'leftRole' => 'Customer Signature',
-    'rightRole' => 'Authorized Signatory / ' . ($booking->firm->firm_name ?? 'Delawala Infrastructure'),
-    'firm' => $booking->firm ?: ($booking->property?->project?->firm)
+    'rightRole' => 'Authorized Signatory / ' . ($bookingFirm?->firm_name ?? 'Authorized Firm'),
+    'firm' => $bookingFirm
     ])
 
     @include('admin.components.pdf-footer', [
