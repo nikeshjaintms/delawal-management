@@ -112,10 +112,13 @@
     @endif
 </table>
 
-@php $hasCustomAuthBlock = true; @endphp
+@php
+    $hasCustomAuthBlock = true;
+    $gstSalesFirmName = resolvePdfFirm(get_defined_vars())?->firm_name ?? getActiveFirmName();
+@endphp
 @include('admin.components.pdf-signature', [
     'leftRole' => 'GST Tax Accountant',
-    'rightRole' => 'Authorized Signatory / Delawala Management'
+    'rightRole' => 'Authorized Signatory / ' . $gstSalesFirmName
 ])
 
 @include('admin.components.pdf-footer', ['note' => 'Statutory GST Sales Statement • GSTR-1 Outward Supplies Ledger'])

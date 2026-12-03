@@ -260,6 +260,9 @@
     'rightRole' => 'Agri Business Head / Managing Partner'
 ])
 
-@include('admin.components.pdf-footer', ['note' => 'Agriculture Operations Statement • Compliant with Delawala Farm Accounting Systems'])
+@php
+    $agriPrintFirmName = resolvePdfFirm(get_defined_vars())?->firm_name ?? getActiveFirmName();
+@endphp
+@include('admin.components.pdf-footer', ['note' => 'Agriculture Operations Statement • ' . $agriPrintFirmName . ' Farm Accounting Systems'])
 </body>
 </html>

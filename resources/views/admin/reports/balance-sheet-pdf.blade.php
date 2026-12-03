@@ -214,10 +214,13 @@
     </ol>
 </div>
 
-@php $hasCustomAuthBlock = true; @endphp
+@php
+    $hasCustomAuthBlock = true;
+    $bsSigFirmName = resolvePdfFirm(get_defined_vars())?->firm_name ?? getActiveFirmName();
+@endphp
 @include('admin.components.pdf-signature', [
     'leftRole' => 'Chartered Accountant / Accounts Head',
-    'rightRole' => 'For Delawala Properties & Management (Authorized Signatory)'
+    'rightRole' => 'For ' . $bsSigFirmName . ' (Authorized Signatory)'
 ])
 
 @include('admin.components.pdf-footer', ['note' => 'Statutory Balance Sheet • Verified from General Ledgers & Books of Account'])

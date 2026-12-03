@@ -145,10 +145,13 @@
     @endif
 </table>
 
-@php $hasCustomAuthBlock = true; @endphp
+@php
+    $hasCustomAuthBlock = true;
+    $expRptFirmName = resolvePdfFirm(get_defined_vars())?->firm_name ?? getActiveFirmName();
+@endphp
 @include('admin.components.pdf-signature', [
     'leftRole' => 'Disbursing Cashier / Accountant',
-    'rightRole' => 'Approving Authority / Delawala Management'
+    'rightRole' => 'Approving Authority / ' . $expRptFirmName
 ])
 
 @include('admin.components.pdf-footer', ['note' => 'Official Expense Statement • Audited from Approved Accounting Vouchers'])

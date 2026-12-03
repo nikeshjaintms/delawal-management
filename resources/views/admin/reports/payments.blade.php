@@ -306,7 +306,7 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
 {{-- ── Print-only Header (hidden on screen) ── --}}
 <div class="print-header">
     <div class="ph-left">
-        <div class="ph-company">Delawala</div>
+        <div class="ph-company">{{ resolvePdfFirm(get_defined_vars())?->firm_name ?? getActiveFirmName() }}</div>
         <div class="ph-sub">Properties &amp; Management</div>
     </div>
     <div class="ph-right">

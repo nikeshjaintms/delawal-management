@@ -56,6 +56,14 @@ if (!function_exists('resolveFirmFromModel')) {
             if (!empty($entity['firm_id']) && is_numeric($entity['firm_id'])) {
                 return \App\Models\Firm::find($entity['firm_id']);
             }
+            foreach (['project', 'booking', 'propertySale', 'rental', 'property'] as $arrKey) {
+                if (!empty($entity[$arrKey])) {
+                    $found = resolveFirmFromModel($entity[$arrKey], $depth + 1);
+                    if ($found) {
+                        return $found;
+                    }
+                }
+            }
             return null;
         }
 
@@ -148,7 +156,9 @@ if (!function_exists('resolveFirmFromRequestScope')) {
                 }
             }
 
-            $projectId = request()->input('project_id') ?: ($filters['project_id'] ?? null);
+            $projectId = request()->input('project_id')
+                ?: (request()->input('filter_project')
+                ?: ($filters['project_id'] ?? ($filters['filter_project'] ?? null)));
             if (!empty($projectId) && is_numeric($projectId)) {
                 $f = resolveFirmFromModel(\App\Models\Project::with('firm')->find($projectId));
                 if ($f) {
@@ -156,7 +166,9 @@ if (!function_exists('resolveFirmFromRequestScope')) {
                 }
             }
 
-            $propertyId = request()->input('property_id') ?: ($filters['property_id'] ?? null);
+            $propertyId = request()->input('property_id')
+                ?: (request()->input('filter_property')
+                ?: ($filters['property_id'] ?? ($filters['filter_property'] ?? null)));
             if (!empty($propertyId) && is_numeric($propertyId)) {
                 $f = resolveFirmFromModel(\App\Models\Property::with(['firm', 'project.firm'])->find($propertyId));
                 if ($f) {
@@ -173,13 +185,15 @@ if (!function_exists('resolveFirmFromRequestScope')) {
             }
 
             foreach ([
-                'rental_id' => \App\Models\Rental::class,
-                'booking_id' => \App\Models\Booking::class,
-                'property_sale_id' => \App\Models\PropertySale::class,
-            ] as $param => $modelClass) {
-                $idVal = request()->input($param) ?: ($filters[$param] ?? null);
-                if (!empty($idVal) && is_numeric($idVal) && class_exists($modelClass)) {
-                    $f = resolveFirmFromModel($modelClass::find($idVal));
+                ['param' => 'rental_id', 'alt' => 'filter_rental', 'class' => \App\Models\Rental::class],
+                ['param' => 'booking_id', 'alt' => 'filter_booking', 'class' => \App\Models\Booking::class],
+                ['param' => 'property_sale_id', 'alt' => 'filter_sale', 'class' => \App\Models\PropertySale::class],
+            ] as $cfg) {
+                $idVal = request()->input($cfg['param'])
+                    ?: (request()->input($cfg['alt'])
+                    ?: ($filters[$cfg['param']] ?? ($filters[$cfg['alt']] ?? null)));
+                if (!empty($idVal) && is_numeric($idVal) && class_exists($cfg['class'])) {
+                    $f = resolveFirmFromModel($cfg['class']::find($idVal));
                     if ($f) {
                         return $f;
                     }
@@ -245,7 +259,7 @@ if (!function_exists('resolvePdfFirm')) {
             return $reqFirm;
         }
 
-        foreach (['bookings', 'sales', 'expenses', 'incomes', 'rentals', 'rentalPayments', 'commissions', 'brokers', 'contractors', 'customers', 'materials', 'projects', 'propertyMasters', 'sellers', 'tenants', 'vendors', 'invoices', 'purchaseOrders', 'loans', 'records'] as $listKey) {
+        foreach (['bookings', 'sales', 'expenses', 'incomes', 'rentals', 'rentalPayments', 'commissions', 'brokers', 'contractors', 'customers', 'materials', 'projects', 'propertyMasters', 'sellers', 'tenants', 'vendors', 'invoices', 'purchaseOrders', 'loans', 'notes', 'projectsData', 'records'] as $listKey) {
             $list = $viewData[$listKey] ?? null;
             if (!is_iterable($list)) {
                 continue;

@@ -138,10 +138,13 @@
     @endif
 </table>
 
-@php $hasCustomAuthBlock = true; @endphp
+@php
+    $hasCustomAuthBlock = true;
+    $payRptFirmName = resolvePdfFirm(get_defined_vars())?->firm_name ?? getActiveFirmName();
+@endphp
 @include('admin.components.pdf-signature', [
     'leftRole' => 'Cashier / Disbursing Officer',
-    'rightRole' => 'Accounts Manager / Delawala Management'
+    'rightRole' => 'Accounts Manager / ' . $payRptFirmName
 ])
 
 @include('admin.components.pdf-footer', ['note' => 'Official Cash & Bank Register • Audited from System Payment Vouchers'])

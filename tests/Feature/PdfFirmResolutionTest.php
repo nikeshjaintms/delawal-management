@@ -418,4 +418,131 @@ class PdfFirmResolutionTest extends TestCase
         $this->assertSame(1, substr_count($plHtml, 'delawala-signature-block'));
         $this->assertStringNotContainsString('DELAWALA PROPERTIES', $plHtml);
     }
+
+    public function test_reports_resolve_firm_from_filter_project_and_never_show_hardcoded_delawala_signatures(): void
+    {
+        $this->actingAs($this->admin)->withSession(['login_type' => 'admin', 'firm_id' => $this->topFirm->id]);
+
+        $essaProject = Project::create([
+            'firm_id'      => $this->essaFirm->id,
+            'project_name' => 'Essa Residency',
+        ]);
+
+        request()->replace(['filter_project' => $essaProject->id]);
+        $this->assertSame('ESSA DEVELOPERS', getActiveFirmName());
+
+        $bsHtml = view('admin.reports.balance-sheet-pdf', [
+            'asOnDate' => '2026-12-03',
+            'totalAssets' => 0,
+            'totalLiabilitiesEquity' => 0,
+            'cashInHandBank' => 0,
+            'accountsReceivable' => 0,
+            'rentalReceivable' => 0,
+            'unsoldPropertyStock' => 0,
+            'materialStockValue' => 0,
+            'agricultureAssets' => 0,
+            'fixedAssetsPropertyLand' => 0,
+            'outstandingLoans' => 0,
+            'accountsPayable' => 0,
+            'contractorPayables' => 0,
+            'landPurchasePayables' => 0,
+            'brokerCommissionPayables' => 0,
+            'customerAdvances' => 0,
+            'securityDeposits' => 0,
+            'netCapitalReserves' => 0,
+            'netProfitEarned' => 0,
+            'isBalanced' => true,
+        ])->render();
+        $this->assertStringContainsString('ESSA DEVELOPERS', $bsHtml);
+        $this->assertStringContainsString('For ESSA DEVELOPERS (Authorized Signatory)', $bsHtml);
+        $this->assertStringNotContainsString('Delawala Properties', $bsHtml);
+        $this->assertStringNotContainsString('DELAWALA PROPERTIES', $bsHtml);
+
+        $gstSalesHtml = view('admin.reports.gst-sales-pdf', [
+            'sales' => collect(),
+            'totalTaxable' => 0,
+            'totalCgst' => 0,
+            'totalSgst' => 0,
+            'totalIgst' => 0,
+            'totalGst' => 0,
+            'grandTotal' => 0,
+        ])->render();
+        $this->assertStringContainsString('Authorized Signatory / ESSA DEVELOPERS', $gstSalesHtml);
+        $this->assertStringNotContainsString('DELAWALA PROPERTIES', $gstSalesHtml);
+
+        $gstPurHtml = view('admin.reports.gst-purchase-pdf', [
+            'expenses' => collect(),
+            'totalTaxable' => 0,
+            'totalCgst' => 0,
+            'totalSgst' => 0,
+            'totalIgst' => 0,
+            'totalGst' => 0,
+            'grandTotal' => 0,
+        ])->render();
+        $this->assertStringContainsString('Authorized Signatory / ESSA DEVELOPERS', $gstPurHtml);
+        $this->assertStringNotContainsString('DELAWALA PROPERTIES', $gstPurHtml);
+
+        $payHtml = view('admin.reports.payments-pdf', [
+            'records' => collect(),
+            'paymentType' => 'all',
+            'totalReceived' => 0,
+            'totalPaid' => 0,
+            'netBalance' => 0,
+            'totalPending' => 0,
+            'totalTransactions' => 0,
+        ])->render();
+        $this->assertStringContainsString('Accounts Manager / ESSA DEVELOPERS', $payHtml);
+        $this->assertStringNotContainsString('DELAWALA PROPERTIES', $payHtml);
+
+        $expRptHtml = view('admin.expense-report.pdf', [
+            'expenses' => collect(),
+            'byCategory' => collect(),
+            'totalAmount' => 0,
+            'paidAmount' => 0,
+            'pendingAmount' => 0,
+        ])->render();
+        $this->assertStringContainsString('Approving Authority / ESSA DEVELOPERS', $expRptHtml);
+        $this->assertStringNotContainsString('DELAWALA PROPERTIES', $expRptHtml);
+
+        // Single-firm projectsData without query params resolves ESSA DEVELOPERS
+        request()->replace([]);
+        $essaProject->setRelation('firm', $this->essaFirm);
+        $projWiseHtml = view('admin.expenses.project-wise-pdf', [
+            'projectsData' => [[
+                'project' => $essaProject,
+                'expenses' => collect(),
+                'contractorPayments' => collect(),
+                'brokerCommissions' => collect(),
+                'landPayments' => collect(),
+                'totalCost' => 0,
+                'poCost' => 0,
+                'directCost' => 0,
+                'contractorCost' => 0,
+                'brokerCost' => 0,
+                'landCost' => 0,
+                'approvedCost' => 0,
+                'pendingCost' => 0,
+                'expensesCount' => 0,
+                'contractorsCount' => 0,
+                'brokersCount' => 0,
+                'landCount' => 0,
+            ]],
+            'unallocatedExpenses' => collect(),
+            'unallocatedContractorPayments' => collect(),
+            'unallocatedBrokerCommissions' => collect(),
+            'unallocatedLandPayments' => collect(),
+            'unallocatedTotal' => 0,
+            'grandTotal' => 0,
+            'grandPoTotal' => 0,
+            'grandDirectTotal' => 0,
+            'grandContractorTotal' => 0,
+            'grandBrokerTotal' => 0,
+            'grandLandTotal' => 0,
+            'grandApprovedTotal' => 0,
+            'grandPendingTotal' => 0,
+        ])->render();
+        $this->assertStringContainsString('<span class="pdf-bar-badge">ESSA DEVELOPERS</span>', $projWiseHtml);
+        $this->assertStringContainsString('<div class="dph-company-name">ESSA DEVELOPERS</div>', $projWiseHtml);
+        $this->assertStringNotContainsString('DELAWALA PROPERTIES', $projWiseHtml);
+    }
 }
