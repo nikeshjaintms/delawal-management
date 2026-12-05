@@ -123,4 +123,16 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | System Command Runner Secret Password
+    |--------------------------------------------------------------------------
+    |
+    | Admin users must supply this password before executing maintenance or
+    | testing commands from the System Commands web runner or CLI.
+    |
+    */
+
+    'system_command_password' => env('SYSTEM_COMMAND_PASSWORD'),
+
 ];

@@ -637,7 +637,7 @@ class ReportsController extends Controller
     private function getProfitLossData(Request $request)
     {
         $fromDate = $request->filled('from_date') ? $request->from_date : null;
-        $toDate = $request->filled('to_date') ? $request->to_date : null;
+        $toDate = $request->filled('to_date') ? $request->to_date : ($request->filled('as_on_date') ? $request->as_on_date : null);
         $projectId = $request->filled('filter_project') ? $request->filter_project : null;
 
         // ── 1. OPERATING REVENUE (TURNOVER) ──
@@ -968,21 +968,22 @@ class ReportsController extends Controller
         }
         $creditNotePayable = $cnQuery->when($asOnDate, fn($q) => $q->whereDate('credit_note_date', '<=', $asOnDate))->sum('credit_amount');
 
-        $totalLiabilities = $loanOutstanding + $unpaidExpenses + $creditNotePayable;
+        $totalLiabilities = $loanOutstanding + $unpaidExpenses + $creditNotePayable + $securityDeposits;
 
         // ── 3. EQUITY & NET CAPITAL ──
         $netWorth = $totalAssets - $totalLiabilities;
 
         $firms = Firm::where('status', 'active')->orderBy('firm_name')->get();
         $projects = $this->getAvailableProjects($request);
+        $pl = $this->getProfitLossData($request);
 
-        return view('admin.reports.balance-sheet', compact(
-            'cashReceived', 'rentalCashReceived', 'totalCashAndBank', 'receivables',
+        return view('admin.reports.balance-sheet', array_merge($pl, compact(
+            'cashReceived', 'rentalCashReceived', 'otherIncomeReceived', 'totalCashAndBank', 'receivables',
             'propertyValue', 'materialStockValue', 'securityDeposits', 'totalAssets',
             'loanOutstanding', 'unpaidExpenses', 'creditNotePayable',
             'loanTotal', 'loanPaid', 'totalLiabilities',
             'netWorth', 'firms', 'projects'
-        ));
+        )));
     }
 
     public function balanceSheetExportPdf(Request $request)
@@ -1107,7 +1108,7 @@ class ReportsController extends Controller
         }
         $creditNotePayable = $cnQuery->when($asOnDate, fn($q) => $q->whereDate('credit_note_date', '<=', $asOnDate))->sum('credit_amount');
 
-        $totalLiabilities = $loanOutstanding + $unpaidExpenses + $creditNotePayable;
+        $totalLiabilities = $loanOutstanding + $unpaidExpenses + $creditNotePayable + $securityDeposits;
         $netWorth = $totalAssets - $totalLiabilities;
 
         $filename = 'balance-sheet-' . ($asOnDate ?? date('Y-m-d')) . '.csv';
@@ -1128,6 +1129,7 @@ class ReportsController extends Controller
             fputcsv($h, ['Outstanding Loan Balance', 'Liability', number_format($loanOutstanding, 2)]);
             fputcsv($h, ['Unpaid / Pending Expenses', 'Liability', number_format($unpaidExpenses, 2)]);
             fputcsv($h, ['Credit Notes Payable', 'Liability', number_format($creditNotePayable, 2)]);
+            fputcsv($h, ['Tenant Security Deposits Held', 'Liability', number_format($securityDeposits, 2)]);
             fputcsv($h, ['TOTAL LIABILITIES', 'TOTAL', number_format($totalLiabilities, 2)]);
             fputcsv($h, ['']);
             fputcsv($h, ['NET WORTH (EQUITY)', 'NET', number_format($netWorth, 2)]);

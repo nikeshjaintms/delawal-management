@@ -153,11 +153,29 @@
             display: none !important;
         }
         .page-break {
-            page-break-before: always;
+            page-break-before: always !important;
+            break-before: page !important;
+            border: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }
-        tr, .stat-box, .grid-col, .grid-2, .finance-card, .info-box, .auth-block, .bw-box, table, .inv-col-box, .inv-bank-terms-grid {
+        tr, .stat-box, .grid-col, .grid-2, .finance-card, .info-box, .auth-block, .bw-box, .inv-col-box, .inv-bank-terms-grid {
             page-break-inside: avoid !important;
             break-inside: avoid !important;
+        }
+        table {
+            page-break-inside: auto !important;
+            break-inside: auto !important;
+        }
+        thead {
+            display: table-header-group !important;
+        }
+        tfoot {
+            display: table-row-group !important;
+        }
+        h1, h2, h3, .section-label, .ca-sheet-title {
+            page-break-after: avoid !important;
+            break-after: avoid !important;
         }
         .delawala-printable-area, .invoice-print-sheet, #delawala-printable-area {
             box-shadow: none !important;

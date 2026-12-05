@@ -7,6 +7,7 @@
     $projectName    = $projectName ?? null;
     $hideState      = $hideState ?? false;
     $hideOwner      = $hideOwner ?? false;
+    $skipWrapper    = $skipWrapper ?? false;
     
     $firmDisplayName = $activeFirm->firm_name ?? 'COMPANY';
     $firmGstNo       = !empty($activeFirm?->gst_no) ? $activeFirm->gst_no : null;
@@ -46,7 +47,9 @@
     }
 @endphp
 
+@if(!$skipWrapper)
 <div id="delawala-printable-area" class="delawala-printable-area">
+@endif
 <div class="delawala-pdf-header">
     <div class="dph-left">
         <div class="dph-logo-wrap">

@@ -1990,6 +1990,25 @@
         --text-muted:    #94A3B8;
         --border-color:  rgba(255, 255, 255, 0.12);
     }
+    /* Prevent double card border/background when .filter-bar sits inside a card wrapper */
+    .card-box .filter-bar,
+    .card .filter-bar,
+    .crud-box .filter-bar,
+    .section-card .filter-bar,
+    .form-card .filter-bar,
+    .rpt-box .filter-bar,
+    .table-card .filter-bar,
+    .table-container .filter-bar {
+        background: transparent !important;
+        background-color: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin-bottom: 0 !important;
+    }
     .card-box:hover, .card:hover, .stat-card:hover, .kpi-card:hover, .sum-card:hover, .section-card:hover, .summary-card:hover, .dash-welcome:hover {
         background: rgba(15, 23, 42, 0.68) !important;
         background-color: rgba(15, 23, 42, 0.68) !important;
@@ -3253,6 +3272,13 @@
                 <li class="submenu-item">
                     <a href="{{ route('backups.index') }}" class="submenu-link {{ str_starts_with($currentRoute ?? '', 'backups.') ? 'active' : '' }}">
                         <i class="fa-solid fa-database"></i><span>Backup Database</span>
+                    </a>
+                </li>
+                @endif
+                @if($authUser && $authUser->isAdmin())
+                <li class="submenu-item">
+                    <a href="{{ route('system-commands.index') }}" class="submenu-link {{ str_starts_with($currentRoute ?? '', 'system-commands.') ? 'active' : '' }}">
+                        <i class="fa-solid fa-terminal" style="color: #38BDF8;"></i><span>System Commands</span>
                     </a>
                 </li>
                 @endif

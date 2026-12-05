@@ -351,6 +351,10 @@ Route::middleware(['erp.auth', \App\Http\Middleware\AuditLogMiddleware::class])-
         Route::delete('partners/{partner}/payouts/{payout}', [PartnerController::class, 'destroyPayout'])->name('partners.payouts.destroy');
         Route::get('partners/{partner}/payouts/{payout}/pdf', [PartnerController::class, 'payoutReceiptPdf'])->name('partners.payouts.receipt-pdf');
         Route::resource('partners', PartnerController::class);
+
+        // ── System Commands Runner (Admin-Only + Password Protected) ─────
+        Route::get('system-commands', [\App\Http\Controllers\SystemCommandController::class, 'index'])->name('system-commands.index');
+        Route::post('system-commands/run', [\App\Http\Controllers\SystemCommandController::class, 'run'])->name('system-commands.run');
     });
 
     // ── Form & Invoice Settings (Accessible to both Admin & Firm) ───────────────────

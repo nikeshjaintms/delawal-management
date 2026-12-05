@@ -201,7 +201,7 @@
         <div class="bs-sum-body">
             <div class="bs-sum-label">Total Liabilities</div>
             <div class="bs-sum-value" style="color:#F87171 !important;">₹{{ number_format($totalLiabilities,2) }}</div>
-            <div class="bs-sum-sub">Loans + Payables + Credit Notes</div>
+            <div class="bs-sum-sub">Loans + Payables + Credit Notes + Deposits</div>
         </div>
     </div>
     <div class="bs-sum-card" style="border:1.5px solid {{ $isPositive ? 'rgba(16,185,129,0.35)' : 'rgba(239,68,68,0.35)' }} !important;">
@@ -356,6 +356,14 @@
             <div class="bs-item-amt" style="color:#F87171 !important;">₹{{ number_format($creditNotePayable,2) }}</div>
         </div>
 
+        <div class="bs-item">
+            <div>
+                <div class="bs-item-name">Tenant Security Deposits Held</div>
+                <div class="bs-item-note">Refundable deposits from active rental agreements</div>
+            </div>
+            <div class="bs-item-amt" style="color:#F87171 !important;">₹{{ number_format($securityDeposits,2) }}</div>
+        </div>
+
         <div class="bs-subtotal liab">
             <span><i class="fa-solid fa-calculator" style="margin-right:7px;"></i>Total Liabilities</span>
             <span>₹{{ number_format($totalLiabilities,2) }}</span>
@@ -487,6 +495,14 @@
                     </td>
                     <td style="text-align:center;"><span class="bs-badge liab">Liability</span></td>
                     <td class="amt" style="color:#F87171 !important;font-weight:800;font-size:14.5px;">₹{{ number_format($creditNotePayable,2) }}</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div style="font-weight:700;font-size:13.5px;color:#FFFFFF;">Tenant Security Deposits Held</div>
+                        <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Refundable deposits from active rental agreements</div>
+                    </td>
+                    <td style="text-align:center;"><span class="bs-badge liab">Liability</span></td>
+                    <td class="amt" style="color:#F87171 !important;font-weight:800;font-size:14.5px;">₹{{ number_format($securityDeposits,2) }}</td>
                 </tr>
                 <tr style="background:rgba(239, 68, 68, 0.12);border-top:1.5px solid rgba(239, 68, 68, 0.30);">
                     <td style="font-weight:800;font-size:14px;padding:14px 16px;color:#FFFFFF !important;">

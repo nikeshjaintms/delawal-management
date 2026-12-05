@@ -415,8 +415,143 @@ class PdfFirmResolutionTest extends TestCase
         $this->assertStringContainsString('<div class="dph-company-name">ESSA DEVELOPERS</div>', $plHtml);
         $this->assertStringContainsString("formData.append('firm_id', '{$this->essaFirm->id}')", $plHtml);
         $this->assertStringContainsString('<span>ESSA DEVELOPERS &bull;', $plHtml);
+        $this->assertStringContainsString('TRADING &amp; PROFIT &amp; LOSS ACCOUNT — ESSA DEVELOPERS', $plHtml);
+        $this->assertStringContainsString('Total Trading (Dr.)', $plHtml);
+        $this->assertStringContainsString('Total P&amp;L (Dr.)', $plHtml);
         $this->assertSame(1, substr_count($plHtml, 'delawala-signature-block'));
         $this->assertStringNotContainsString('DELAWALA PROPERTIES', $plHtml);
+    }
+
+    public function test_ca_format_balance_sheet_and_profit_loss_pdfs_balance_left_and_right_totals(): void
+    {
+        $this->actingAs($this->admin)->withSession(['login_type' => 'admin', 'firm_id' => $this->topFirm->id]);
+        request()->replace(['firm_id' => $this->essaFirm->id]);
+
+        $bsHtml = view('admin.reports.balance-sheet-pdf', [
+            'asOnDate' => '2026-12-05',
+            'propertySalesRevenue' => 450000,
+            'rentalRevenue' => 50000,
+            'otherIncome' => 20000,
+            'totalRevenue' => 520000,
+            'propertyPurchaseCost' => 250000,
+            'materialPurchaseCost' => 50000,
+            'totalCostOfSales' => 300000,
+            'grossProfit' => 220000,
+            'grossProfitMargin' => 42.31,
+            'brokerCommissions' => 10000,
+            'operatingExpenses' => 30000,
+            'loanEmiPaid' => 10000,
+            'totalOperatingExpenses' => 50000,
+            'netProfitLoss' => 170000,
+            'netProfitMargin' => 32.69,
+            'expenseByCategory' => [
+                (object) ['category' => 'Salary & Staff', 'total' => 20000],
+                (object) ['category' => 'Office Electricity', 'total' => 10000],
+            ],
+            'cashReceived' => 300000,
+            'rentalCashReceived' => 50000,
+            'otherIncomeReceived' => 25000,
+            'totalCashAndBank' => 375000,
+            'receivables' => 175000,
+            'propertyValue' => 350000,
+            'materialStockValue' => 50000,
+            'securityDeposits' => 50000,
+            'totalAssets' => 1000000,
+            'loanOutstanding' => 200000,
+            'loanTotal' => 250000,
+            'loanPaid' => 50000,
+            'unpaidExpenses' => 25000,
+            'creditNotePayable' => 0,
+            'totalLiabilities' => 275000,
+            'netWorth' => 725000,
+        ])->render();
+
+        $this->assertStringContainsString('PROFIT &amp; LOSS ACCOUNT', $bsHtml);
+        $this->assertStringContainsString('Gross Profit c/d', $bsHtml);
+        $this->assertStringContainsString('Gross Profit b/d', $bsHtml);
+        $this->assertStringContainsString('Net Profit (Transferred to Capital A/c)', $bsHtml);
+        $this->assertSame(2, substr_count($bsHtml, '₹7,20,000.00'));
+        $this->assertStringContainsString('BALANCE SHEET (Only Real &amp; Personal Accounts)', $bsHtml);
+        $this->assertStringContainsString('Total Liabilities &amp; Capital', $bsHtml);
+        $this->assertStringContainsString('Total Assets', $bsHtml);
+        // Left & Right balanced totals (2 in table tfoot + 2 in Auditor's Note reconciliation line)
+        $this->assertSame(4, substr_count($bsHtml, '₹10,00,000.00'));
+        $this->assertStringContainsString('break-inside: auto !important;', $bsHtml);
+        $this->assertStringContainsString('size: A4 portrait;', $bsHtml);
+        $this->assertStringContainsString('ca-single-page', $bsHtml);
+        $this->assertSame(1, substr_count($bsHtml, 'class="delawala-pdf-header"'));
+        $this->assertSame(1, substr_count($bsHtml, 'class="delawala-pdf-footer"'));
+        $this->assertStringNotContainsString(', table, ', $bsHtml);
+
+        // Tall P&L (>22 combined rows) automatically moves Balance Sheet to Page 2 with its own Header & Page 1/2 Footers
+        $manyCats = [];
+        for ($idx = 1; $idx <= 16; $idx++) {
+            $manyCats[] = (object) ['category' => 'Category ' . $idx, 'total' => 1000];
+        }
+        $bsTwoPageHtml = view('admin.reports.balance-sheet-pdf', [
+            'asOnDate' => '2026-12-05',
+            'propertySalesRevenue' => 450000,
+            'rentalRevenue' => 50000,
+            'otherIncome' => 20000,
+            'propertyPurchaseCost' => 250000,
+            'materialPurchaseCost' => 50000,
+            'brokerCommissions' => 10000,
+            'operatingExpenses' => 16000,
+            'loanEmiPaid' => 10000,
+            'netProfitLoss' => 184000,
+            'expenseByCategory' => $manyCats,
+            'cashReceived' => 300000,
+            'rentalCashReceived' => 50000,
+            'totalCashAndBank' => 350000,
+            'receivables' => 150000,
+            'propertyValue' => 400000,
+            'materialStockValue' => 50000,
+            'securityDeposits' => 50000,
+            'totalAssets' => 1000000,
+            'loanOutstanding' => 200000,
+            'unpaidExpenses' => 25000,
+            'creditNotePayable' => 0,
+            'totalLiabilities' => 275000,
+            'netWorth' => 725000,
+        ])->render();
+        $this->assertStringContainsString('ca-two-page', $bsTwoPageHtml);
+        $this->assertStringContainsString('Page 1 of 2', $bsTwoPageHtml);
+        $this->assertStringContainsString('Page 2 of 2', $bsTwoPageHtml);
+        $this->assertSame(1, substr_count($bsTwoPageHtml, 'id="delawala-printable-area"'));
+        $this->assertSame(2, substr_count($bsTwoPageHtml, 'class="delawala-pdf-header"'));
+        $this->assertSame(2, substr_count($bsTwoPageHtml, 'class="delawala-pdf-footer"'));
+
+        $plHtml = view('admin.reports.profit-loss-pdf', [
+            'propertySalesRevenue' => 450000,
+            'rentalRevenue' => 50000,
+            'otherIncome' => 20000,
+            'totalRevenue' => 520000,
+            'propertyPurchaseCost' => 250000,
+            'materialPurchaseCost' => 50000,
+            'totalCostOfSales' => 300000,
+            'grossProfit' => 220000,
+            'grossProfitMargin' => 42.31,
+            'brokerCommissions' => 10000,
+            'operatingExpenses' => 30000,
+            'loanEmiPaid' => 10000,
+            'totalOperatingExpenses' => 50000,
+            'netProfitLoss' => 170000,
+            'netProfitMargin' => 32.69,
+            'expenseByCategory' => [
+                (object) ['category' => 'Salary & Staff', 'total' => 20000],
+                (object) ['category' => 'Office Electricity', 'total' => 10000],
+            ],
+        ])->render();
+
+        $this->assertStringContainsString('TRADING &amp; PROFIT &amp; LOSS ACCOUNT — ESSA DEVELOPERS', $plHtml);
+        $this->assertStringContainsString('To Gross Profit c/d', $plHtml);
+        $this->assertStringContainsString('By Gross Profit b/d', $plHtml);
+        $this->assertStringContainsString('To Salary &amp; Staff', $plHtml);
+        $this->assertStringContainsString('To Net Profit (Transferred to Capital A/c)', $plHtml);
+        // Trading balanced total (5,00,000) appears on both Dr and Cr footer
+        $this->assertGreaterThanOrEqual(2, substr_count($plHtml, '₹5,00,000.00'));
+        // P&L balanced total (2,20,000 = 2,00,000 GP + 20,000 Other Income) appears on both Dr and Cr footer
+        $this->assertGreaterThanOrEqual(2, substr_count($plHtml, '₹2,20,000.00'));
     }
 
     public function test_reports_resolve_firm_from_filter_project_and_never_show_hardcoded_delawala_signatures(): void
@@ -454,6 +589,8 @@ class PdfFirmResolutionTest extends TestCase
             'isBalanced' => true,
         ])->render();
         $this->assertStringContainsString('ESSA DEVELOPERS', $bsHtml);
+        $this->assertStringContainsString('PROFIT &amp; LOSS ACCOUNT', $bsHtml);
+        $this->assertStringContainsString('BALANCE SHEET (Only Real &amp; Personal Accounts)', $bsHtml);
         $this->assertStringContainsString('For ESSA DEVELOPERS (Authorized Signatory)', $bsHtml);
         $this->assertStringNotContainsString('Delawala Properties', $bsHtml);
         $this->assertStringNotContainsString('DELAWALA PROPERTIES', $bsHtml);

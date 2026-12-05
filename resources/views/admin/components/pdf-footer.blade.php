@@ -8,6 +8,7 @@
     $firmGst = !empty($activeFirm->gst_no) ? (' &bull; GSTIN: ' . $activeFirm->gst_no) : '';
     $hideFooterNote = $hideFooterNote ?? false;
     $hideFooterFirm = $hideFooterFirm ?? false;
+    $skipCloseWrapper = $skipCloseWrapper ?? false;
 @endphp
 
 @if(!$skipSignature && (!isset($hasCustomAuthBlock) || !$hasCustomAuthBlock))
@@ -29,7 +30,9 @@
         <span>Generated: {{ $footerDate }}</span>
     </div>
 </div>
+@if(!$skipCloseWrapper)
 </div><!-- end #delawala-printable-area -->
+@endif
 
 <style>
     .delawala-pdf-footer {
