@@ -3381,7 +3381,7 @@
                     <span class="user-role">{{ $displayRole }}</span>
                 </div>
             </div>
-            <form method="POST" action="{{ route('logout') }}" class="logout-form">
+            <form method="POST" action="{{ route('logout') }}" class="logout-form" autocomplete="off">
                 @csrf
                 <button type="submit" class="logout-btn">
                     <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
@@ -4361,6 +4361,102 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     @endif
 });
+
+// Disable browser autocomplete & Chrome profile/password autofill globally for all static and dynamically added forms & fields
+(function () {
+    const fieldSelector = 'input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select';
+    const chromeStrictTypes = { text: true, email: true, password: true, tel: true, search: true, url: true };
+
+    function attachUnlockShield(el) {
+        if (
+            el.tagName !== 'INPUT' ||
+            !chromeStrictTypes[(el.getAttribute('type') || 'text').toLowerCase()] ||
+            el.readOnly ||
+            el.disabled ||
+            el.dataset.antifillLock === '1' ||
+            (el.closest && el.closest('.swal2-container'))
+        ) {
+            return;
+        }
+
+        el.dataset.antifillLock = '1';
+        el.setAttribute('readonly', 'readonly');
+
+        const unlock = function () {
+            if (el.dataset.antifillLock === '1') {
+                el.removeAttribute('readonly');
+                delete el.dataset.antifillLock;
+            }
+        };
+
+        ['pointerdown', 'mousedown', 'touchstart', 'keydown'].forEach(function (evt) {
+            el.addEventListener(evt, unlock, { once: true });
+        });
+        if (!el.hasAttribute('autofocus')) {
+            el.addEventListener('focus', unlock, { once: true });
+        }
+    }
+
+    function applyToField(el) {
+        const tag = el.tagName;
+        if (tag === 'INPUT') {
+            const type = (el.getAttribute('type') || 'text').toLowerCase();
+            el.setAttribute('autocomplete', chromeStrictTypes[type] ? 'new-password' : 'off');
+            attachUnlockShield(el);
+        } else {
+            el.setAttribute('autocomplete', 'off');
+        }
+        el.setAttribute('aria-autocomplete', 'none');
+    }
+
+    function applyAutocompleteOff(root) {
+        if (!root || root.nodeType !== 1) return;
+
+        if (root.matches && root.matches('form')) {
+            root.setAttribute('autocomplete', 'off');
+        }
+        if (root.matches && root.matches(fieldSelector)) {
+            applyToField(root);
+        }
+
+        if (root.querySelectorAll) {
+            root.querySelectorAll('form').forEach(function (form) {
+                form.setAttribute('autocomplete', 'off');
+            });
+            root.querySelectorAll(fieldSelector).forEach(applyToField);
+        }
+    }
+
+    function initDisableAutocomplete() {
+        applyAutocompleteOff(document.body);
+
+        if (typeof MutationObserver !== 'undefined' && document.body) {
+            const observer = new MutationObserver(function (mutations) {
+                mutations.forEach(function (mutation) {
+                    mutation.addedNodes.forEach(function (node) {
+                        if (node.nodeType === 1) {
+                            applyAutocompleteOff(node);
+                        }
+                    });
+                });
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initDisableAutocomplete);
+    } else {
+        initDisableAutocomplete();
+    }
+
+    // Prevent browser Back-Forward cache (bfcache) from restoring stale form values
+    window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+})();
 </script>
 </body>
 </html>

@@ -13,6 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->appendToGroup('web', \App\Http\Middleware\PreventBrowserCache::class);
+
         $middleware->alias([
             'permission' => \App\Http\Middleware\CheckPermission::class,
             'erp.auth'   => \App\Http\Middleware\ERPAuth::class,

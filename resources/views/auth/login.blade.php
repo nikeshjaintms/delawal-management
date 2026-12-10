@@ -455,7 +455,7 @@
             @endif
 
             {{-- ── Form ── --}}
-            <form method="POST" action="{{ route('login.submit') }}" novalidate>
+            <form method="POST" action="{{ route('login.submit') }}" autocomplete="off" novalidate>
                 @csrf
 
                 {{-- Hidden field: tells AuthController which table to authenticate against --}}
@@ -483,7 +483,9 @@
                             value="{{ old('email') }}"
                             placeholder="Enter your email"
                             class="form-input {{ $errors->has('email') ? 'is-invalid' : '' }}"
-                            autocomplete="email"
+                            autocomplete="new-password"
+                            aria-autocomplete="none"
+                            readonly
                             autofocus
                         >
                     </div>
@@ -506,7 +508,9 @@
                             id="password"
                             placeholder="Enter your password"
                             class="form-input {{ $errors->has('password') ? 'is-invalid' : '' }}"
-                            autocomplete="current-password"
+                            autocomplete="new-password"
+                            aria-autocomplete="none"
+                            readonly
                         >
                         <button type="button" class="pwd-toggle" id="pwdToggle"
                                 aria-label="Toggle password visibility" tabindex="-1">
@@ -580,6 +584,21 @@
             eyeIcon.className = hidden ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
         });
     }
+
+    // Block Chrome/Edge saved credential autofill while keeping typing seamless
+    ['email', 'password'].forEach(function (id) {
+        const input = document.getElementById(id);
+        if (!input) return;
+        const unlock = function () {
+            input.removeAttribute('readonly');
+        };
+        ['pointerdown', 'mousedown', 'touchstart', 'keydown'].forEach(function (evt) {
+            input.addEventListener(evt, unlock, { once: true });
+        });
+        if (id !== 'email') {
+            input.addEventListener('focus', unlock, { once: true });
+        }
+    });
 
     // Ensure CSRF token is fresh if navigating back via browser history/cache
     window.addEventListener('pageshow', function (event) {

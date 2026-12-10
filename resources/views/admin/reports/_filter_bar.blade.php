@@ -4,14 +4,14 @@
     Optional slots: $extraFilters (raw HTML blade), $hasFilters (bool)
 --}}
 <div class="card-box" style="margin-bottom:20px;">
-    <form method="GET" action="{{ route($route) }}" class="rpt-filter-bar">
+    <form method="GET" action="{{ route($route) }}" class="rpt-filter-bar" autocomplete="off">
         <div class="rpt-filter-group">
             <span class="rpt-filter-label">From Date</span>
-            <input type="date" name="from_date" value="{{ request('from_date') }}" class="rpt-filter-ctrl @error('from_date') is-invalid @enderror">
+            <input type="date" name="from_date" value="{{ request('from_date') }}" autocomplete="off" class="rpt-filter-ctrl @error('from_date') is-invalid @enderror">
         </div>
         <div class="rpt-filter-group">
             <span class="rpt-filter-label">To Date</span>
-            <input type="date" name="to_date" value="{{ request('to_date') }}" class="rpt-filter-ctrl @error('to_date') is-invalid @enderror">
+            <input type="date" name="to_date" value="{{ request('to_date') }}" autocomplete="off" class="rpt-filter-ctrl @error('to_date') is-invalid @enderror">
         </div>
         @isset($extraFilters)
             {!! $extraFilters !!}

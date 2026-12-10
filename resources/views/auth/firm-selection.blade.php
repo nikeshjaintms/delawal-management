@@ -338,7 +338,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('firm-selection.submit') }}">
+            <form method="POST" action="{{ route('firm-selection.submit') }}" autocomplete="off">
                 @csrf
 
                 {{-- ── Firm Selector ── --}}
@@ -346,7 +346,7 @@
                     <label class="form-label">Select Firm Name</label>
                     <div class="input-wrap">
                         <i class="fa-solid fa-building input-icon"></i>
-                        <select name="firm_id" class="form-select" required>
+                        <select name="firm_id" class="form-select" autocomplete="off" required>
                             @foreach($firms as $f)
                                 <option value="{{ $f->id }}" {{ count($firms) === 1 || old('firm_id') == $f->id ? 'selected' : '' }}>
                                     {{ $f->firm_name }}
@@ -362,7 +362,7 @@
                     <label class="form-label">Select Financial Year</label>
                     <div class="input-wrap">
                         <i class="fa-solid fa-calendar-days input-icon"></i>
-                        <select name="financial_year_id" class="form-select" required>
+                        <select name="financial_year_id" class="form-select" autocomplete="off" required>
                             @foreach($financialYears as $fy)
                                 <option value="{{ $fy->id }}" {{ count($financialYears) === 1 || old('financial_year_id') == $fy->id || $fy->is_active ? 'selected' : '' }}>
                                     {{ $fy->year_name }}
@@ -379,7 +379,7 @@
                 </button>
             </form>
 
-            <form method="POST" action="{{ route('logout') }}" style="margin-top: 12px;">
+            <form method="POST" action="{{ route('logout') }}" autocomplete="off" style="margin-top: 12px;">
                 @csrf
                 <button type="submit" class="btn-continue" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #FECACA; box-shadow: none;">
                     <i class="fa-solid fa-right-from-bracket"></i>
@@ -397,5 +397,12 @@
     </div>
 </div>
 
+<script>
+    window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+</script>
 </body>
 </html>

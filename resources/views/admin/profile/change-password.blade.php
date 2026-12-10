@@ -321,7 +321,7 @@
                 </div>
             </div>
 
-            <form action="{{ route('change-password.update') }}" method="POST" id="changePasswordForm">
+            <form action="{{ route('change-password.update') }}" method="POST" id="changePasswordForm" autocomplete="off">
                 @csrf
 
                 <!-- Current Password -->
@@ -332,7 +332,7 @@
                     </label>
                     <div class="input-wrapper-sec">
                         <i class="fa-solid fa-lock input-icon-left"></i>
-                        <input type="password" name="current_password" id="current_password" class="input-control-sec @error('current_password') is-invalid @enderror" placeholder="Enter your current password" required autocomplete="current-password" oninput="validatePasswordDiff()">
+                        <input type="password" name="current_password" id="current_password" class="input-control-sec @error('current_password') is-invalid @enderror" placeholder="Enter your current password" required autocomplete="off" oninput="validatePasswordDiff()">
                         <button type="button" class="toggle-pwd-btn" onclick="togglePasswordVisibility('current_password', this)">
                             <i class="fa-regular fa-eye"></i>
                         </button>
