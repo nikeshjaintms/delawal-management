@@ -894,8 +894,8 @@
                         </td>
                         <td class="c">{{ $item->hsn_sac_code ?: '9954' }}</td>
                         <td class="r">{{ number_format($item->quantity, 2) }} {{ $item->unit ?: 'Unit' }}</td>
-                        <td class="r">₹{{ number_format($item->unit_price, 2) }}</td>
-                        <td class="r" style="font-weight:700;">₹{{ number_format($item->total_price, 2) }}</td>
+                        <td class="r">{{ formatIndianCurrency($item->unit_price) }}</td>
+                        <td class="r" style="font-weight:700;">{{ formatIndianCurrency($item->total_price) }}</td>
                     </tr>
                 @endforeach
             @else
@@ -920,59 +920,59 @@
                     </td>
                     <td class="c">9954</td>
                     <td class="r">{{ max(1, $allBookedProps->count()) }}.00 Unit</td>
-                    <td class="r">₹{{ number_format($invoice->subtotal ?? $invoice->total_amount ?? 0, 2) }}</td>
-                    <td class="r" style="font-weight:700;">₹{{ number_format($invoice->subtotal ?? $invoice->total_amount ?? 0, 2) }}</td>
+                    <td class="r">{{ formatIndianCurrency($invoice->subtotal ?? $invoice->total_amount ?? 0) }}</td>
+                    <td class="r" style="font-weight:700;">{{ formatIndianCurrency($invoice->subtotal ?? $invoice->total_amount ?? 0) }}</td>
                 </tr>
             @endif
         </tbody>
         <tfoot>
             <tr>
                 <td colspan="5" class="r"><strong>Total Taxable Amount</strong></td>
-                <td class="r" style="font-weight:700;">₹{{ number_format($invoice->subtotal ?? $invoice->total_amount ?? 0, 2) }}</td>
+                <td class="r" style="font-weight:700;">{{ formatIndianCurrency($invoice->subtotal ?? $invoice->total_amount ?? 0) }}</td>
             </tr>
             @if(!empty($invoice->tax_amount) && $invoice->tax_amount > 0)
                 @if(($invoice->tax_type ?? 'gst_intra') === 'gst_intra')
                     <tr>
                         <td colspan="5" class="r">CGST ({{ ($invoice->tax_percent ?? 18) / 2 }}%)</td>
-                        <td class="r">₹{{ number_format(($invoice->cgst_amount ?? ($invoice->tax_amount / 2)), 2) }}</td>
+                        <td class="r">{{ formatIndianCurrency(($invoice->cgst_amount ?? ($invoice->tax_amount / 2))) }}</td>
                     </tr>
                     <tr>
                         <td colspan="5" class="r">SGST ({{ ($invoice->tax_percent ?? 18) / 2 }}%)</td>
-                        <td class="r">₹{{ number_format(($invoice->sgst_amount ?? ($invoice->tax_amount / 2)), 2) }}</td>
+                        <td class="r">{{ formatIndianCurrency(($invoice->sgst_amount ?? ($invoice->tax_amount / 2))) }}</td>
                     </tr>
                 @else
                     <tr>
                         <td colspan="5" class="r">IGST ({{ $invoice->tax_percent ?? 18 }}%)</td>
-                        <td class="r">₹{{ number_format($invoice->igst_amount ?? $invoice->tax_amount, 2) }}</td>
+                        <td class="r">{{ formatIndianCurrency($invoice->igst_amount ?? $invoice->tax_amount) }}</td>
                     </tr>
                 @endif
             @endif
             @if(!empty($invoice->discount_amount) && $invoice->discount_amount > 0)
             <tr>
                 <td colspan="5" class="r">Discount Deducted</td>
-                <td class="r">-₹{{ number_format($invoice->discount_amount, 2) }}</td>
+                <td class="r">-{{ formatIndianCurrency($invoice->discount_amount) }}</td>
             </tr>
             @endif
             @if(!empty($invoice->round_off) && $invoice->round_off != 0)
             <tr>
                 <td colspan="5" class="r">Round Off Adjustment</td>
-                <td class="r">{{ $invoice->round_off > 0 ? '+' : '' }}₹{{ number_format($invoice->round_off, 2) }}</td>
+                <td class="r">{{ $invoice->round_off > 0 ? '+' : '' }}{{ formatIndianCurrency($invoice->round_off) }}</td>
             </tr>
             @endif
             <tr class="tfoot-grand-total">
                 <td colspan="5" class="r" style="font-size:8px; font-weight:800;">TOTAL INVOICE VALUE (IN FIGURES)</td>
-                <td class="r" style="font-size:9px; font-weight:900;">₹{{ number_format($invoice->total_amount ?? 0, 2) }}</td>
+                <td class="r" style="font-size:9px; font-weight:900;">{{ formatIndianCurrency($invoice->total_amount ?? 0) }}</td>
             </tr>
             @if(!empty($invoice->paid_amount) && $invoice->paid_amount > 0)
             <tr>
                 <td colspan="5" class="r" style="font-weight:700;">Amount Received / Paid</td>
-                <td class="r" style="font-weight:700;">₹{{ number_format($invoice->paid_amount, 2) }}</td>
+                <td class="r" style="font-weight:700;">{{ formatIndianCurrency($invoice->paid_amount) }}</td>
             </tr>
             @endif
             @if(($invoice->balance_amount ?? 0) > 0)
             <tr>
                 <td colspan="5" class="r" style="font-weight:800;">Net Balance Payable</td>
-                <td class="r" style="font-weight:800;">₹{{ number_format($invoice->balance_amount, 2) }}</td>
+                <td class="r" style="font-weight:800;">{{ formatIndianCurrency($invoice->balance_amount) }}</td>
             </tr>
             @endif
         </tfoot>

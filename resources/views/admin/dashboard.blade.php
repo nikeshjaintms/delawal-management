@@ -1165,7 +1165,7 @@
                     </div>
                     <div class="filter-pill-badges">
                         <span class="f-badge fb-purple"><i class="fa-solid fa-layer-group"></i> Total {{ $totalProperties }} Plots</span>
-                        <span class="f-badge fb-amber"><i class="fa-solid fa-coins"></i> Purchase Price: ₹{{ number_format($selectedPropertyMaster->purchase_price ?? 0, 2) }}</span>
+                        <span class="f-badge fb-amber"><i class="fa-solid fa-coins"></i> Purchase Price: {{ formatIndianCurrency($selectedPropertyMaster->purchase_price ?? 0) }}</span>
                         @if($selectedPropertyMaster->city)
                             <span class="f-badge fb-blue"><i class="fa-solid fa-location-dot"></i> {{ $selectedPropertyMaster->city }}</span>
                         @endif
@@ -1200,9 +1200,9 @@
                         Active Filter: <span style="color:#34D399; font-weight:800;">Sales &amp; Revenue Intelligence</span>
                     </div>
                     <div class="filter-pill-badges">
-                        <span class="f-badge fb-teal"><i class="fa-solid fa-circle-dollar-to-slot"></i> Sold Value: ₹{{ number_format($totalSalesRevenue, 2) }}</span>
+                        <span class="f-badge fb-teal"><i class="fa-solid fa-circle-dollar-to-slot"></i> Sold Value: {{ formatIndianCurrency($totalSalesRevenue) }}</span>
                         <span class="f-badge fb-purple"><i class="fa-solid fa-cubes"></i> {{ $totalSoldUnitsCount }} Units Sold</span>
-                        <span class="f-badge fb-amber"><i class="fa-solid fa-arrow-trend-up"></i> Realized Profit: ₹{{ number_format($totalSalesProfit, 2) }}</span>
+                        <span class="f-badge fb-amber"><i class="fa-solid fa-arrow-trend-up"></i> Realized Profit: {{ formatIndianCurrency($totalSalesProfit) }}</span>
                         <span class="f-badge fb-blue"><i class="fa-solid fa-percent"></i> Margin: {{ $salesProfitMargin }}%</span>
                         <a href="{{ route('property-sales.index') }}" class="btn-view-all">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i> All Sales Records
@@ -1216,9 +1216,9 @@
                         Active Filter: <span style="color:#FBBF24; font-weight:800;">Land &amp; Material Purchases</span>
                     </div>
                     <div class="filter-pill-badges">
-                        <span class="f-badge fb-amber"><i class="fa-solid fa-money-bill-wave"></i> Total Purchases: ₹{{ number_format($totalPurchases ?? 0, 2) }}</span>
-                        <span class="f-badge fb-purple"><i class="fa-solid fa-building"></i> Land: ₹{{ number_format($totalLandPurchases ?? 0, 2) }} ({{ $totalLandPurchaseCount ?? 0 }} Lands)</span>
-                        <span class="f-badge fb-teal"><i class="fa-solid fa-boxes-stacked"></i> Materials: ₹{{ number_format($totalMaterialPurchases ?? 0, 2) }}</span>
+                        <span class="f-badge fb-amber"><i class="fa-solid fa-money-bill-wave"></i> Total Purchases: {{ formatIndianCurrency($totalPurchases ?? 0) }}</span>
+                        <span class="f-badge fb-purple"><i class="fa-solid fa-building"></i> Land: {{ formatIndianCurrency($totalLandPurchases ?? 0) }} ({{ $totalLandPurchaseCount ?? 0 }} Lands)</span>
+                        <span class="f-badge fb-teal"><i class="fa-solid fa-boxes-stacked"></i> Materials: {{ formatIndianCurrency($totalMaterialPurchases ?? 0) }}</span>
                         <a href="{{ route('property-masters.index') }}" class="btn-view-all">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i> Land Purchases
                         </a>
@@ -1234,10 +1234,10 @@
                         Active Filter: <span style="color:#F87171; font-weight:800;">Expense &amp; Cost Analysis</span>
                     </div>
                     <div class="filter-pill-badges">
-                        <span class="f-badge fb-red" style="background:rgba(239,68,68,0.2);color:#FCA5A5;border:1px solid rgba(239,68,68,0.4);"><i class="fa-solid fa-receipt"></i> Total Expenses: ₹{{ number_format($totalExpenses ?? 0, 2) }}</span>
-                        <span class="f-badge fb-purple"><i class="fa-solid fa-building"></i> Property: ₹{{ number_format($propertyExpenses ?? 0, 2) }}</span>
-                        <span class="f-badge fb-blue"><i class="fa-solid fa-folder"></i> General: ₹{{ number_format($generalExpenses ?? 0, 2) }}</span>
-                        <span class="f-badge fb-amber"><i class="fa-solid fa-key"></i> Rental: ₹{{ number_format($rentalExpenses ?? 0, 2) }}</span>
+                        <span class="f-badge fb-red" style="background:rgba(239,68,68,0.2);color:#FCA5A5;border:1px solid rgba(239,68,68,0.4);"><i class="fa-solid fa-receipt"></i> Total Expenses: {{ formatIndianCurrency($totalExpenses ?? 0) }}</span>
+                        <span class="f-badge fb-purple"><i class="fa-solid fa-building"></i> Property: {{ formatIndianCurrency($propertyExpenses ?? 0) }}</span>
+                        <span class="f-badge fb-blue"><i class="fa-solid fa-folder"></i> General: {{ formatIndianCurrency($generalExpenses ?? 0) }}</span>
+                        <span class="f-badge fb-amber"><i class="fa-solid fa-key"></i> Rental: {{ formatIndianCurrency($rentalExpenses ?? 0) }}</span>
                         <a href="{{ route('expenses.index') }}" class="btn-view-all">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i> All Expense Records
                         </a>
@@ -1604,7 +1604,7 @@
             <div class="kpi-icon-box ik-blue"><i class="fa-solid fa-handshake"></i></div>
             <div class="kpi-info">
                 <span class="kpi-label">Total Sold Value</span>
-                <span class="kpi-value" style="color:#60A5FA;" title="₹{{ number_format($totalSalesRevenue, 2) }}">₹{{ number_format($totalSalesRevenue, 2) }}</span>
+                <span class="kpi-value" style="color:#60A5FA;" title="{{ formatIndianCurrency($totalSalesRevenue) }}">{{ formatIndianCurrency($totalSalesRevenue) }}</span>
                 <span class="kpi-badge bk-blue">{{ $totalSoldUnitsCount ?? 0 }} Units Sold</span>
             </div>
         </div>
@@ -1614,7 +1614,7 @@
             <div class="kpi-icon-box ik-amber"><i class="fa-solid fa-cart-shopping"></i></div>
             <div class="kpi-info">
                 <span class="kpi-label">Purchase Cost</span>
-                <span class="kpi-value" style="color:#FBBF24;" title="₹{{ number_format($totalSalesPurchaseCost, 2) }}">₹{{ number_format($totalSalesPurchaseCost, 2) }}</span>
+                <span class="kpi-value" style="color:#FBBF24;" title="{{ formatIndianCurrency($totalSalesPurchaseCost) }}">{{ formatIndianCurrency($totalSalesPurchaseCost) }}</span>
                 <span class="kpi-badge bk-amber">Acquisition Cost</span>
             </div>
         </div>
@@ -1624,7 +1624,7 @@
             <div class="kpi-icon-box {{ $totalSalesProfit >= 0 ? 'ik-green' : 'ik-red' }}"><i class="fa-solid fa-{{ $totalSalesProfit >= 0 ? 'arrow-trend-up' : 'arrow-trend-down' }}"></i></div>
             <div class="kpi-info">
                 <span class="kpi-label">Total Realized Profit</span>
-                <span class="kpi-value" style="color:{{ $totalSalesProfit >= 0 ? '#10B981' : '#EF4444' }};" title="₹{{ number_format($totalSalesProfit, 2) }}">₹{{ number_format($totalSalesProfit, 2) }}</span>
+                <span class="kpi-value" style="color:{{ $totalSalesProfit >= 0 ? '#10B981' : '#EF4444' }};" title="{{ formatIndianCurrency($totalSalesProfit) }}">{{ formatIndianCurrency($totalSalesProfit) }}</span>
                 <span class="kpi-badge {{ $totalSalesProfit >= 0 ? 'bk-green' : 'bk-red' }}">{{ $totalSalesProfit >= 0 ? 'Net Profit' : 'Net Loss' }}</span>
             </div>
         </div>
@@ -1654,7 +1654,7 @@
             <div class="kpi-icon-box ik-green"><i class="fa-solid fa-money-bill-trend-up"></i></div>
             <div class="kpi-info">
                 <span class="kpi-label">Revenue Received</span>
-                <span class="kpi-value" style="color:#10B981;" title="₹{{ number_format($totalReceivedAmt, 0) }}">₹{{ number_format($totalReceivedAmt, 0) }}</span>
+                <span class="kpi-value" style="color:#10B981;" title="{{ formatIndianCurrency($totalReceivedAmt, 0) }}">{{ formatIndianCurrency($totalReceivedAmt, 0) }}</span>
                 <span class="kpi-badge bk-green">Total Received</span>
             </div>
         </div>
@@ -1663,7 +1663,7 @@
             <div class="kpi-icon-box ik-red"><i class="fa-solid fa-receipt"></i></div>
             <div class="kpi-info">
                 <span class="kpi-label">Total Expenses</span>
-                <span class="kpi-value" style="color:#EF4444;" title="₹{{ number_format($totalExpenses, 0) }}">₹{{ number_format($totalExpenses, 0) }}</span>
+                <span class="kpi-value" style="color:#EF4444;" title="{{ formatIndianCurrency($totalExpenses, 0) }}">{{ formatIndianCurrency($totalExpenses, 0) }}</span>
                 <span class="kpi-badge bk-red">All Outflows</span>
             </div>
         </div>
@@ -1672,7 +1672,7 @@
             <div class="kpi-icon-box {{ $netProfit >= 0 ? 'ik-green' : 'ik-red' }}"><i class="fa-solid fa-{{ $netProfit >= 0 ? 'arrow-trend-up' : 'arrow-trend-down' }}"></i></div>
             <div class="kpi-info">
                 <span class="kpi-label">Net Cash Flow</span>
-                <span class="kpi-value" style="color:{{ $netProfit >= 0 ? '#10B981' : '#EF4444' }};" title="₹{{ number_format($netProfit, 0) }}">₹{{ number_format($netProfit, 0) }}</span>
+                <span class="kpi-value" style="color:{{ $netProfit >= 0 ? '#10B981' : '#EF4444' }};" title="{{ formatIndianCurrency($netProfit, 0) }}">{{ formatIndianCurrency($netProfit, 0) }}</span>
                 <span class="kpi-badge {{ $netProfit >= 0 ? 'bk-green' : 'bk-red' }}">{{ $netProfit >= 0 ? 'Surplus' : 'Deficit' }}</span>
             </div>
         </div>
@@ -1681,7 +1681,7 @@
             <div class="kpi-icon-box ik-orange"><i class="fa-solid fa-clock-rotate-left"></i></div>
             <div class="kpi-info">
                 <span class="kpi-label">Outstanding Due</span>
-                <span class="kpi-value" style="color:#FB923C;" title="₹{{ number_format($totalPendingAmt, 0) }}">₹{{ number_format($totalPendingAmt, 0) }}</span>
+                <span class="kpi-value" style="color:#FB923C;" title="{{ formatIndianCurrency($totalPendingAmt, 0) }}">{{ formatIndianCurrency($totalPendingAmt, 0) }}</span>
                 <span class="kpi-badge bk-orange">Pending Inflow</span>
             </div>
         </div>
@@ -1763,17 +1763,17 @@
                                 @endif
                             </td>
                             <td>
-                                <strong style="color: #60A5FA;">₹{{ number_format($pPrice, 2) }}</strong>
+                                <strong style="color: #60A5FA;">{{ formatIndianCurrency($pPrice) }}</strong>
                             </td>
                             <td>
-                                <span style="color: #FBBF24;">₹{{ number_format($pCost, 2) }}</span>
+                                <span style="color: #FBBF24;">{{ formatIndianCurrency($pCost) }}</span>
                             </td>
                             <td>
-                                <span style="color: #F87171;">₹{{ number_format($pExp, 2) }}</span>
+                                <span style="color: #F87171;">{{ formatIndianCurrency($pExp) }}</span>
                             </td>
                             <td>
                                 <strong style="color: {{ $pProfit >= 0 ? '#34D399' : '#F87171' }};">
-                                    ₹{{ number_format($pProfit, 2) }}
+                                    {{ formatIndianCurrency($pProfit) }}
                                 </strong>
                             </td>
                             <td>
@@ -1891,20 +1891,20 @@
                                 <span style="color: #CBD5E1; font-size: 12px;">{{ $sale->broker->name ?? $sale->broker_name ?? 'Direct' }}</span>
                             </td>
                             <td>
-                                <strong style="color: #34D399;">₹{{ number_format($sale->sale_amount, 2) }}</strong>
+                                <strong style="color: #34D399;">{{ formatIndianCurrency($sale->sale_amount) }}</strong>
                             </td>
                             <td>
-                                <span style="color: #60A5FA;">₹{{ number_format($sale->booking_amount ?? 0, 2) }}</span>
+                                <span style="color: #60A5FA;">{{ formatIndianCurrency($sale->booking_amount ?? 0) }}</span>
                             </td>
                             <td>
-                                <span style="color: #FB923C;">₹{{ number_format($sale->remaining_amount ?? 0, 2) }}</span>
+                                <span style="color: #FB923C;">{{ formatIndianCurrency($sale->remaining_amount ?? 0) }}</span>
                             </td>
                             <td>
-                                <span style="color: #FBBF24;">₹{{ number_format($sale->gross_profit ?? 0, 2) }}</span>
+                                <span style="color: #FBBF24;">{{ formatIndianCurrency($sale->gross_profit ?? 0) }}</span>
                             </td>
                             <td>
                                 <strong style="color: {{ ($sale->net_profit ?? 0) >= 0 ? '#10B981' : '#EF4444' }};">
-                                    ₹{{ number_format($sale->net_profit ?? 0, 2) }}
+                                    {{ formatIndianCurrency($sale->net_profit ?? 0) }}
                                 </strong>
                             </td>
                             <td style="text-align: right; white-space: nowrap;">
@@ -1981,13 +1981,13 @@
                                 <span style="font-weight: 700; color: #FFFFFF;">{{ $inward->quantity }} {{ $inward->material->unit ?? '' }}</span>
                             </td>
                             <td>
-                                <span style="color: #94A3B8;">₹{{ number_format($inward->rate, 2) }}</span>
+                                <span style="color: #94A3B8;">{{ formatIndianCurrency($inward->rate) }}</span>
                             </td>
                             <td>
-                                <span style="color: #FCA5A5;">₹{{ number_format($inward->gst_amount ?? 0, 2) }}</span>
+                                <span style="color: #FCA5A5;">{{ formatIndianCurrency($inward->gst_amount ?? 0) }}</span>
                             </td>
                             <td>
-                                <strong style="color: #FBBF24;">₹{{ number_format($inward->total_amount, 2) }}</strong>
+                                <strong style="color: #FBBF24;">{{ formatIndianCurrency($inward->total_amount) }}</strong>
                             </td>
                             <td style="text-align: right; white-space: nowrap;">
                                 <a href="{{ route('stock-inwards.show', $inward->id) }}" class="dqa-btn dqa-sky" style="padding: 4px 10px !important; font-size: 11px !important;">
@@ -2061,7 +2061,7 @@
                                 <span style="color: #94A3B8; font-size: 12px;">{{ $exp->payment_mode ?: 'Cash' }}</span>
                             </td>
                             <td>
-                                <strong style="color: #EF4444; font-size: 14px;">₹{{ number_format($exp->amount, 2) }}</strong>
+                                <strong style="color: #EF4444; font-size: 14px;">{{ formatIndianCurrency($exp->amount) }}</strong>
                             </td>
                             <td>
                                 @if(($exp->approval_status ?? 'Approved') === 'Approved')
@@ -2157,15 +2157,15 @@
             </div>
             <div class="summary-row">
                 <span class="summary-label"><i class="fa-solid fa-handshake" style="color:#60A5FA;"></i> Total Selling Value</span>
-                <span class="summary-val" style="color:#60A5FA;">₹{{ number_format($totalSalesRevenue, 0) }}</span>
+                <span class="summary-val" style="color:#60A5FA;">{{ formatIndianCurrency($totalSalesRevenue, 0) }}</span>
             </div>
             <div class="summary-row">
                 <span class="summary-label"><i class="fa-solid fa-cart-shopping" style="color:#FBBF24;"></i> Total Purchase Cost</span>
-                <span class="summary-val" style="color:#FBBF24;">₹{{ number_format($totalSalesPurchaseCost, 0) }}</span>
+                <span class="summary-val" style="color:#FBBF24;">{{ formatIndianCurrency($totalSalesPurchaseCost, 0) }}</span>
             </div>
             <div class="summary-row">
                 <span class="summary-label"><i class="fa-solid fa-arrow-trend-up" style="color:{{ $totalSalesProfit >= 0 ? '#34D399' : '#F87171' }};"></i> Net Sales Profit</span>
-                <span class="summary-val {{ $totalSalesProfit >= 0 ? 'g' : 'r' }}">₹{{ number_format($totalSalesProfit, 0) }}</span>
+                <span class="summary-val {{ $totalSalesProfit >= 0 ? 'g' : 'r' }}">{{ formatIndianCurrency($totalSalesProfit, 0) }}</span>
             </div>
             <div class="summary-row">
                 <span class="summary-label"><i class="fa-solid fa-percent" style="color:#A78BFA;"></i> Profit Margin</span>
@@ -2180,19 +2180,19 @@
             </div>
             <div class="summary-row">
                 <span class="summary-label"><i class="fa-solid fa-money-bill-trend-up" style="color:#10B981;"></i> Total Revenue</span>
-                <span class="summary-val g">₹{{ number_format($totalReceivedAmt, 0) }}</span>
+                <span class="summary-val g">{{ formatIndianCurrency($totalReceivedAmt, 0) }}</span>
             </div>
             <div class="summary-row">
                 <span class="summary-label"><i class="fa-solid fa-receipt" style="color:#EF4444;"></i> Total Expenses</span>
-                <span class="summary-val r">₹{{ number_format($totalExpenses, 0) }}</span>
+                <span class="summary-val r">{{ formatIndianCurrency($totalExpenses, 0) }}</span>
             </div>
             <div class="summary-row">
                 <span class="summary-label"><i class="fa-solid fa-chart-line" style="color:{{ $netProfit >= 0 ? '#10B981' : '#EF4444' }};"></i> Net Cash Flow</span>
-                <span class="summary-val {{ $netProfit >= 0 ? 'g' : 'r' }}">₹{{ number_format($netProfit, 0) }}</span>
+                <span class="summary-val {{ $netProfit >= 0 ? 'g' : 'r' }}">{{ formatIndianCurrency($netProfit, 0) }}</span>
             </div>
             <div class="summary-row">
                 <span class="summary-label"><i class="fa-solid fa-clock-rotate-left" style="color:#F97316;"></i> Outstanding</span>
-                <span class="summary-val o">₹{{ number_format($totalPendingAmt, 0) }}</span>
+                <span class="summary-val o">{{ formatIndianCurrency($totalPendingAmt, 0) }}</span>
             </div>
         </div>
     </div>
@@ -2263,7 +2263,7 @@
                     </div>
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span id="paymentTotalBadge" class="amt-strong amt-green" style="{{ !empty($paymentIsFiltered) ? 'display: inline-block;' : 'display: none;' }} background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); padding: 4px 10px; border-radius: 8px; font-size: 12px;">
-                            Total: ₹{{ number_format($paymentTotalAmount ?? 0, 2) }}
+                            Total: {{ formatIndianCurrency($paymentTotalAmount ?? 0) }}
                         </span>
                         <a href="{{ route('payments.index') }}" class="btn-view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
@@ -2413,7 +2413,7 @@
                             <div class="task-icon-wrap"><i class="fa-solid fa-exclamation-triangle"></i></div>
                             <div class="task-content">
                                 <h5>Pending Balance</h5>
-                                <p>₹{{ number_format($totalPendingAmt, 0) }} outstanding payments.</p>
+                                <p>{{ formatIndianCurrency($totalPendingAmt, 0) }} outstanding payments.</p>
                             </div>
                         </div>
                     @else

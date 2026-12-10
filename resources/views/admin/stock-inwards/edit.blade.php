@@ -144,7 +144,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                 </div>
                 <div class="form-group">
                     <label class="form-label">Total Amount (₹)</label>
-                    <input type="text" id="total_display" class="form-control" style="background:rgba(255,255,255,0.06) !important; color:#34D399 !important; font-weight:700; cursor:default;" readonly value="{{ $stockInward->total_amount ? '₹'.number_format($stockInward->total_amount,2) : '' }}">
+                    <input type="text" id="total_display" class="form-control" style="background:rgba(255,255,255,0.06) !important; color:#34D399 !important; font-weight:700; cursor:default;" readonly value="{{ $stockInward->total_amount ? formatIndianCurrency($stockInward->total_amount) : '' }}">
                     <div class="calc-hint"><i class="fa-solid fa-calculator" style="font-size:10px;"></i> = Qty × Rate</div>
                 </div>
             </div>

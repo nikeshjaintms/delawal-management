@@ -108,7 +108,7 @@
             <p>{{ \Carbon\Carbon::parse($debitNote->debit_note_date)->format('d M Y') }}
                @if($debitNote->vendor) &nbsp;·&nbsp; {{ $debitNote->vendor->name }} @endif</p>
             <div class="hero-badges">
-                <span style="font-size:21px;font-weight:800;color:#F87171;">₹{{ number_format($debitNote->debit_amount,2) }}</span>
+                <span style="font-size:21px;font-weight:800;color:#F87171;">{{ formatIndianCurrency($debitNote->debit_amount) }}</span>
                 <span class="dn-badge {{ $badge }}">{{ $debitNote->status }}</span>
             </div>
         </div>
@@ -152,27 +152,27 @@
     <div class="gst-summary">
         <div class="gst-row">
             <span style="color:#CBD5E1;">Taxable Amount</span>
-            <span style="font-weight:700;color:#FFFFFF;">₹{{ number_format($debitNote->taxable_amount,2) }}</span>
+            <span style="font-weight:700;color:#FFFFFF;">{{ formatIndianCurrency($debitNote->taxable_amount) }}</span>
         </div>
         <div class="gst-row">
             <span style="color:#60A5FA;">CGST {{ $debitNote->cgst_rate ? '('.$debitNote->cgst_rate.'%)' : '' }}</span>
-            <span style="font-weight:700;color:#60A5FA;">₹{{ number_format($debitNote->cgst_amount,2) }}</span>
+            <span style="font-weight:700;color:#60A5FA;">{{ formatIndianCurrency($debitNote->cgst_amount) }}</span>
         </div>
         <div class="gst-row">
             <span style="color:#2DD4BF;">SGST {{ $debitNote->sgst_rate ? '('.$debitNote->sgst_rate.'%)' : '' }}</span>
-            <span style="font-weight:700;color:#2DD4BF;">₹{{ number_format($debitNote->sgst_amount,2) }}</span>
+            <span style="font-weight:700;color:#2DD4BF;">{{ formatIndianCurrency($debitNote->sgst_amount) }}</span>
         </div>
         <div class="gst-row">
             <span style="color:#C4B5FD;">IGST {{ $debitNote->igst_rate ? '('.$debitNote->igst_rate.'%)' : '' }}</span>
-            <span style="font-weight:700;color:#C4B5FD;">₹{{ number_format($debitNote->igst_amount,2) }}</span>
+            <span style="font-weight:700;color:#C4B5FD;">{{ formatIndianCurrency($debitNote->igst_amount) }}</span>
         </div>
         <div class="gst-row">
             <span style="color:#F87171;font-weight:600;">Total GST</span>
-            <span style="font-weight:700;color:#F87171;">₹{{ number_format($debitNote->total_gst,2) }}</span>
+            <span style="font-weight:700;color:#F87171;">{{ formatIndianCurrency($debitNote->total_gst) }}</span>
         </div>
         <div class="gst-row" style="border-bottom:none;">
             <span style="font-size:15px;font-weight:800;color:#FFFFFF;">Debit Amount (Grand Total)</span>
-            <span style="font-size:18px;font-weight:800;color:#F87171;">₹{{ number_format($debitNote->debit_amount,2) }}</span>
+            <span style="font-size:18px;font-weight:800;color:#F87171;">{{ formatIndianCurrency($debitNote->debit_amount) }}</span>
         </div>
     </div>
 

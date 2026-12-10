@@ -317,11 +317,11 @@
                         <strong>{{ $item->material->material_name ?? '-' }}</strong>
                     </td>
                     <td style="text-align:right;">{{ number_format($item->qty, 2) }} {{ $item->material->unit ?? '' }}</td>
-                    <td style="text-align:right;">₹{{ number_format($item->rate, 2) }}</td>
+                    <td style="text-align:right;">{{ formatIndianCurrency($item->rate) }}</td>
                     <td style="text-align:right;">{{ number_format($item->discount_pct, 2) }}%</td>
                     <td style="text-align:right;">{{ number_format($item->gst_pct, 2) }}%</td>
-                    <td style="text-align:right;">₹{{ number_format($item->gst_amount, 2) }}</td>
-                    <td style="text-align:right; font-weight:700; color:#34D399;">₹{{ number_format($item->line_total, 2) }}</td>
+                    <td style="text-align:right;">{{ formatIndianCurrency($item->gst_amount) }}</td>
+                    <td style="text-align:right; font-weight:700; color:#34D399;">{{ formatIndianCurrency($item->line_total) }}</td>
                 </tr>
                 @empty
                 <tr>
@@ -335,36 +335,36 @@
     <div class="summary-box">
         <div class="summary-row">
             <span>Sub Total:</span>
-            <span>₹{{ number_format($purchaseOrder->sub_total, 2) }}</span>
+            <span>{{ formatIndianCurrency($purchaseOrder->sub_total) }}</span>
         </div>
         <div class="summary-row">
             <span>Discount:</span>
-            <span>₹{{ number_format($purchaseOrder->discount_amount, 2) }}</span>
+            <span>{{ formatIndianCurrency($purchaseOrder->discount_amount) }}</span>
         </div>
         <div class="summary-row">
             <span>Taxable Value:</span>
-            <span>₹{{ number_format($purchaseOrder->taxable_amount, 2) }}</span>
+            <span>{{ formatIndianCurrency($purchaseOrder->taxable_amount) }}</span>
         </div>
         
         @if($purchaseOrder->igst_amount > 0)
         <div class="summary-row">
             <span>IGST:</span>
-            <span>₹{{ number_format($purchaseOrder->igst_amount, 2) }}</span>
+            <span>{{ formatIndianCurrency($purchaseOrder->igst_amount) }}</span>
         </div>
         @else
         <div class="summary-row">
             <span>CGST:</span>
-            <span>₹{{ number_format($purchaseOrder->cgst_amount, 2) }}</span>
+            <span>{{ formatIndianCurrency($purchaseOrder->cgst_amount) }}</span>
         </div>
         <div class="summary-row">
             <span>SGST:</span>
-            <span>₹{{ number_format($purchaseOrder->sgst_amount, 2) }}</span>
+            <span>{{ formatIndianCurrency($purchaseOrder->sgst_amount) }}</span>
         </div>
         @endif
         
         <div class="summary-row grand-total">
             <span>Grand Total:</span>
-            <span>₹{{ number_format($purchaseOrder->grand_total, 2) }}</span>
+            <span>{{ formatIndianCurrency($purchaseOrder->grand_total) }}</span>
         </div>
     </div>
 

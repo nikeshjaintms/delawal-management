@@ -153,7 +153,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <i class="fa-solid fa-file-invoice-dollar" style="color:#60A5FA;font-size:22px;"></i>
         <div>
             <div class="total-label">Total Receipts</div>
-            <div class="total-amount">₹{{ number_format($totalAmount, 2) }}</div>
+            <div class="total-amount">{{ formatIndianCurrency($totalAmount) }}</div>
         </div>
         <div class="rec-count">
             <i class="fa-solid fa-list-ul"></i>
@@ -187,7 +187,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                     </td>
                     <td style="white-space:nowrap;color:#E2E8F0;">{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d M Y') }}</td>
                     <td><strong style="color:#FFFFFF !important;">{{ $receipt->received_from ?? '—' }}</strong></td>
-                    <td class="amount-col">₹{{ number_format($receipt->amount, 2) }}</td>
+                    <td class="amount-col">{{ formatIndianCurrency($receipt->amount) }}</td>
                     <td>
                         @if($receipt->payment_mode)
                             <span class="mode-chip">{{ $receipt->payment_mode }}</span>

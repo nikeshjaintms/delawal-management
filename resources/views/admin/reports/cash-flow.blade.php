@@ -210,7 +210,7 @@
         <div class="cf-sum-icon inflow"><i class="fa-solid fa-arrow-trend-up"></i></div>
         <div class="cf-sum-body">
             <div class="cf-sum-label">Total Cash Inflow</div>
-            <div class="cf-sum-value" style="color:#34D399 !important;">₹{{ number_format($totalInflow,2) }}</div>
+            <div class="cf-sum-value" style="color:#34D399 !important;">{{ formatIndianCurrency($totalInflow) }}</div>
             <div class="cf-sum-sub">Sales + Rental receipts</div>
         </div>
     </div>
@@ -218,7 +218,7 @@
         <div class="cf-sum-icon outflow"><i class="fa-solid fa-arrow-trend-down"></i></div>
         <div class="cf-sum-body">
             <div class="cf-sum-label">Total Cash Outflow</div>
-            <div class="cf-sum-value" style="color:#F87171 !important;">₹{{ number_format($totalOutflow,2) }}</div>
+            <div class="cf-sum-value" style="color:#F87171 !important;">{{ formatIndianCurrency($totalOutflow) }}</div>
             <div class="cf-sum-sub">Expenses + Loan repayments</div>
         </div>
     </div>
@@ -229,7 +229,7 @@
         <div class="cf-sum-body">
             <div class="cf-sum-label">Net Cash Flow</div>
             <div class="cf-sum-value" style="color:{{ $isPositive ? '#34D399' : '#F87171' }} !important;">
-                {{ $isPositive ? '' : '−' }}₹{{ number_format(abs($netCashFlow),2) }}
+                {{ $isPositive ? '' : '−' }}{{ formatIndianCurrency(abs($netCashFlow)) }}
             </div>
             <div class="cf-sum-sub">Inflow − Outflow</div>
         </div>
@@ -290,18 +290,18 @@
                 <div class="sr-name">Sales Payment Received</div>
                 <div class="sr-note">Property payment receipts from customers</div>
             </div>
-            <div class="sr-amt" style="color:#34D399 !important;">₹{{ number_format($totalSalesInflow,2) }}</div>
+            <div class="sr-amt" style="color:#34D399 !important;">{{ formatIndianCurrency($totalSalesInflow) }}</div>
         </div>
         <div class="cf-section-row">
             <div>
                 <div class="sr-name">Rental Payment Received</div>
                 <div class="sr-note">Rent collections from tenants</div>
             </div>
-            <div class="sr-amt" style="color:#34D399 !important;">₹{{ number_format($totalRentalInflow,2) }}</div>
+            <div class="sr-amt" style="color:#34D399 !important;">{{ formatIndianCurrency($totalRentalInflow) }}</div>
         </div>
         <div class="cf-section-total in">
             <span><i class="fa-solid fa-calculator" style="margin-right:7px;"></i>Total Inflow</span>
-            <span>₹{{ number_format($totalInflow,2) }}</span>
+            <span>{{ formatIndianCurrency($totalInflow) }}</span>
         </div>
     </div>
 
@@ -315,18 +315,18 @@
                 <div class="sr-name">Expenses Paid</div>
                 <div class="sr-note">All recorded business expenses</div>
             </div>
-            <div class="sr-amt" style="color:#F87171 !important;">₹{{ number_format($totalExpenseOutflow,2) }}</div>
+            <div class="sr-amt" style="color:#F87171 !important;">{{ formatIndianCurrency($totalExpenseOutflow) }}</div>
         </div>
         <div class="cf-section-row">
             <div>
                 <div class="sr-name">Loan Repayment (EMI Paid)</div>
                 <div class="sr-note">EMI payments made on active loans</div>
             </div>
-            <div class="sr-amt" style="color:#F87171 !important;">₹{{ number_format($totalLoanOutflow,2) }}</div>
+            <div class="sr-amt" style="color:#F87171 !important;">{{ formatIndianCurrency($totalLoanOutflow) }}</div>
         </div>
         <div class="cf-section-total out">
             <span><i class="fa-solid fa-calculator" style="margin-right:7px;"></i>Total Outflow</span>
-            <span>₹{{ number_format($totalOutflow,2) }}</span>
+            <span>{{ formatIndianCurrency($totalOutflow) }}</span>
         </div>
     </div>
 </div>
@@ -339,7 +339,7 @@
         <span style="font-size:12.5px;font-weight:700;opacity:.85;color:#FFFFFF;">(Total Inflow − Total Outflow)</span>
     </span>
     <span style="font-size:24px;font-family:monospace;">
-        {{ $isPositive ? '' : '−' }}₹{{ number_format(abs($netCashFlow),2) }}
+        {{ $isPositive ? '' : '−' }}{{ formatIndianCurrency(abs($netCashFlow)) }}
     </span>
 </div>
 
@@ -368,10 +368,10 @@
                     <td style="font-weight:700;color:#FFFFFF;">
                         {{ \Carbon\Carbon::createFromFormat('Y-m', $row['month'])->format('F Y') }}
                     </td>
-                    <td class="amt" style="color:#34D399 !important;font-weight:700;">₹{{ number_format($row['inflow'],2) }}</td>
-                    <td class="amt" style="color:#F87171 !important;font-weight:700;">₹{{ number_format($row['outflow'],2) }}</td>
+                    <td class="amt" style="color:#34D399 !important;font-weight:700;">{{ formatIndianCurrency($row['inflow']) }}</td>
+                    <td class="amt" style="color:#F87171 !important;font-weight:700;">{{ formatIndianCurrency($row['outflow']) }}</td>
                     <td class="amt" style="font-weight:800;color:{{ $rowPos ? '#34D399' : '#F87171' }} !important;">
-                        {{ $rowPos ? '' : '−' }}₹{{ number_format(abs($row['net']),2) }}
+                        {{ $rowPos ? '' : '−' }}{{ formatIndianCurrency(abs($row['net'])) }}
                     </td>
                 </tr>
                 @endforeach
@@ -379,10 +379,10 @@
             <tfoot>
                 <tr>
                     <td style="color:#FFFFFF !important;font-weight:800;">Total</td>
-                    <td class="amt" style="color:#34D399 !important;font-size:14px;font-weight:800;">₹{{ number_format($totalInflow,2) }}</td>
-                    <td class="amt" style="color:#F87171 !important;font-size:14px;font-weight:800;">₹{{ number_format($totalOutflow,2) }}</td>
+                    <td class="amt" style="color:#34D399 !important;font-size:14px;font-weight:800;">{{ formatIndianCurrency($totalInflow) }}</td>
+                    <td class="amt" style="color:#F87171 !important;font-size:14px;font-weight:800;">{{ formatIndianCurrency($totalOutflow) }}</td>
                     <td class="amt" style="font-size:15px;font-weight:800;color:{{ $isPositive ? '#34D399' : '#F87171' }} !important;">
-                        {{ $isPositive ? '' : '−' }}₹{{ number_format(abs($netCashFlow),2) }}
+                        {{ $isPositive ? '' : '−' }}{{ formatIndianCurrency(abs($netCashFlow)) }}
                     </td>
                 </tr>
             </tfoot>
@@ -463,7 +463,7 @@
                         @endif
                     </td>
                     <td class="amt" style="font-weight:800;font-size:14px;color:{{ $txn['type']==='inflow' ? '#34D399' : '#F87171' }} !important;">
-                        {{ $txn['type'] === 'outflow' ? '−' : '+' }}₹{{ number_format($txn['amount'],2) }}
+                        {{ $txn['type'] === 'outflow' ? '−' : '+' }}{{ formatIndianCurrency($txn['amount']) }}
                     </td>
                 </tr>
                 @endforeach
@@ -476,10 +476,10 @@
                     </td>
                     <td></td>
                     <td class="amt">
-                        <div style="font-size:13.5px;color:#34D399 !important;font-weight:800;">+₹{{ number_format($totalInflow,2) }}</div>
-                        <div style="font-size:13.5px;color:#F87171 !important;font-weight:800;">−₹{{ number_format($totalOutflow,2) }}</div>
+                        <div style="font-size:13.5px;color:#34D399 !important;font-weight:800;">+{{ formatIndianCurrency($totalInflow) }}</div>
+                        <div style="font-size:13.5px;color:#F87171 !important;font-weight:800;">−{{ formatIndianCurrency($totalOutflow) }}</div>
                         <div style="font-size:15px;font-weight:800;color:{{ $isPositive ? '#34D399' : '#F87171' }} !important;border-top:1px solid rgba(255,255,255,0.18);margin-top:5px;padding-top:5px;">
-                            {{ $isPositive ? '' : '−' }}₹{{ number_format(abs($netCashFlow),2) }}
+                            {{ $isPositive ? '' : '−' }}{{ formatIndianCurrency(abs($netCashFlow)) }}
                         </div>
                     </td>
                 </tr>
@@ -491,12 +491,12 @@
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
                 margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);">
         <span style="font-size:13.5px;color:#FFFFFF !important;font-weight:700 !important;">
-            Inflow: <strong style="color:#34D399 !important;">₹{{ number_format($totalInflow,2) }}</strong>
+            Inflow: <strong style="color:#34D399 !important;">{{ formatIndianCurrency($totalInflow) }}</strong>
             &nbsp;−&nbsp;
-            Outflow: <strong style="color:#F87171 !important;">₹{{ number_format($totalOutflow,2) }}</strong>
+            Outflow: <strong style="color:#F87171 !important;">{{ formatIndianCurrency($totalOutflow) }}</strong>
             &nbsp;=&nbsp;
             <strong style="color:{{ $isPositive ? '#34D399' : '#F87171' }} !important;">
-                Net {{ $isPositive ? 'Surplus' : 'Deficit' }} ₹{{ number_format(abs($netCashFlow),2) }}
+                Net {{ $isPositive ? 'Surplus' : 'Deficit' }} {{ formatIndianCurrency(abs($netCashFlow)) }}
             </strong>
         </span>
         <span style="font-size:13px;color:#FFFFFF !important;font-weight:700 !important;">

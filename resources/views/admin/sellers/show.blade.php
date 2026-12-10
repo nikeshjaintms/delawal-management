@@ -197,9 +197,9 @@
                             <strong style="color: #34D399;">{{ number_format($pm->total_area, 2) }}</strong>
                             <small style="color: #94A3B8;">{{ $pm->area_unit ?? 'Sq.Ft' }}</small>
                         </td>
-                        <td><strong style="color: #60A5FA;">₹{{ number_format($pm->purchase_price, 2) }}</strong></td>
-                        <td><span style="color: #34D399; font-weight: 700;">₹{{ number_format($pm->paid_amount, 2) }}</span></td>
-                        <td><span style="color: {{ $pm->due_amount > 0 ? '#F87171' : '#94A3B8' }}; font-weight: 700;">₹{{ number_format($pm->due_amount, 2) }}</span></td>
+                        <td><strong style="color: #60A5FA;">{{ formatIndianCurrency($pm->purchase_price) }}</strong></td>
+                        <td><span style="color: #34D399; font-weight: 700;">{{ formatIndianCurrency($pm->paid_amount) }}</span></td>
+                        <td><span style="color: {{ $pm->due_amount > 0 ? '#F87171' : '#94A3B8' }}; font-weight: 700;">{{ formatIndianCurrency($pm->due_amount) }}</span></td>
                         <td>
                             @php $pStatus = strtolower($pm->payment_status ?? 'unpaid'); @endphp
                             @if($pStatus === 'paid')

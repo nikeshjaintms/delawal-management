@@ -372,7 +372,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
             <div class="kpi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
             <div>
                 <div class="kpi-label">Total {{ ($activeType ?? '') === 'Rental' ? 'Rental Expenses' : 'Expense' }}</div>
-                <div class="kpi-value">₹{{ number_format($totalAmount, 2) }}</div>
+                <div class="kpi-value">{{ formatIndianCurrency($totalAmount) }}</div>
             </div>
         </div>
 
@@ -383,7 +383,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
             </div>
             <div>
                 <div class="kpi-label">Tenant Recoverable</div>
-                <div class="kpi-value">₹{{ number_format($recoverableTotal ?? 0, 2) }}</div>
+                <div class="kpi-value">{{ formatIndianCurrency($recoverableTotal ?? 0) }}</div>
             </div>
         </div>
 
@@ -391,7 +391,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
             <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
             <div>
                 <div class="kpi-label">Recovered Amount</div>
-                <div class="kpi-value">₹{{ number_format($recoveredTotal ?? 0, 2) }}</div>
+                <div class="kpi-value">{{ formatIndianCurrency($recoveredTotal ?? 0) }}</div>
             </div>
         </div>
 
@@ -399,7 +399,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
             <div class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></div>
             <div>
                 <div class="kpi-label">Pending Recovery</div>
-                <div class="kpi-value">₹{{ number_format($pendingRecoveryTotal ?? 0, 2) }}</div>
+                <div class="kpi-value">{{ formatIndianCurrency($pendingRecoveryTotal ?? 0) }}</div>
             </div>
         </div>
         @else
@@ -407,7 +407,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
             <div class="kpi-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
             <div>
                 <div class="kpi-label">Direct Expenses</div>
-                <div class="kpi-value">₹{{ number_format($directExpensesTotal ?? 0, 2) }}</div>
+                <div class="kpi-value">{{ formatIndianCurrency($directExpensesTotal ?? 0) }}</div>
             </div>
         </div>
 
@@ -415,7 +415,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
             <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
             <div>
                 <div class="kpi-label">Approved ({{ $expenses->total() }} Rec)</div>
-                <div class="kpi-value">₹{{ number_format($approvedAmount ?? 0, 2) }}</div>
+                <div class="kpi-value">{{ formatIndianCurrency($approvedAmount ?? 0) }}</div>
             </div>
         </div>
 
@@ -423,7 +423,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
             <div class="kpi-icon"><i class="fa-solid fa-clock"></i></div>
             <div>
                 <div class="kpi-label">Pending Approval</div>
-                <div class="kpi-value">₹{{ number_format($pendingAmount ?? 0, 2) }}</div>
+                <div class="kpi-value">{{ formatIndianCurrency($pendingAmount ?? 0) }}</div>
             </div>
         </div>
         @endif
@@ -540,14 +540,14 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                             @endif
                         </td>
 
-                        <td class="amount-col">₹{{ number_format($expense->amount, 2) }}</td>
+                        <td class="amount-col">{{ formatIndianCurrency($expense->amount) }}</td>
 
                         {{-- Tenant Recovery --}}
                         <td>
                             @if($expense->is_tenant_recoverable)
                                 <div style="display:flex; flex-direction:column; gap:3px;">
                                     <span style="font-size:12px; font-weight:800; color:#34D399;">
-                                        ₹{{ number_format($expense->recovery_amount ?: $expense->amount, 2) }}
+                                        {{ formatIndianCurrency($expense->recovery_amount ?: $expense->amount) }}
                                     </span>
                                     @php
                                         $recSt = $expense->recovery_status ?: 'Pending';
@@ -600,7 +600,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                                 {{ $expense->paid_to ?? '—' }}
                             @endif
                         </td>
-                        <td class="amount-col">₹{{ number_format($expense->amount, 2) }}</td>
+                        <td class="amount-col">{{ formatIndianCurrency($expense->amount) }}</td>
                     @elseif(($activeType ?? '') === 'Project')
                         {{-- Project only --}}
                         <td>
@@ -623,7 +623,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                                 {{ $expense->paid_to ?? '—' }}
                             @endif
                         </td>
-                        <td class="amount-col">₹{{ number_format($expense->amount, 2) }}</td>
+                        <td class="amount-col">{{ formatIndianCurrency($expense->amount) }}</td>
                     @elseif(in_array(($activeType ?? ''), ['General', 'Personal']))
                         {{-- General / Personal --}}
                         <td style="color:#CBD5E1;">
@@ -638,7 +638,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                                 {{ $expense->paid_to ?? '—' }}
                             @endif
                         </td>
-                        <td class="amount-col">₹{{ number_format($expense->amount, 2) }}</td>
+                        <td class="amount-col">{{ formatIndianCurrency($expense->amount) }}</td>
                     @else
                         {{-- All Expenses (Default) --}}
                         <td>
@@ -680,7 +680,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                                 {{ $expense->paid_to ?? '—' }}
                             @endif
                         </td>
-                        <td class="amount-col">₹{{ number_format($expense->amount, 2) }}</td>
+                        <td class="amount-col">{{ formatIndianCurrency($expense->amount) }}</td>
                     @endif
                     <td>
                         @if($expense->payment_mode)

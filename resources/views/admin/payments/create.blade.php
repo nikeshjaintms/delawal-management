@@ -193,7 +193,7 @@ textarea.form-control { resize: vertical; min-height: 90px; }
                                 {{ old('property_sale_id') == $booking->id ? 'selected' : '' }}>
                             #{{ $booking->id }} — {{ $bPropNames }}
                             @if($bProp?->property_code) ({{ $bProp->property_code }}) @endif
-                            — {{ $booking->customer->name ?? '' }} (Deal: ₹{{ number_format($booking->sale_amount, 2) }})
+                            — {{ $booking->customer->name ?? '' }} (Deal: {{ formatIndianCurrency($booking->sale_amount) }})
                         </option>
                     @endforeach
                 </select>

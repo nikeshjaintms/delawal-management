@@ -521,6 +521,30 @@ class PdfFirmResolutionTest extends TestCase
         $this->assertSame(2, substr_count($bsTwoPageHtml, 'class="delawala-pdf-header"'));
         $this->assertSame(2, substr_count($bsTwoPageHtml, 'class="delawala-pdf-footer"'));
 
+        // On-screen Balance Sheet view uses Indian numbering format (e.g. 5,00,000.00 not 500,000.00)
+        $screenBsHtml = view('admin.reports.balance-sheet', [
+            'errors' => new \Illuminate\Support\ViewErrorBag(),
+            'cashReceived' => 500000,
+            'rentalCashReceived' => 0,
+            'totalCashAndBank' => 500000,
+            'receivables' => 0,
+            'propertyValue' => 0,
+            'materialStockValue' => 0,
+            'securityDeposits' => 0,
+            'totalAssets' => 500000,
+            'loanOutstanding' => 0,
+            'loanTotal' => 0,
+            'loanPaid' => 0,
+            'unpaidExpenses' => 0,
+            'creditNotePayable' => 0,
+            'totalLiabilities' => 0,
+            'netWorth' => 500000,
+            'firms' => collect([$this->essaFirm]),
+            'projects' => collect(),
+        ])->render();
+        $this->assertStringContainsString('₹5,00,000.00', $screenBsHtml);
+        $this->assertStringNotContainsString('500,000.00', $screenBsHtml);
+
         $plHtml = view('admin.reports.profit-loss-pdf', [
             'propertySalesRevenue' => 450000,
             'rentalRevenue' => 50000,

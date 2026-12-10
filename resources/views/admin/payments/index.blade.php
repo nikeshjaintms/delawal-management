@@ -176,10 +176,10 @@ select.search-input option { background: #101622 !important; color: #FFFFFF !imp
                                 #{{ $payment->property_sale_id }}
                             </a>
                         </td>
-                        <td class="amount-col">₹{{ number_format($payment->total_amount, 0) }}</td>
-                        <td class="amount-col paid-green">₹{{ number_format($payment->paid_amount, 0) }}</td>
+                        <td class="amount-col">{{ formatIndianCurrency($payment->total_amount, 0) }}</td>
+                        <td class="amount-col paid-green">{{ formatIndianCurrency($payment->paid_amount, 0) }}</td>
                         <td class="amount-col {{ $payment->pending_amount > 0 ? 'pending-red' : 'paid-green' }}">
-                            ₹{{ number_format($payment->pending_amount, 0) }}
+                            {{ formatIndianCurrency($payment->pending_amount, 0) }}
                         </td>
                         <td>
                             @if($payment->payment_mode)

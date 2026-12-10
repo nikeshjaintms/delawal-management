@@ -150,7 +150,7 @@
     <div class="summary-stats">
         <div class="stat-chip">
             <span class="stat-label">Monthly Rent</span>
-            <span class="stat-value gold">₹{{ number_format($rental->rent_amount, 0) }}</span>
+            <span class="stat-value gold">{{ formatIndianCurrency($rental->rent_amount, 0) }}</span>
         </div>
         <div class="stat-chip">
             <span class="stat-label">Rental Status</span>
@@ -210,14 +210,14 @@
                             <td style="color:#CBD5E1;">{{ $pay->property->propertyType->name ?? '—' }}</td>
                             <td style="color:#CBD5E1;">{{ $pay->property->property_code ?? '—' }}</td>
                             <td><span class="month-chip">{{ $pay->payment_month }} {{ $pay->payment_year }}</span></td>
-                            <td class="amount-fw">₹{{ number_format($pay->rent_amount, 0) }}</td>
+                            <td class="amount-fw">{{ formatIndianCurrency($pay->rent_amount, 0) }}</td>
                             <td style="color: {{ $maint > 0 ? '#FBBF24' : '#94A3B8' }}; font-weight: 600;">
-                                {{ $maint > 0 ? '₹' . number_format($maint, 0) : '—' }}
+                                {{ $maint > 0 ? formatIndianCurrency($maint, 0) : '—' }}
                             </td>
-                            <td style="color: #60A5FA; font-weight: 700;">₹{{ number_format($total, 0) }}</td>
-                            <td class="paid-green">₹{{ number_format($pay->paid_amount, 0) }}</td>
+                            <td style="color: #60A5FA; font-weight: 700;">{{ formatIndianCurrency($total, 0) }}</td>
+                            <td class="paid-green">{{ formatIndianCurrency($pay->paid_amount, 0) }}</td>
                             <td class="{{ $pay->pending_amount > 0 ? 'pending-red' : 'paid-green' }}">
-                                ₹{{ number_format($pay->pending_amount, 0) }}
+                                {{ formatIndianCurrency($pay->pending_amount, 0) }}
                             </td>
                             <td>
                                 @if($pay->payment_mode)

@@ -91,13 +91,13 @@
         <div class="financial-grid">
             <div class="fin-box">
                 <div class="fin-title">Total Price</div>
-                <div class="fin-amount blue">{{ $booking->total_amount ? '₹'.number_format($booking->total_amount, 2) : ($booking->property?->price ? '₹'.number_format($booking->property->price, 2) : '-') }}</div>
+                <div class="fin-amount blue">{{ $booking->total_amount ? formatIndianCurrency($booking->total_amount) : ($booking->property?->price ? formatIndianCurrency($booking->property->price) : '-') }}</div>
             </div>
             <div class="fin-box">
                 <div class="fin-title">Discount (-)</div>
                 <div class="fin-amount gold">
                     @if($booking->discount_amount > 0)
-                        ₹{{ number_format($booking->discount_amount, 2) }}
+                        {{ formatIndianCurrency($booking->discount_amount) }}
                         @if($booking->discount_type === 'percentage') ({{ $booking->discount_value }}%) @endif
                     @else
                         ₹0.00
@@ -106,15 +106,15 @@
             </div>
             <div class="fin-box">
                 <div class="fin-title">Net Payable</div>
-                <div class="fin-amount blue">{{ $booking->final_amount ? '₹'.number_format($booking->final_amount, 2) : ($booking->booking_amount ? '₹'.number_format($booking->booking_amount, 2) : '-') }}</div>
+                <div class="fin-amount blue">{{ $booking->final_amount ? formatIndianCurrency($booking->final_amount) : ($booking->booking_amount ? formatIndianCurrency($booking->booking_amount) : '-') }}</div>
             </div>
             <div class="fin-box">
                 <div class="fin-title">Paid / Booking</div>
-                <div class="fin-amount green">{{ $booking->booking_amount ? '₹'.number_format($booking->booking_amount, 2) : '₹0.00' }}</div>
+                <div class="fin-amount green">{{ $booking->booking_amount ? formatIndianCurrency($booking->booking_amount) : '₹0.00' }}</div>
             </div>
             <div class="fin-box">
                 <div class="fin-title">Balance Due</div>
-                <div class="fin-amount red">{{ $booking->remaining_amount !== null ? '₹'.number_format($booking->remaining_amount, 2) : '₹0.00' }}</div>
+                <div class="fin-amount red">{{ $booking->remaining_amount !== null ? formatIndianCurrency($booking->remaining_amount) : '₹0.00' }}</div>
             </div>
         </div>
     </div>
@@ -163,7 +163,7 @@
                                 </div>
                                 @if($p->price)
                                     <div style="font-size: 12px; font-weight: 700; color: #34D399; white-space: nowrap;">
-                                        ₹{{ number_format($p->price, 2) }}
+                                        {{ formatIndianCurrency($p->price) }}
                                     </div>
                                 @endif
                             </div>

@@ -516,7 +516,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="kpi-icon-box"><i class="fa-solid fa-calculator"></i></div>
         <div class="kpi-content">
             <div class="kpi-label">{{ request('project_id') ? 'Selected Project Total' : 'Grand Total Expenses' }}</div>
-            <div class="kpi-value">₹{{ number_format($grandTotal, 2) }}</div>
+            <div class="kpi-value">{{ formatIndianCurrency($grandTotal) }}</div>
             <div class="kpi-sub">{{ request('project_id') ? 'Single Project Ledger' : 'Across '.$totalProjectsWithExpenses.' Active Projects' }}</div>
         </div>
     </div>
@@ -525,7 +525,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="kpi-icon-box"><i class="fa-solid fa-file-invoice"></i></div>
         <div class="kpi-content">
             <div class="kpi-label">PO &amp; Procurement Cost</div>
-            <div class="kpi-value">₹{{ number_format($grandPoTotal, 2) }}</div>
+            <div class="kpi-value">{{ formatIndianCurrency($grandPoTotal) }}</div>
             <div class="kpi-sub">Materials &amp; Purchase Orders</div>
         </div>
     </div>
@@ -534,7 +534,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="kpi-icon-box"><i class="fa-solid fa-receipt"></i></div>
         <div class="kpi-content">
             <div class="kpi-label">Direct Site Expenses</div>
-            <div class="kpi-value">₹{{ number_format($grandDirectTotal, 2) }}</div>
+            <div class="kpi-value">{{ formatIndianCurrency($grandDirectTotal) }}</div>
             <div class="kpi-sub">Labour, Fuel, Operations &amp; Site</div>
         </div>
     </div>
@@ -543,7 +543,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="kpi-icon-box"><i class="fa-solid fa-helmet-safety"></i></div>
         <div class="kpi-content">
             <div class="kpi-label">Contractor Payments</div>
-            <div class="kpi-value">₹{{ number_format($grandContractorTotal, 2) }}</div>
+            <div class="kpi-value">{{ formatIndianCurrency($grandContractorTotal) }}</div>
             <div class="kpi-sub">Contractor Work &amp; Installments</div>
         </div>
     </div>
@@ -552,7 +552,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="kpi-icon-box"><i class="fa-solid fa-handshake"></i></div>
         <div class="kpi-content">
             <div class="kpi-label">Broker Commissions</div>
-            <div class="kpi-value">₹{{ number_format($grandBrokerTotal, 2) }}</div>
+            <div class="kpi-value">{{ formatIndianCurrency($grandBrokerTotal) }}</div>
             <div class="kpi-sub">Agent Sales Payouts</div>
         </div>
     </div>
@@ -561,7 +561,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="kpi-icon-box"><i class="fa-solid fa-mountain-sun"></i></div>
         <div class="kpi-content">
             <div class="kpi-label">Land &amp; Acquisition</div>
-            <div class="kpi-value">₹{{ number_format($grandLandTotal, 2) }}</div>
+            <div class="kpi-value">{{ formatIndianCurrency($grandLandTotal) }}</div>
             <div class="kpi-sub">Seller &amp; Registry Payments</div>
         </div>
     </div>
@@ -570,10 +570,10 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="kpi-icon-box"><i class="fa-solid fa-circle-check"></i></div>
         <div class="kpi-content">
             <div class="kpi-label">Approved &amp; Paid</div>
-            <div class="kpi-value">₹{{ number_format($grandApprovedTotal, 2) }}</div>
+            <div class="kpi-value">{{ formatIndianCurrency($grandApprovedTotal) }}</div>
             <div class="kpi-sub">
                 @if($grandPendingTotal > 0)
-                    <span style="color: #F87171; font-weight: 600;">Pending: ₹{{ number_format($grandPendingTotal, 2) }}</span>
+                    <span style="color: #F87171; font-weight: 600;">Pending: {{ formatIndianCurrency($grandPendingTotal) }}</span>
                 @else
                     <span style="color: #34D399; font-weight: 600;">All Approved &amp; Settled</span>
                 @endif
@@ -691,7 +691,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
 
             <div class="project-cost-badge">
                 <div class="badge-label">Project Total Expense</div>
-                <div class="badge-amount">₹{{ number_format($pData['totalCost'], 2) }}</div>
+                <div class="badge-amount">{{ formatIndianCurrency($pData['totalCost']) }}</div>
             </div>
         </div>
 
@@ -701,7 +701,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 <i class="fa-solid fa-file-invoice" style="color: #C4B5FD;"></i>
                 <div>
                     <div class="b-label">PO &amp; Materials</div>
-                    <div class="b-val" style="color: #C4B5FD;">₹{{ number_format($pData['poCost'], 2) }}</div>
+                    <div class="b-val" style="color: #C4B5FD;">{{ formatIndianCurrency($pData['poCost']) }}</div>
                 </div>
             </div>
 
@@ -709,7 +709,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 <i class="fa-solid fa-receipt" style="color: #60A5FA;"></i>
                 <div>
                     <div class="b-label">Direct Site Expense</div>
-                    <div class="b-val" style="color: #60A5FA;">₹{{ number_format($pData['directCost'], 2) }}</div>
+                    <div class="b-val" style="color: #60A5FA;">{{ formatIndianCurrency($pData['directCost']) }}</div>
                 </div>
             </div>
 
@@ -717,7 +717,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 <i class="fa-solid fa-helmet-safety" style="color: #FB7185;"></i>
                 <div>
                     <div class="b-label">Contractor Payments</div>
-                    <div class="b-val" style="color: #FB7185;">₹{{ number_format($pData['contractorCost'], 2) }}</div>
+                    <div class="b-val" style="color: #FB7185;">{{ formatIndianCurrency($pData['contractorCost']) }}</div>
                 </div>
             </div>
 
@@ -725,7 +725,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 <i class="fa-solid fa-handshake" style="color: #D8B4FE;"></i>
                 <div>
                     <div class="b-label">Broker Commission</div>
-                    <div class="b-val" style="color: #D8B4FE;">₹{{ number_format($pData['brokerCost'], 2) }}</div>
+                    <div class="b-val" style="color: #D8B4FE;">{{ formatIndianCurrency($pData['brokerCost']) }}</div>
                 </div>
             </div>
 
@@ -733,7 +733,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 <i class="fa-solid fa-mountain-sun" style="color: #5EEAD4;"></i>
                 <div>
                     <div class="b-label">Land Acquisition</div>
-                    <div class="b-val" style="color: #5EEAD4;">₹{{ number_format($pData['landCost'], 2) }}</div>
+                    <div class="b-val" style="color: #5EEAD4;">{{ formatIndianCurrency($pData['landCost']) }}</div>
                 </div>
             </div>
 
@@ -741,7 +741,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 <i class="fa-solid fa-circle-check" style="color: #34D399;"></i>
                 <div>
                     <div class="b-label">Approved / Settled</div>
-                    <div class="b-val" style="color: #34D399;">₹{{ number_format($pData['approvedCost'], 2) }}</div>
+                    <div class="b-val" style="color: #34D399;">{{ formatIndianCurrency($pData['approvedCost']) }}</div>
                 </div>
             </div>
 
@@ -749,7 +749,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 <i class="fa-solid fa-clock" style="color: #FBBF24;"></i>
                 <div>
                     <div class="b-label">Pending Approval</div>
-                    <div class="b-val" style="color: #FBBF24;">₹{{ number_format($pData['pendingCost'], 2) }}</div>
+                    <div class="b-val" style="color: #FBBF24;">{{ formatIndianCurrency($pData['pendingCost']) }}</div>
                 </div>
             </div>
         </div>
@@ -768,7 +768,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                     elseif ($catName === 'Land & Acquisition Payment') $catClass = 'cat-land';
                 @endphp
                 <div class="cat-pill {{ $catClass }}">
-                    <span>{{ $catName }}: <strong>₹{{ number_format($cDetails['total'], 2) }}</strong></span>
+                    <span>{{ $catName }}: <strong>{{ formatIndianCurrency($cDetails['total']) }}</strong></span>
                     <span class="c-count">{{ $cDetails['count'] }}</span>
                 </div>
             @endforeach
@@ -854,7 +854,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                                 {{ $exp->paid_to ?: ($exp->vendor->name ?? ($exp->purchaseOrder?->vendor?->name ?? '—')) }}
                             </td>
                             <td>
-                                <strong style="color: #F87171; font-size: 14px;">₹{{ number_format($exp->amount, 2) }}</strong>
+                                <strong style="color: #F87171; font-size: 14px;">{{ formatIndianCurrency($exp->amount) }}</strong>
                             </td>
                             <td>
                                 <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11px;">
@@ -954,7 +954,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                                 @endif
                             </td>
                             <td>
-                                <strong style="color: #F87171; font-size: 14px;">₹{{ number_format($cp->amount, 2) }}</strong>
+                                <strong style="color: #F87171; font-size: 14px;">{{ formatIndianCurrency($cp->amount) }}</strong>
                             </td>
                             <td>
                                 <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11px;">
@@ -1055,7 +1055,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                                 </span>
                             </td>
                             <td>
-                                <strong style="color: #F87171; font-size: 14px;">₹{{ number_format($bc->commission_amount, 2) }}</strong>
+                                <strong style="color: #F87171; font-size: 14px;">{{ formatIndianCurrency($bc->commission_amount) }}</strong>
                             </td>
                             <td>
                                 @php $bSt = strtolower($bc->payment_status ?: 'paid'); @endphp
@@ -1128,7 +1128,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                                 </span>
                             </td>
                             <td>
-                                <strong style="color: #F87171; font-size: 14px;">₹{{ number_format($lp->amount, 2) }}</strong>
+                                <strong style="color: #F87171; font-size: 14px;">{{ formatIndianCurrency($lp->amount) }}</strong>
                             </td>
                             <td>
                                 <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11px;">
@@ -1232,7 +1232,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
 
             <div class="project-cost-badge">
                 <div class="badge-label">General Total Expense</div>
-                <div class="badge-amount">₹{{ number_format($unallocatedTotal, 2) }}</div>
+                <div class="badge-amount">{{ formatIndianCurrency($unallocatedTotal) }}</div>
             </div>
         </div>
 
@@ -1249,7 +1249,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                     elseif ($catName === 'Land & Acquisition Payment') $catClass = 'cat-land';
                 @endphp
                 <div class="cat-pill {{ $catClass }}">
-                    <span>{{ $catName }}: <strong>₹{{ number_format($cDetails['total'], 2) }}</strong></span>
+                    <span>{{ $catName }}: <strong>{{ formatIndianCurrency($cDetails['total']) }}</strong></span>
                     <span class="c-count">{{ $cDetails['count'] }}</span>
                 </div>
             @endforeach
@@ -1308,7 +1308,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                                 {{ $exp->paid_to ?: ($exp->vendor->name ?? '—') }}
                             </td>
                             <td>
-                                <strong style="color: #F87171; font-size: 14px;">₹{{ number_format($exp->amount, 2) }}</strong>
+                                <strong style="color: #F87171; font-size: 14px;">{{ formatIndianCurrency($exp->amount) }}</strong>
                             </td>
                             <td>
                                 <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11px;">
@@ -1389,7 +1389,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                                 </span>
                             </td>
                             <td>
-                                <strong style="color: #F87171; font-size: 14px;">₹{{ number_format($cp->amount, 2) }}</strong>
+                                <strong style="color: #F87171; font-size: 14px;">{{ formatIndianCurrency($cp->amount) }}</strong>
                             </td>
                             <td>
                                 <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11px;">
@@ -1455,7 +1455,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                                 </span>
                             </td>
                             <td>
-                                <strong style="color: #F87171; font-size: 14px;">₹{{ number_format($bc->commission_amount, 2) }}</strong>
+                                <strong style="color: #F87171; font-size: 14px;">{{ formatIndianCurrency($bc->commission_amount) }}</strong>
                             </td>
                             <td>
                                 <span class="status-badge status-approved">
@@ -1499,7 +1499,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                                 <strong style="color: #FFFFFF;">{{ $lp->propertyMaster?->property_name ?? '—' }}</strong>
                             </td>
                             <td>
-                                <strong style="color: #F87171; font-size: 14px;">₹{{ number_format($lp->amount, 2) }}</strong>
+                                <strong style="color: #F87171; font-size: 14px;">{{ formatIndianCurrency($lp->amount) }}</strong>
                             </td>
                             <td>
                                 <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11px;">

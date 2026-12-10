@@ -242,7 +242,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <i class="fa-solid fa-arrow-trend-up" style="color:#34D399;font-size:18px;"></i>
         <div>
             <div class="total-label">Total Income</div>
-            <div class="total-amount">₹{{ number_format($totalAmount, 2) }}</div>
+            <div class="total-amount">{{ formatIndianCurrency($totalAmount) }}</div>
         </div>
         <div class="rec-count">
             <i class="fa-solid fa-list-ul" style="color:#CBD5E1;"></i>
@@ -293,7 +293,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                         <span class="type-chip type-{{ $typeSlug }}">{{ $income->income_type ?? '—' }}</span>
                     </td>
                     <td style="color:#CBD5E1;">{{ $income->received_from ?? '—' }}</td>
-                    <td class="amount-col">₹{{ number_format($income->amount, 2) }}</td>
+                    <td class="amount-col">{{ formatIndianCurrency($income->amount) }}</td>
                     <td>
                         @if($income->paymentMode)
                             <span class="mode-chip">{{ $income->paymentMode->name }}</span>

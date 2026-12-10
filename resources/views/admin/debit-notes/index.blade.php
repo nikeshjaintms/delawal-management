@@ -166,7 +166,7 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
 
     <div class="total-bar">
         <i class="fa-solid fa-circle-minus" style="color:#F87171;font-size:22px;"></i>
-        <div><div class="tl">Total Debit Amount</div><div class="tv">₹{{ number_format($totalDebit,2) }}</div></div>
+        <div><div class="tl">Total Debit Amount</div><div class="tv">{{ formatIndianCurrency($totalDebit) }}</div></div>
         <div class="tc"><i class="fa-solid fa-list-ul"></i> {{ $debitNotes->total() }} record{{ $debitNotes->total()!=1?'s':'' }}</div>
     </div>
 
@@ -199,9 +199,9 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                     <td style="font-size:13px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#CBD5E1;">
                         {{ $dn->reason ? \Illuminate\Support\Str::limit($dn->reason, 35) : '—' }}
                     </td>
-                    <td style="text-align:right;font-size:13px;color:#E2E8F0;">₹{{ number_format($dn->taxable_amount,2) }}</td>
-                    <td style="text-align:right;color:#F87171;font-weight:700;">₹{{ number_format($dn->total_gst,2) }}</td>
-                    <td style="text-align:right;color:#F87171;font-weight:800;font-size:14.5px;">₹{{ number_format($dn->debit_amount,2) }}</td>
+                    <td style="text-align:right;font-size:13px;color:#E2E8F0;">{{ formatIndianCurrency($dn->taxable_amount) }}</td>
+                    <td style="text-align:right;color:#F87171;font-weight:700;">{{ formatIndianCurrency($dn->total_gst) }}</td>
+                    <td style="text-align:right;color:#F87171;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($dn->debit_amount) }}</td>
                     <td style="text-align:center;"><span class="dn-badge {{ $badge }}">{{ $dn->status }}</span></td>
                     <td>
                         <div class="action-buttons-wrap">

@@ -444,7 +444,7 @@
                                 <input type="number" step="0.01" min="0" name="items[{{ $idx }}][discount_amount]" class="f-control item-discount" value="{{ $item->discount_amount }}" oninput="calculateTotals()">
                             </td>
                             <td style="text-align: right; font-weight: 700; color: #FFFFFF; font-size: 14px;">
-                                <span class="row-total-display">₹{{ number_format($item->total_price, 2) }}</span>
+                                <span class="row-total-display">{{ formatIndianCurrency($item->total_price) }}</span>
                             </td>
                             <td style="text-align: center;">
                                 <button type="button" class="btn-remove-row" onclick="removeRow(this)" title="Remove Item">
@@ -466,7 +466,7 @@
             <div class="calc-summary-card">
                 <div class="calc-row">
                     <span>Subtotal</span>
-                    <strong id="subtotalDisplay">₹{{ number_format($invoice->subtotal, 2) }}</strong>
+                    <strong id="subtotalDisplay">{{ formatIndianCurrency($invoice->subtotal) }}</strong>
                 </div>
 
                 <div class="calc-row">
@@ -502,15 +502,15 @@
 
                 <div class="calc-row" id="cgstRow" style="font-size: 12.5px; color: #94A3B8;">
                     <span>CGST</span>
-                    <span id="cgstDisplay">₹{{ number_format($invoice->cgst_amount, 2) }}</span>
+                    <span id="cgstDisplay">{{ formatIndianCurrency($invoice->cgst_amount) }}</span>
                 </div>
                 <div class="calc-row" id="sgstRow" style="font-size: 12.5px; color: #94A3B8;">
                     <span>SGST</span>
-                    <span id="sgstDisplay">₹{{ number_format($invoice->sgst_amount, 2) }}</span>
+                    <span id="sgstDisplay">{{ formatIndianCurrency($invoice->sgst_amount) }}</span>
                 </div>
                 <div class="calc-row" id="igstRow" style="display: none; font-size: 12.5px; color: #94A3B8;">
                     <span>IGST</span>
-                    <span id="igstDisplay">₹{{ number_format($invoice->igst_amount, 2) }}</span>
+                    <span id="igstDisplay">{{ formatIndianCurrency($invoice->igst_amount) }}</span>
                 </div>
 
                 <div class="calc-row">
@@ -520,7 +520,7 @@
 
                 <div class="calc-row grand-total">
                     <span>Grand Total</span>
-                    <span class="val" id="grandTotalDisplay">₹{{ number_format($invoice->total_amount, 2) }}</span>
+                    <span class="val" id="grandTotalDisplay">{{ formatIndianCurrency($invoice->total_amount) }}</span>
                 </div>
             </div>
         </div>
@@ -561,7 +561,7 @@
             </div>
             <div class="form-group">
                 <label class="form-label">Total Amount Paid (₹)</label>
-                <input type="text" readonly class="f-control" style="background: rgba(15, 23, 42, 0.6); font-weight: 700; color: #34D399;" value="₹{{ number_format($invoice->paid_amount ?? 0, 2) }}">
+                <input type="text" readonly class="f-control" style="background: rgba(15, 23, 42, 0.6); font-weight: 700; color: #34D399;" value="{{ formatIndianCurrency($invoice->paid_amount ?? 0) }}">
             </div>
         </div>
     </div>

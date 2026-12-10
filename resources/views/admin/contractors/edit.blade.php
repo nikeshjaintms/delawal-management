@@ -367,9 +367,9 @@ textarea.form-control { resize: vertical; min-height: 80px; }
         <div class="form-group">
             <label class="form-label">Payment Summary</label>
             <div style="background: rgba(16, 22, 34, 0.7); border: 1.5px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 8px 14px; font-size: 13px; display: flex; align-items: center; justify-content: space-between; height: 44px;">
-                <span>Paid: <strong style="color: #34D399;">₹{{ number_format($contractor->paid_amount ?? 0, 2) }}</strong></span>
+                <span>Paid: <strong style="color: #34D399;">{{ formatIndianCurrency($contractor->paid_amount ?? 0) }}</strong></span>
                 <span style="color: rgba(255,255,255,0.2);">|</span>
-                <span>Due: <strong style="color: #F87171;">₹{{ number_format($contractor->due_amount ?? 0, 2) }}</strong></span>
+                <span>Due: <strong style="color: #F87171;">{{ formatIndianCurrency($contractor->due_amount ?? 0) }}</strong></span>
             </div>
             <small style="color: #94A3B8; font-size: 11px; margin-top: 3px; display: block;">Individual payment installments are managed directly on the Contractor View page.</small>
         </div>

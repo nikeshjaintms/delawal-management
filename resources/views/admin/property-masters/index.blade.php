@@ -197,7 +197,7 @@
                         <td>{{ $property->firm->firm_name ?? '-' }}</td>
                         <td>
                             @if($property->purchase_price > 0)
-                                <strong style="color: #60A5FA; font-size: 14px;">₹{{ number_format($property->purchase_price, 2) }}</strong>
+                                <strong style="color: #60A5FA; font-size: 14px;">{{ formatIndianCurrency($property->purchase_price) }}</strong>
                                 @if($property->purchase_date)
                                     <div style="font-size: 11px; color: #94A3B8;">{{ date('d M Y', strtotime($property->purchase_date)) }}</div>
                                 @endif
@@ -208,10 +208,10 @@
                         <td>
                             @if($property->purchase_price > 0)
                                 <div style="font-size: 12px; color: #34D399; font-weight: 700;">
-                                    <i class="fa-solid fa-check"></i> ₹{{ number_format($property->paid_amount ?? 0, 2) }}
+                                    <i class="fa-solid fa-check"></i> {{ formatIndianCurrency($property->paid_amount ?? 0) }}
                                 </div>
                                 <div style="font-size: 12px; color: {{ ($property->due_amount ?? 0) > 0 ? '#F87171' : '#94A3B8' }}; font-weight: 700;">
-                                    <i class="fa-solid fa-clock"></i> ₹{{ number_format($property->due_amount ?? 0, 2) }}
+                                    <i class="fa-solid fa-clock"></i> {{ formatIndianCurrency($property->due_amount ?? 0) }}
                                 </div>
                             @else
                                 <span style="color: #94A3B8;">—</span>

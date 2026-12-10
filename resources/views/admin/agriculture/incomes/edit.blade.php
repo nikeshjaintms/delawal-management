@@ -245,7 +245,7 @@ select.form-control-glass option { background: #0F172A !important; color: #FFFFF
 <div class="form-header">
     <div class="form-title">
         <h2><i class="fa-solid fa-pen-to-square" style="color: #34D399;"></i> Edit Agriculture Income / Crop Sale</h2>
-        <p>Update crop sale for {{ $income->crop_product }} (Total: ₹{{ number_format($income->total_amount, 2) }}).</p>
+        <p>Update crop sale for {{ $income->crop_product }} (Total: {{ formatIndianCurrency($income->total_amount) }}).</p>
     </div>
     <a href="{{ route('agriculture.incomes.index') }}" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back to Incomes</a>
 </div>

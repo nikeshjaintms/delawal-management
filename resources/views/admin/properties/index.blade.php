@@ -404,7 +404,7 @@
                         <td>
                             @if($property->price !== null)
                                 <span class="price-chip">
-                                    ₹{{ number_format($property->price, 2) }}
+                                    {{ formatIndianCurrency($property->price) }}
                                 </span>
                             @else
                                 -

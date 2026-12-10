@@ -215,7 +215,7 @@ select.search-input option { background: #101622 !important; color: #FFFFFF !imp
         <div class="ps-kpi-icon ik-blue"><i class="fa-solid fa-handshake"></i></div>
         <div class="ps-kpi-info">
             <span class="ps-kpi-label">Total Sales (Sell Value)</span>
-            <span class="ps-kpi-value" style="color: #60A5FA;">₹{{ number_format($totalSalesRevenue ?? 0, 2) }}</span>
+            <span class="ps-kpi-value" style="color: #60A5FA;">{{ formatIndianCurrency($totalSalesRevenue ?? 0) }}</span>
             <span class="ps-kpi-sub" style="color: #93C5FD;">{{ $totalSalesCount ?? 0 }} Transactions</span>
         </div>
     </div>
@@ -223,7 +223,7 @@ select.search-input option { background: #101622 !important; color: #FFFFFF !imp
         <div class="ps-kpi-icon ik-amber"><i class="fa-solid fa-cart-shopping"></i></div>
         <div class="ps-kpi-info">
             <span class="ps-kpi-label">Purchase Cost (Lidhi Price)</span>
-            <span class="ps-kpi-value" style="color: #FBBF24;">₹{{ number_format($totalSalesPurchaseCost ?? 0, 2) }}</span>
+            <span class="ps-kpi-value" style="color: #FBBF24;">{{ formatIndianCurrency($totalSalesPurchaseCost ?? 0) }}</span>
             <span class="ps-kpi-sub" style="color: #FDE68A;">Acquisition Cost</span>
         </div>
     </div>
@@ -231,7 +231,7 @@ select.search-input option { background: #101622 !important; color: #FFFFFF !imp
         <div class="ps-kpi-icon {{ ($totalSalesProfit ?? 0) >= 0 ? 'ik-green' : 'ik-red' }}"><i class="fa-solid fa-{{ ($totalSalesProfit ?? 0) >= 0 ? 'arrow-trend-up' : 'arrow-trend-down' }}"></i></div>
         <div class="ps-kpi-info">
             <span class="ps-kpi-label">Total Realized Profit</span>
-            <span class="ps-kpi-value" style="color: {{ ($totalSalesProfit ?? 0) >= 0 ? '#34D399' : '#F87171' }};">₹{{ number_format($totalSalesProfit ?? 0, 2) }}</span>
+            <span class="ps-kpi-value" style="color: {{ ($totalSalesProfit ?? 0) >= 0 ? '#34D399' : '#F87171' }};">{{ formatIndianCurrency($totalSalesProfit ?? 0) }}</span>
             <span class="ps-kpi-sub" style="color: {{ ($totalSalesProfit ?? 0) >= 0 ? '#34D399' : '#F87171' }};">{{ ($totalSalesProfit ?? 0) >= 0 ? '+' : '' }}{{ $salesProfitMargin ?? 0 }}% Profit Margin</span>
         </div>
     </div>
@@ -239,8 +239,8 @@ select.search-input option { background: #101622 !important; color: #FFFFFF !imp
         <div class="ps-kpi-icon ik-teal"><i class="fa-solid fa-wallet"></i></div>
         <div class="ps-kpi-info">
             <span class="ps-kpi-label">Payment Collection</span>
-            <span class="ps-kpi-value" style="color: #34D399;">₹{{ number_format($totalPaidAmount ?? 0, 2) }}</span>
-            <span class="ps-kpi-sub" style="color: #CBD5E1;">Due: <strong style="color: {{ ($totalDueAmount ?? 0) > 0 ? '#F87171' : '#94A3B8' }};">₹{{ number_format($totalDueAmount ?? 0, 2) }}</strong></span>
+            <span class="ps-kpi-value" style="color: #34D399;">{{ formatIndianCurrency($totalPaidAmount ?? 0) }}</span>
+            <span class="ps-kpi-sub" style="color: #CBD5E1;">Due: <strong style="color: {{ ($totalDueAmount ?? 0) > 0 ? '#F87171' : '#94A3B8' }};">{{ formatIndianCurrency($totalDueAmount ?? 0) }}</strong></span>
         </div>
     </div>
 </div>
@@ -342,26 +342,26 @@ select.search-input option { background: #101622 !important; color: #FFFFFF !imp
                         <td>{{ $sale->sale_date ? \Carbon\Carbon::parse($sale->sale_date)->format('d M Y') : '-' }}</td>
                         <td>
                             @if($sale->sale_amount !== null)
-                                <strong style="color: #60A5FA; font-size: 14.5px;">₹{{ number_format($sale->sale_amount, 2) }}</strong>
+                                <strong style="color: #60A5FA; font-size: 14.5px;">{{ formatIndianCurrency($sale->sale_amount) }}</strong>
                             @else
                                 <span style="color: #94A3B8;">—</span>
                             @endif
                         </td>
                         <td>
-                            <div class="cost-badge" title="Total Invested (Purchase: ₹{{ number_format($sale->total_purchase_cost, 2) }} @if($sale->total_property_expenses > 0)+ Expenses: ₹{{ number_format($sale->total_property_expenses, 2) }}@endif)">
+                            <div class="cost-badge" title="Total Invested (Purchase: {{ formatIndianCurrency($sale->total_purchase_cost) }} @if($sale->total_property_expenses > 0)+ Expenses: {{ formatIndianCurrency($sale->total_property_expenses) }}@endif)">
                                 <i class="fa-solid fa-cart-shopping"></i>
-                                ₹{{ number_format($sale->total_cost_basis, 2) }}
+                                {{ formatIndianCurrency($sale->total_cost_basis) }}
                             </div>
                             @if($sale->total_property_expenses > 0)
                                 <div style="font-size: 10.5px; color: #FCD34D; margin-top: 2px; font-weight: 600;">
-                                    +₹{{ number_format($sale->total_property_expenses, 2) }} exp
+                                    +{{ formatIndianCurrency($sale->total_property_expenses) }} exp
                                 </div>
                             @endif
                         </td>
                         <td>
                             <div class="profit-badge {{ $netP >= 0 ? 'profit-pos' : 'profit-neg' }}" title="Net Realized Profit (Sale - Purchase - Commission)">
                                 <i class="fa-solid {{ $netP >= 0 ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down' }}"></i>
-                                <span>{{ $netP >= 0 ? '+' : '' }}₹{{ number_format($netP, 2) }}</span>
+                                <span>{{ $netP >= 0 ? '+' : '' }}{{ formatIndianCurrency($netP) }}</span>
                                 <span style="opacity: 0.85; font-size: 11px;">({{ $sale->profit_margin_percentage }}%)</span>
                             </div>
                         </td>
@@ -370,11 +370,11 @@ select.search-input option { background: #101622 !important; color: #FFFFFF !imp
                                 <div style="display: flex; flex-direction: column; gap: 3px;">
                                     <div style="font-size: 12.5px; color: #34D399; font-weight: 700; display: flex; align-items: center; gap: 5px;">
                                         <i class="fa-solid fa-circle-check" style="font-size: 11px;"></i>
-                                        <span>Paid: <strong>₹{{ number_format($sale->booking_amount ?? 0, 2) }}</strong></span>
+                                        <span>Paid: <strong>{{ formatIndianCurrency($sale->booking_amount ?? 0) }}</strong></span>
                                     </div>
                                     <div style="font-size: 12.5px; color: {{ ($sale->remaining_amount ?? 0) > 0 ? '#F87171' : '#94A3B8' }}; font-weight: 700; display: flex; align-items: center; gap: 5px;">
                                         <i class="fa-solid fa-clock" style="font-size: 11px;"></i>
-                                        <span>Due: <strong>₹{{ number_format($sale->remaining_amount ?? 0, 2) }}</strong></span>
+                                        <span>Due: <strong>{{ formatIndianCurrency($sale->remaining_amount ?? 0) }}</strong></span>
                                     </div>
                                 </div>
 
@@ -395,7 +395,7 @@ select.search-input option { background: #101622 !important; color: #FFFFFF !imp
                                                     @endif
                                                 </div>
                                                 <strong style="color: #34D399; font-size: 11.5px; font-weight: 800; white-space: nowrap;">
-                                                    ₹{{ number_format($pay->payment_amount, 2) }}
+                                                    {{ formatIndianCurrency($pay->payment_amount) }}
                                                 </strong>
                                             </div>
                                         @endforeach
@@ -418,7 +418,7 @@ select.search-input option { background: #101622 !important; color: #FFFFFF !imp
                                                 </span>
                                             </div>
                                             <strong style="color: #34D399; font-size: 11.5px; font-weight: 800; white-space: nowrap;">
-                                                ₹{{ number_format($sale->booking_amount, 2) }}
+                                                {{ formatIndianCurrency($sale->booking_amount) }}
                                             </strong>
                                         </div>
                                     </div>

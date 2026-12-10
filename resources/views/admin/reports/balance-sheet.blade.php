@@ -192,7 +192,7 @@
         <div class="bs-sum-icon asset"><i class="fa-solid fa-arrow-trend-up"></i></div>
         <div class="bs-sum-body">
             <div class="bs-sum-label">Total Assets</div>
-            <div class="bs-sum-value" style="color:#34D399 !important;">₹{{ number_format($totalAssets,2) }}</div>
+            <div class="bs-sum-value" style="color:#34D399 !important;">{{ formatIndianCurrency($totalAssets) }}</div>
             <div class="bs-sum-sub">Cash + Receivables + Property</div>
         </div>
     </div>
@@ -200,7 +200,7 @@
         <div class="bs-sum-icon liab"><i class="fa-solid fa-arrow-trend-down"></i></div>
         <div class="bs-sum-body">
             <div class="bs-sum-label">Total Liabilities</div>
-            <div class="bs-sum-value" style="color:#F87171 !important;">₹{{ number_format($totalLiabilities,2) }}</div>
+            <div class="bs-sum-value" style="color:#F87171 !important;">{{ formatIndianCurrency($totalLiabilities) }}</div>
             <div class="bs-sum-sub">Loans + Payables + Credit Notes + Deposits</div>
         </div>
     </div>
@@ -211,7 +211,7 @@
         <div class="bs-sum-body">
             <div class="bs-sum-label">Net Worth / Equity</div>
             <div class="bs-sum-value" style="color:{{ $isPositive ? '#34D399' : '#F87171' }} !important;">
-                {{ $isPositive ? '' : '−' }}₹{{ number_format(abs($netWorth),2) }}
+                {{ $isPositive ? '' : '−' }}{{ formatIndianCurrency(abs($netWorth)) }}
             </div>
             <div class="bs-sum-sub">Assets − Liabilities</div>
         </div>
@@ -271,7 +271,7 @@
                 <div class="bs-item-name">Cash / Bank — Sales Receipts</div>
                 <div class="bs-item-note">Payment amounts received from property sales</div>
             </div>
-            <div class="bs-item-amt" style="color:#34D399 !important;">₹{{ number_format($cashReceived,2) }}</div>
+            <div class="bs-item-amt" style="color:#34D399 !important;">{{ formatIndianCurrency($cashReceived) }}</div>
         </div>
 
         <div class="bs-item">
@@ -279,7 +279,7 @@
                 <div class="bs-item-name">Cash / Bank — Rental Collections</div>
                 <div class="bs-item-note">Rental payment amounts actually collected</div>
             </div>
-            <div class="bs-item-amt" style="color:#34D399 !important;">₹{{ number_format($rentalCashReceived,2) }}</div>
+            <div class="bs-item-amt" style="color:#34D399 !important;">{{ formatIndianCurrency($rentalCashReceived) }}</div>
         </div>
 
         <div class="bs-item">
@@ -287,7 +287,7 @@
                 <div class="bs-item-name">Receivables — Pending Customer Dues</div>
                 <div class="bs-item-note">Remaining amounts on pending/partial sales</div>
             </div>
-            <div class="bs-item-amt" style="color:#38BDF8 !important;">₹{{ number_format($receivables,2) }}</div>
+            <div class="bs-item-amt" style="color:#38BDF8 !important;">{{ formatIndianCurrency($receivables) }}</div>
         </div>
 
         <div class="bs-item">
@@ -295,7 +295,7 @@
                 <div class="bs-item-name">Property Value — Unsold / Booked</div>
                 <div class="bs-item-note">Listed price of available & booked properties</div>
             </div>
-            <div class="bs-item-amt" style="color:#C084FC !important;">₹{{ number_format($propertyValue,2) }}</div>
+            <div class="bs-item-amt" style="color:#C084FC !important;">{{ formatIndianCurrency($propertyValue) }}</div>
         </div>
 
         <div class="bs-item">
@@ -303,7 +303,7 @@
                 <div class="bs-item-name">Material Inventory & Site Stock</div>
                 <div class="bs-item-note">Stock inward materials and site construction inventory</div>
             </div>
-            <div class="bs-item-amt" style="color:#FBBF24 !important;">₹{{ number_format($materialStockValue,2) }}</div>
+            <div class="bs-item-amt" style="color:#FBBF24 !important;">{{ formatIndianCurrency($materialStockValue) }}</div>
         </div>
 
         <div class="bs-item">
@@ -311,12 +311,12 @@
                 <div class="bs-item-name">Security Deposits Held</div>
                 <div class="bs-item-note">Deposits from active rental agreements</div>
             </div>
-            <div class="bs-item-amt" style="color:#2DD4BF !important;">₹{{ number_format($securityDeposits,2) }}</div>
+            <div class="bs-item-amt" style="color:#2DD4BF !important;">{{ formatIndianCurrency($securityDeposits) }}</div>
         </div>
 
         <div class="bs-subtotal asset">
             <span><i class="fa-solid fa-calculator" style="margin-right:7px;"></i>Total Assets</span>
-            <span>₹{{ number_format($totalAssets,2) }}</span>
+            <span>{{ formatIndianCurrency($totalAssets) }}</span>
         </div>
     </div>
 
@@ -333,11 +333,11 @@
                 <div class="bs-item-note">
                     Pending EMI principal across all loans
                     @if($loanTotal > 0)
-                        &nbsp;·&nbsp; ₹{{ number_format($loanPaid,2) }} paid of ₹{{ number_format($loanTotal,2) }}
+                        &nbsp;·&nbsp; {{ formatIndianCurrency($loanPaid) }} paid of {{ formatIndianCurrency($loanTotal) }}
                     @endif
                 </div>
             </div>
-            <div class="bs-item-amt" style="color:#F87171 !important;">₹{{ number_format($loanOutstanding,2) }}</div>
+            <div class="bs-item-amt" style="color:#F87171 !important;">{{ formatIndianCurrency($loanOutstanding) }}</div>
         </div>
 
         <div class="bs-item">
@@ -345,7 +345,7 @@
                 <div class="bs-item-name">Unpaid / Pending Expenses</div>
                 <div class="bs-item-note">Expenses with approval status: Pending</div>
             </div>
-            <div class="bs-item-amt" style="color:#F87171 !important;">₹{{ number_format($unpaidExpenses,2) }}</div>
+            <div class="bs-item-amt" style="color:#F87171 !important;">{{ formatIndianCurrency($unpaidExpenses) }}</div>
         </div>
 
         <div class="bs-item">
@@ -353,7 +353,7 @@
                 <div class="bs-item-name">Credit Notes Payable</div>
                 <div class="bs-item-note">Pending/Approved credit notes owed to customers</div>
             </div>
-            <div class="bs-item-amt" style="color:#F87171 !important;">₹{{ number_format($creditNotePayable,2) }}</div>
+            <div class="bs-item-amt" style="color:#F87171 !important;">{{ formatIndianCurrency($creditNotePayable) }}</div>
         </div>
 
         <div class="bs-item">
@@ -361,12 +361,12 @@
                 <div class="bs-item-name">Tenant Security Deposits Held</div>
                 <div class="bs-item-note">Refundable deposits from active rental agreements</div>
             </div>
-            <div class="bs-item-amt" style="color:#F87171 !important;">₹{{ number_format($securityDeposits,2) }}</div>
+            <div class="bs-item-amt" style="color:#F87171 !important;">{{ formatIndianCurrency($securityDeposits) }}</div>
         </div>
 
         <div class="bs-subtotal liab">
             <span><i class="fa-solid fa-calculator" style="margin-right:7px;"></i>Total Liabilities</span>
-            <span>₹{{ number_format($totalLiabilities,2) }}</span>
+            <span>{{ formatIndianCurrency($totalLiabilities) }}</span>
         </div>
     </div>
 
@@ -380,7 +380,7 @@
         <span style="font-size:12.5px;font-weight:700;opacity:.85;color:#FFFFFF;">(Total Assets − Total Liabilities)</span>
     </span>
     <span style="font-size:24px;font-family:monospace;">
-        {{ $isPositive ? '' : '−' }}₹{{ number_format(abs($netWorth),2) }}
+        {{ $isPositive ? '' : '−' }}{{ formatIndianCurrency(abs($netWorth)) }}
     </span>
 </div>
 
@@ -389,7 +389,7 @@
     <div style="font-size:16px;font-weight:800;color:#FFFFFF !important;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <span><i class="fa-solid fa-table-list" style="color:#38BDF8;margin-right:8px;"></i>Detailed Balance Sheet</span>
         <span class="bs-badge equity {{ $isPositive ? 'profit' : 'loss' }}" style="font-size:13px;padding:6px 14px;">
-            Net Worth: {{ $isPositive ? '' : '−' }}₹{{ number_format(abs($netWorth),2) }}
+            Net Worth: {{ $isPositive ? '' : '−' }}{{ formatIndianCurrency(abs($netWorth)) }}
         </span>
     </div>
 
@@ -414,7 +414,7 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Payment amounts received from property sales</div>
                     </td>
                     <td style="text-align:center;"><span class="bs-badge asset">Asset</span></td>
-                    <td class="amt" style="color:#34D399 !important;font-weight:800;font-size:14.5px;">₹{{ number_format($cashReceived,2) }}</td>
+                    <td class="amt" style="color:#34D399 !important;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($cashReceived) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -422,7 +422,7 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Rental payment amounts actually collected</div>
                     </td>
                     <td style="text-align:center;"><span class="bs-badge asset">Asset</span></td>
-                    <td class="amt" style="color:#34D399 !important;font-weight:800;font-size:14.5px;">₹{{ number_format($rentalCashReceived,2) }}</td>
+                    <td class="amt" style="color:#34D399 !important;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($rentalCashReceived) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -430,7 +430,7 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Remaining amounts on pending/partial property sales</div>
                     </td>
                     <td style="text-align:center;"><span class="bs-badge asset">Asset</span></td>
-                    <td class="amt" style="color:#38BDF8 !important;font-weight:800;font-size:14.5px;">₹{{ number_format($receivables,2) }}</td>
+                    <td class="amt" style="color:#38BDF8 !important;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($receivables) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -438,7 +438,7 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Listed price of available &amp; booked properties</div>
                     </td>
                     <td style="text-align:center;"><span class="bs-badge asset">Asset</span></td>
-                    <td class="amt" style="color:#C084FC !important;font-weight:800;font-size:14.5px;">₹{{ number_format($propertyValue,2) }}</td>
+                    <td class="amt" style="color:#C084FC !important;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($propertyValue) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -446,7 +446,7 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Stock inward purchases and site construction inventory</div>
                     </td>
                     <td style="text-align:center;"><span class="bs-badge asset">Asset</span></td>
-                    <td class="amt" style="color:#FBBF24 !important;font-weight:800;font-size:14.5px;">₹{{ number_format($materialStockValue,2) }}</td>
+                    <td class="amt" style="color:#FBBF24 !important;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($materialStockValue) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -454,14 +454,14 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Deposits from active rental agreements</div>
                     </td>
                     <td style="text-align:center;"><span class="bs-badge asset">Asset</span></td>
-                    <td class="amt" style="color:#2DD4BF !important;font-weight:800;font-size:14.5px;">₹{{ number_format($securityDeposits,2) }}</td>
+                    <td class="amt" style="color:#2DD4BF !important;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($securityDeposits) }}</td>
                 </tr>
                 <tr style="background:rgba(16, 185, 129, 0.12);border-top:1.5px solid rgba(16, 185, 129, 0.30);">
                     <td style="font-weight:800;font-size:14px;padding:14px 16px;color:#FFFFFF !important;">
                         <i class="fa-solid fa-calculator" style="color:#34D399;margin-right:8px;"></i>Total Assets
                     </td>
                     <td></td>
-                    <td class="amt" style="font-weight:800;font-size:16px;color:#34D399 !important;padding:14px 16px;">₹{{ number_format($totalAssets,2) }}</td>
+                    <td class="amt" style="font-weight:800;font-size:16px;color:#34D399 !important;padding:14px 16px;">{{ formatIndianCurrency($totalAssets) }}</td>
                 </tr>
 
                 {{-- LIABILITIES SECTION --}}
@@ -473,12 +473,12 @@
                         <div style="font-weight:700;font-size:13.5px;color:#FFFFFF;">Outstanding Loan Balance</div>
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">
                             Pending EMI principal &nbsp;·&nbsp;
-                            Total: ₹{{ number_format($loanTotal,2) }} &nbsp;|&nbsp;
-                            Paid: ₹{{ number_format($loanPaid,2) }}
+                            Total: {{ formatIndianCurrency($loanTotal) }} &nbsp;|&nbsp;
+                            Paid: {{ formatIndianCurrency($loanPaid) }}
                         </div>
                     </td>
                     <td style="text-align:center;"><span class="bs-badge liab">Liability</span></td>
-                    <td class="amt" style="color:#F87171 !important;font-weight:800;font-size:14.5px;">₹{{ number_format($loanOutstanding,2) }}</td>
+                    <td class="amt" style="color:#F87171 !important;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($loanOutstanding) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -486,7 +486,7 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Expenses with approval status: Pending</div>
                     </td>
                     <td style="text-align:center;"><span class="bs-badge liab">Liability</span></td>
-                    <td class="amt" style="color:#F87171 !important;font-weight:800;font-size:14.5px;">₹{{ number_format($unpaidExpenses,2) }}</td>
+                    <td class="amt" style="color:#F87171 !important;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($unpaidExpenses) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -494,7 +494,7 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Pending/Approved credit notes owed to customers</div>
                     </td>
                     <td style="text-align:center;"><span class="bs-badge liab">Liability</span></td>
-                    <td class="amt" style="color:#F87171 !important;font-weight:800;font-size:14.5px;">₹{{ number_format($creditNotePayable,2) }}</td>
+                    <td class="amt" style="color:#F87171 !important;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($creditNotePayable) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -502,14 +502,14 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Refundable deposits from active rental agreements</div>
                     </td>
                     <td style="text-align:center;"><span class="bs-badge liab">Liability</span></td>
-                    <td class="amt" style="color:#F87171 !important;font-weight:800;font-size:14.5px;">₹{{ number_format($securityDeposits,2) }}</td>
+                    <td class="amt" style="color:#F87171 !important;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($securityDeposits) }}</td>
                 </tr>
                 <tr style="background:rgba(239, 68, 68, 0.12);border-top:1.5px solid rgba(239, 68, 68, 0.30);">
                     <td style="font-weight:800;font-size:14px;padding:14px 16px;color:#FFFFFF !important;">
                         <i class="fa-solid fa-calculator" style="color:#F87171;margin-right:8px;"></i>Total Liabilities
                     </td>
                     <td></td>
-                    <td class="amt" style="font-weight:800;font-size:16px;color:#F87171 !important;padding:14px 16px;">₹{{ number_format($totalLiabilities,2) }}</td>
+                    <td class="amt" style="font-weight:800;font-size:16px;color:#F87171 !important;padding:14px 16px;">{{ formatIndianCurrency($totalLiabilities) }}</td>
                 </tr>
 
                 {{-- EQUITY SECTION --}}
@@ -525,7 +525,7 @@
                         <span class="bs-badge equity {{ $isPositive ? 'profit' : 'loss' }}">Equity</span>
                     </td>
                     <td class="amt" style="font-weight:800;font-size:18px;color:{{ $isPositive ? '#34D399' : '#F87171' }} !important;padding:16px;">
-                        {{ $isPositive ? '' : '−' }}₹{{ number_format(abs($netWorth),2) }}
+                        {{ $isPositive ? '' : '−' }}{{ formatIndianCurrency(abs($netWorth)) }}
                     </td>
                 </tr>
 
@@ -537,12 +537,12 @@
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
                 margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);">
         <span style="font-size:13.5px;color:#FFFFFF !important;font-weight:700 !important;">
-            Total Assets: <strong style="color:#34D399 !important;">₹{{ number_format($totalAssets,2) }}</strong>
+            Total Assets: <strong style="color:#34D399 !important;">{{ formatIndianCurrency($totalAssets) }}</strong>
             &nbsp;−&nbsp;
-            Total Liabilities: <strong style="color:#F87171 !important;">₹{{ number_format($totalLiabilities,2) }}</strong>
+            Total Liabilities: <strong style="color:#F87171 !important;">{{ formatIndianCurrency($totalLiabilities) }}</strong>
             &nbsp;=&nbsp;
             <strong style="color:{{ $isPositive ? '#34D399' : '#F87171' }} !important;">
-                Net Worth {{ $isPositive ? '' : '(Loss)' }} ₹{{ number_format(abs($netWorth),2) }}
+                Net Worth {{ $isPositive ? '' : '(Loss)' }} {{ formatIndianCurrency(abs($netWorth)) }}
             </strong>
         </span>
         <span style="font-size:13px;color:#FFFFFF !important;font-weight:700 !important;">

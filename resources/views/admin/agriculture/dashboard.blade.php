@@ -252,8 +252,8 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="stat-icon-wrap green"><i class="fa-solid fa-arrow-trend-up"></i></div>
         <div class="stat-body-custom">
             <div class="sc-label">Total Revenue</div>
-            <div class="sc-value" style="color:#34D399 !important;">₹{{ number_format($totalIncome, 2) }}</div>
-            <div class="sc-sub">Rec: ₹{{ number_format($incomeReceived, 2) }} &bull; <span style="color:#F87171;">Pend: ₹{{ number_format($incomePending, 2) }}</span></div>
+            <div class="sc-value" style="color:#34D399 !important;">{{ formatIndianCurrency($totalIncome) }}</div>
+            <div class="sc-sub">Rec: {{ formatIndianCurrency($incomeReceived) }} &bull; <span style="color:#F87171;">Pend: {{ formatIndianCurrency($incomePending) }}</span></div>
         </div>
     </div>
 
@@ -261,8 +261,8 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="stat-icon-wrap red"><i class="fa-solid fa-receipt"></i></div>
         <div class="stat-body-custom">
             <div class="sc-label">Total Expenses</div>
-            <div class="sc-value" style="color:#F87171 !important;">₹{{ number_format($totalExpense, 2) }}</div>
-            <div class="sc-sub">Labour: ₹{{ number_format($labourExpense, 2) }} ({{ $totalExpense > 0 ? round(($labourExpense / $totalExpense) * 100) : 0 }}%)</div>
+            <div class="sc-value" style="color:#F87171 !important;">{{ formatIndianCurrency($totalExpense) }}</div>
+            <div class="sc-sub">Labour: {{ formatIndianCurrency($labourExpense) }} ({{ $totalExpense > 0 ? round(($labourExpense / $totalExpense) * 100) : 0 }}%)</div>
         </div>
     </div>
 
@@ -273,7 +273,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="stat-body-custom">
             <div class="sc-label">Net Profit / Loss</div>
             <div class="sc-value" style="color: {{ $netProfit >= 0 ? '#34D399' : '#F87171' }} !important;">
-                {{ $netProfit >= 0 ? '+' : '' }}₹{{ number_format($netProfit, 2) }}
+                {{ $netProfit >= 0 ? '+' : '' }}{{ formatIndianCurrency($netProfit) }}
             </div>
             <div class="sc-sub">Total Income − Total Expense</div>
         </div>
@@ -304,8 +304,8 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="stat-icon-wrap gold"><i class="fa-solid fa-hand-holding-dollar"></i></div>
         <div class="stat-body-custom">
             <div class="sc-label">Total Advance Given</div>
-            <div class="sc-value" style="color:#FBBF24 !important;">₹{{ number_format($totalAdvanceGiven, 2) }}</div>
-            <div class="sc-sub">Outstanding Balance: ₹{{ number_format($totalAdvanceBalance, 2) }}</div>
+            <div class="sc-value" style="color:#FBBF24 !important;">{{ formatIndianCurrency($totalAdvanceGiven) }}</div>
+            <div class="sc-sub">Outstanding Balance: {{ formatIndianCurrency($totalAdvanceBalance) }}</div>
         </div>
     </div>
 
@@ -313,7 +313,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="stat-icon-wrap red"><i class="fa-solid fa-clock-rotate-left"></i></div>
         <div class="stat-body-custom">
             <div class="sc-label">Pending Wages</div>
-            <div class="sc-value" style="color:#F87171 !important;">₹{{ number_format($pendingLabourPay, 2) }}</div>
+            <div class="sc-value" style="color:#F87171 !important;">{{ formatIndianCurrency($pendingLabourPay) }}</div>
             <div class="sc-sub">Unpaid wages & salary balances</div>
         </div>
     </div>
@@ -356,10 +356,10 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                             <span class="badge-tag badge-blue">{{ $farm->crop_activity ?: 'General' }}</span>
                             <div style="font-size:11px;color:#CBD5E1;margin-top:2px;">{{ $farm->land_area }} {{ $farm->area_unit }}</div>
                         </td>
-                        <td style="text-align:right;color:#34D399;font-weight:700;">₹{{ number_format($fInc, 2) }}</td>
-                        <td style="text-align:right;color:#F87171;font-weight:700;">₹{{ number_format($fExp, 2) }}</td>
+                        <td style="text-align:right;color:#34D399;font-weight:700;">{{ formatIndianCurrency($fInc) }}</td>
+                        <td style="text-align:right;color:#F87171;font-weight:700;">{{ formatIndianCurrency($fExp) }}</td>
                         <td style="text-align:right;font-weight:800;color: {{ $fProfit >= 0 ? '#34D399' : '#F87171' }};">
-                            {{ $fProfit >= 0 ? '+' : '' }}₹{{ number_format($fProfit, 2) }}
+                            {{ $fProfit >= 0 ? '+' : '' }}{{ formatIndianCurrency($fProfit) }}
                         </td>
                     </tr>
                     @empty
@@ -392,10 +392,10 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                     @foreach($monthlyTrends as $trend)
                     <tr>
                         <td style="color:#FFFFFF;font-weight:700;">{{ $trend['month'] }}</td>
-                        <td style="text-align:right;color:#34D399;font-weight:700;">₹{{ number_format($trend['income'], 2) }}</td>
-                        <td style="text-align:right;color:#F87171;font-weight:700;">₹{{ number_format($trend['expense'], 2) }}</td>
+                        <td style="text-align:right;color:#34D399;font-weight:700;">{{ formatIndianCurrency($trend['income']) }}</td>
+                        <td style="text-align:right;color:#F87171;font-weight:700;">{{ formatIndianCurrency($trend['expense']) }}</td>
                         <td style="text-align:right;font-weight:800;color: {{ $trend['profit'] >= 0 ? '#34D399' : '#F87171' }};">
-                            {{ $trend['profit'] >= 0 ? '+' : '' }}₹{{ number_format($trend['profit'], 2) }}
+                            {{ $trend['profit'] >= 0 ? '+' : '' }}{{ formatIndianCurrency($trend['profit']) }}
                         </td>
                     </tr>
                     @endforeach
@@ -434,7 +434,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                             </div>
                         </td>
                         <td style="color:#CBD5E1;">{{ $inc->buyer_display_name }}</td>
-                        <td style="text-align:right;color:#34D399;font-weight:800;">₹{{ number_format($inc->total_amount, 2) }}</td>
+                        <td style="text-align:right;color:#34D399;font-weight:800;">{{ formatIndianCurrency($inc->total_amount) }}</td>
                     </tr>
                     @empty
                     <tr>
@@ -475,7 +475,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                         <td style="color:#CBD5E1;">
                             {{ $exp->labour?->name ?? ($exp->vendor?->name ?? ($exp->contractor?->contractor_name ?? 'Direct')) }}
                         </td>
-                        <td style="text-align:right;color:#F87171;font-weight:800;">₹{{ number_format($exp->amount, 2) }}</td>
+                        <td style="text-align:right;color:#F87171;font-weight:800;">{{ formatIndianCurrency($exp->amount) }}</td>
                     </tr>
                     @empty
                     <tr>

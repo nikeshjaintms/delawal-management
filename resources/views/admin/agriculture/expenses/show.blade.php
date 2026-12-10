@@ -137,7 +137,7 @@
         <div class="card-box">
             <div class="amount-hero">
                 <span>Expense Total</span>
-                <h2>₹{{ number_format($expense->amount, 2) }}</h2>
+                <h2>{{ formatIndianCurrency($expense->amount) }}</h2>
                 <div style="margin-top: 10px;">
                     <span class="status-badge {{ $expense->payment_status === 'Paid' ? 'st-paid' : 'st-pending' }}">{{ $expense->payment_status }}</span>
                 </div>

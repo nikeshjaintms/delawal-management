@@ -153,12 +153,12 @@ textarea.form-control { resize: vertical; min-height: 90px; }
                 <div class="form-group">
                     <label class="form-label">Total Sale Amount</label>
                     <input type="text" class="form-control form-control-readonly" readonly
-                           value="₹{{ number_format($payment->total_amount, 2) }}">
+                           value="{{ formatIndianCurrency($payment->total_amount) }}">
                 </div>
                 <div class="form-group">
                     <label class="form-label">Already Paid (cumulative)</label>
                     <input type="text" class="form-control form-control-readonly" readonly
-                           value="₹{{ number_format($payment->paid_amount, 2) }}">
+                           value="{{ formatIndianCurrency($payment->paid_amount) }}">
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="payment_amount">This Payment Amount <span>*</span></label>

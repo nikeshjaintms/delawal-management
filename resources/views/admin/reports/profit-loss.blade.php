@@ -210,7 +210,7 @@
         <div class="pl-icon revenue"><i class="fa-solid fa-chart-line"></i></div>
         <div class="pl-card-body">
             <div class="pl-label">Operating Revenue</div>
-            <div class="pl-value" style="color:#60A5FA !important;">₹{{ number_format($totalRevenue, 2) }}</div>
+            <div class="pl-value" style="color:#60A5FA !important;">{{ formatIndianCurrency($totalRevenue) }}</div>
             <div class="pl-sub">Sales + Rent + Incomes</div>
         </div>
     </div>
@@ -219,7 +219,7 @@
         <div class="pl-icon cogs"><i class="fa-solid fa-boxes-packing"></i></div>
         <div class="pl-card-body">
             <div class="pl-label">Cost of Sales (COGS)</div>
-            <div class="pl-value" style="color:#FBBF24 !important;">₹{{ number_format($totalCostOfSales, 2) }}</div>
+            <div class="pl-value" style="color:#FBBF24 !important;">{{ formatIndianCurrency($totalCostOfSales) }}</div>
             <div class="pl-sub">Property Purchase + Materials</div>
         </div>
     </div>
@@ -231,7 +231,7 @@
         <div class="pl-card-body">
             <div class="pl-label">Gross Profit</div>
             <div class="pl-value" style="color:{{ $isGrossProfit ? '#34D399' : '#F87171' }} !important;">
-                {{ $isGrossProfit ? '' : '−' }}₹{{ number_format(abs($grossProfit), 2) }}
+                {{ $isGrossProfit ? '' : '−' }}{{ formatIndianCurrency(abs($grossProfit)) }}
             </div>
             <div class="pl-sub">Gross Margin: {{ $grossProfitMargin }}%</div>
         </div>
@@ -241,7 +241,7 @@
         <div class="pl-icon expense"><i class="fa-solid fa-receipt"></i></div>
         <div class="pl-card-body">
             <div class="pl-label">Operating Expenses</div>
-            <div class="pl-value" style="color:#F87171 !important;">₹{{ number_format($totalOperatingExpenses, 2) }}</div>
+            <div class="pl-value" style="color:#F87171 !important;">{{ formatIndianCurrency($totalOperatingExpenses) }}</div>
             <div class="pl-sub">Brokerage + Admin + Loans</div>
         </div>
     </div>
@@ -253,7 +253,7 @@
         <div class="pl-card-body">
             <div class="pl-label">Net {{ $isNetProfit ? 'Profit' : 'Loss' }}</div>
             <div class="pl-value" style="color:{{ $isNetProfit ? '#34D399' : '#F87171' }} !important;">
-                {{ $isNetProfit ? '' : '−' }}₹{{ number_format(abs($netProfitLoss), 2) }}
+                {{ $isNetProfit ? '' : '−' }}{{ formatIndianCurrency(abs($netProfitLoss)) }}
             </div>
             <div class="pl-sub">Net Margin: {{ $netProfitMargin }}%</div>
         </div>
@@ -314,7 +314,7 @@
                 Gross Margin: {{ $grossProfitMargin }}%
             </span>
             <span class="{{ $isNetProfit ? 'badge-net-profit' : 'badge-net-loss' }}" style="font-size:12px;padding:6px 14px;">
-                Net {{ $isNetProfit ? 'Profit' : 'Loss' }}: {{ $isNetProfit ? '' : '−' }}₹{{ number_format(abs($netProfitLoss), 2) }} ({{ $netProfitMargin }}%)
+                Net {{ $isNetProfit ? 'Profit' : 'Loss' }}: {{ $isNetProfit ? '' : '−' }}{{ formatIndianCurrency(abs($netProfitLoss)) }} ({{ $netProfitMargin }}%)
             </span>
         </div>
     </div>
@@ -339,7 +339,7 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Total contract value of sold properties & units</div>
                     </td>
                     <td style="text-align:center;"><span class="badge-rev">Operating Revenue</span></td>
-                    <td style="text-align:right;font-weight:800;color:#60A5FA !important;font-size:14.5px;font-family:monospace;">₹{{ number_format($propertySalesRevenue, 2) }}</td>
+                    <td style="text-align:right;font-weight:800;color:#60A5FA !important;font-size:14.5px;font-family:monospace;">{{ formatIndianCurrency($propertySalesRevenue) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -347,7 +347,7 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Rental revenue from property leasing agreements</div>
                     </td>
                     <td style="text-align:center;"><span class="badge-rev">Operating Revenue</span></td>
-                    <td style="text-align:right;font-weight:800;color:#60A5FA !important;font-size:14.5px;font-family:monospace;">₹{{ number_format($rentalRevenue, 2) }}</td>
+                    <td style="text-align:right;font-weight:800;color:#60A5FA !important;font-size:14.5px;font-family:monospace;">{{ formatIndianCurrency($rentalRevenue) }}</td>
                 </tr>
                 @if($otherIncome > 0)
                 <tr>
@@ -356,13 +356,13 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Miscellaneous business earnings & receipts</div>
                     </td>
                     <td style="text-align:center;"><span class="badge-rev">Other Income</span></td>
-                    <td style="text-align:right;font-weight:800;color:#60A5FA !important;font-size:14.5px;font-family:monospace;">₹{{ number_format($otherIncome, 2) }}</td>
+                    <td style="text-align:right;font-weight:800;color:#60A5FA !important;font-size:14.5px;font-family:monospace;">{{ formatIndianCurrency($otherIncome) }}</td>
                 </tr>
                 @endif
                 <tr class="pl-subtotal">
                     <td style="font-size:13.5px;color:#FFFFFF !important;"><i class="fa-solid fa-calculator" style="color:#60A5FA;margin-right:7px;"></i>TOTAL OPERATING REVENUE (A)</td>
                     <td></td>
-                    <td style="text-align:right;font-size:15px;color:#60A5FA !important;font-weight:800;">₹{{ number_format($totalRevenue, 2) }}</td>
+                    <td style="text-align:right;font-size:15px;color:#60A5FA !important;font-weight:800;">{{ formatIndianCurrency($totalRevenue) }}</td>
                 </tr>
 
                 {{-- ── SECTION II: COST OF SALES (COGS) ── --}}
@@ -375,7 +375,7 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Total purchase/acquisition cost of properties sold to customers</div>
                     </td>
                     <td style="text-align:center;"><span class="badge-cogs">Direct Cost (COGS)</span></td>
-                    <td style="text-align:right;font-weight:800;color:#FBBF24 !important;font-size:14.5px;font-family:monospace;">₹{{ number_format($propertyPurchaseCost, 2) }}</td>
+                    <td style="text-align:right;font-weight:800;color:#FBBF24 !important;font-size:14.5px;font-family:monospace;">{{ formatIndianCurrency($propertyPurchaseCost) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -383,12 +383,12 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Stock inward purchases and direct site material costs</div>
                     </td>
                     <td style="text-align:center;"><span class="badge-cogs">Direct Cost (COGS)</span></td>
-                    <td style="text-align:right;font-weight:800;color:#FBBF24 !important;font-size:14.5px;font-family:monospace;">₹{{ number_format($materialPurchaseCost, 2) }}</td>
+                    <td style="text-align:right;font-weight:800;color:#FBBF24 !important;font-size:14.5px;font-family:monospace;">{{ formatIndianCurrency($materialPurchaseCost) }}</td>
                 </tr>
                 <tr class="pl-subtotal">
                     <td style="font-size:13.5px;color:#FFFFFF !important;"><i class="fa-solid fa-calculator" style="color:#FBBF24;margin-right:7px;"></i>TOTAL COST OF SALES (B)</td>
                     <td></td>
-                    <td style="text-align:right;font-size:15px;color:#FBBF24 !important;font-weight:800;">₹{{ number_format($totalCostOfSales, 2) }}</td>
+                    <td style="text-align:right;font-size:15px;color:#FBBF24 !important;font-weight:800;">{{ formatIndianCurrency($totalCostOfSales) }}</td>
                 </tr>
 
                 {{-- ── SECTION III: GROSS PROFIT ── --}}
@@ -401,7 +401,7 @@
                         <span style="font-size:12px;font-weight:800;text-transform:uppercase;">Margin: {{ $grossProfitMargin }}%</span>
                     </td>
                     <td style="text-align:right;font-size:16px;font-weight:800;">
-                        {{ $isGrossProfit ? '' : '−' }}₹{{ number_format(abs($grossProfit), 2) }}
+                        {{ $isGrossProfit ? '' : '−' }}{{ formatIndianCurrency(abs($grossProfit)) }}
                     </td>
                 </tr>
 
@@ -415,7 +415,7 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Commissions committed to brokers/agents on property sales</div>
                     </td>
                     <td style="text-align:center;"><span class="badge-expense">Selling Expense</span></td>
-                    <td style="text-align:right;font-weight:800;color:#F87171 !important;font-size:14.5px;font-family:monospace;">₹{{ number_format($brokerCommissions, 2) }}</td>
+                    <td style="text-align:right;font-weight:800;color:#F87171 !important;font-size:14.5px;font-family:monospace;">{{ formatIndianCurrency($brokerCommissions) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -423,7 +423,7 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Utilities, office, maintenance and general operational outflows</div>
                     </td>
                     <td style="text-align:center;"><span class="badge-expense">Admin Expense</span></td>
-                    <td style="text-align:right;font-weight:800;color:#F87171 !important;font-size:14.5px;font-family:monospace;">₹{{ number_format($operatingExpenses, 2) }}</td>
+                    <td style="text-align:right;font-weight:800;color:#F87171 !important;font-size:14.5px;font-family:monospace;">{{ formatIndianCurrency($operatingExpenses) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -431,12 +431,12 @@
                         <div style="font-size:12px;color:#94A3B8;font-weight:500;margin-top:2px;">Paid EMI and interest obligations from active loan accounts</div>
                     </td>
                     <td style="text-align:center;"><span class="badge-expense">Finance Expense</span></td>
-                    <td style="text-align:right;font-weight:800;color:#F87171 !important;font-size:14.5px;font-family:monospace;">₹{{ number_format($loanEmiPaid, 2) }}</td>
+                    <td style="text-align:right;font-weight:800;color:#F87171 !important;font-size:14.5px;font-family:monospace;">{{ formatIndianCurrency($loanEmiPaid) }}</td>
                 </tr>
                 <tr class="pl-subtotal">
                     <td style="font-size:13.5px;color:#FFFFFF !important;"><i class="fa-solid fa-calculator" style="color:#F87171;margin-right:7px;"></i>TOTAL OPERATING EXPENSES (C)</td>
                     <td></td>
-                    <td style="text-align:right;font-size:15px;color:#F87171 !important;font-weight:800;">₹{{ number_format($totalOperatingExpenses, 2) }}</td>
+                    <td style="text-align:right;font-size:15px;color:#F87171 !important;font-weight:800;">{{ formatIndianCurrency($totalOperatingExpenses) }}</td>
                 </tr>
 
                 {{-- ── SECTION V: NET PROFIT / LOSS ── --}}
@@ -454,7 +454,7 @@
                         </span>
                     </td>
                     <td style="text-align:right;font-size:21px;color:{{ $isNetProfit ? '#34D399' : '#F87171' }} !important;">
-                        {{ $isNetProfit ? '' : '−' }}₹{{ number_format(abs($netProfitLoss), 2) }}
+                        {{ $isNetProfit ? '' : '−' }}{{ formatIndianCurrency(abs($netProfitLoss)) }}
                     </td>
                 </tr>
             </tbody>
@@ -464,12 +464,12 @@
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
                 margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);">
         <span style="font-size:13.5px;color:#FFFFFF !important;font-weight:700 !important;">
-            Revenue: <strong style="color:#60A5FA !important;">₹{{ number_format($totalRevenue,2) }}</strong>
-            &nbsp;−&nbsp; COGS: <strong style="color:#FBBF24 !important;">₹{{ number_format($totalCostOfSales,2) }}</strong>
-            &nbsp;−&nbsp; OpEx: <strong style="color:#F87171 !important;">₹{{ number_format($totalOperatingExpenses,2) }}</strong>
+            Revenue: <strong style="color:#60A5FA !important;">{{ formatIndianCurrency($totalRevenue) }}</strong>
+            &nbsp;−&nbsp; COGS: <strong style="color:#FBBF24 !important;">{{ formatIndianCurrency($totalCostOfSales) }}</strong>
+            &nbsp;−&nbsp; OpEx: <strong style="color:#F87171 !important;">{{ formatIndianCurrency($totalOperatingExpenses) }}</strong>
             &nbsp;=&nbsp;
             <strong style="color:{{ $isNetProfit ? '#34D399' : '#F87171' }} !important;">
-                {{ $isNetProfit ? 'Net Profit' : 'Net Loss' }} ₹{{ number_format(abs($netProfitLoss),2) }}
+                {{ $isNetProfit ? 'Net Profit' : 'Net Loss' }} {{ formatIndianCurrency(abs($netProfitLoss)) }}
             </strong>
         </span>
         <span style="font-size:13px;color:#CBD5E1 !important;font-weight:700 !important;"><i class="fa-regular fa-clock" style="color:#C084FC;"></i> Generated: {{ now()->format('d M Y, h:i A') }}</span>
@@ -490,14 +490,14 @@
                 <i class="fa-solid fa-tag" style="color:#F87171;margin-right:6px;font-size:12px;"></i>
                 {{ $cat->category }}
             </span>
-            <span class="cat-amt">₹{{ number_format($cat->total, 2) }}</span>
+            <span class="cat-amt">{{ formatIndianCurrency($cat->total) }}</span>
         </div>
         @endforeach
     </div>
     <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);
                 display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;color:#FFFFFF !important;">
         <span><i class="fa-solid fa-calculator" style="color:#F87171;margin-right:7px;"></i>Total Operating Expenses</span>
-        <span style="color:#F87171 !important;font-size:16px;font-family:monospace;">₹{{ number_format($operatingExpenses, 2) }}</span>
+        <span style="color:#F87171 !important;font-size:16px;font-family:monospace;">{{ formatIndianCurrency($operatingExpenses) }}</span>
     </div>
 </div>
 @endif

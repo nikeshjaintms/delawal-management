@@ -102,7 +102,7 @@
     <div class="pay-hero">
         <div class="pay-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
         <div class="pay-hero-info">
-            <h3>₹{{ number_format($payment->payment_amount, 2) }} <span style="font-size:14px;font-weight:400;color:#CBD5E1;">paid</span></h3>
+            <h3>{{ formatIndianCurrency($payment->payment_amount) }} <span style="font-size:14px;font-weight:400;color:#CBD5E1;">paid</span></h3>
             <p>
                 {{ $payment->customer->name ?? '' }}
                 &nbsp;·&nbsp; {{ $payment->property->property_name ?? '' }}
@@ -168,20 +168,20 @@
     <div class="detail-grid-3">
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-file-invoice-dollar"></i> Total Sale Amount</div>
-            <div class="detail-value amount-big">₹{{ number_format($payment->total_amount, 2) }}</div>
+            <div class="detail-value amount-big">{{ formatIndianCurrency($payment->total_amount) }}</div>
         </div>
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-money-bill-wave"></i> This Payment</div>
-            <div class="detail-value amount-big" style="color:#60A5FA;">₹{{ number_format($payment->payment_amount, 2) }}</div>
+            <div class="detail-value amount-big" style="color:#60A5FA;">{{ formatIndianCurrency($payment->payment_amount) }}</div>
         </div>
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-circle-check"></i> Total Paid (cumulative)</div>
-            <div class="detail-value amount-big paid-green">₹{{ number_format($payment->paid_amount, 2) }}</div>
+            <div class="detail-value amount-big paid-green">{{ formatIndianCurrency($payment->paid_amount) }}</div>
         </div>
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-hourglass-half"></i> Pending Amount</div>
             <div class="detail-value amount-big {{ $payment->pending_amount > 0 ? 'pending-red' : 'paid-green' }}">
-                ₹{{ number_format($payment->pending_amount, 2) }}
+                {{ formatIndianCurrency($payment->pending_amount) }}
             </div>
         </div>
         <div class="detail-item">

@@ -146,7 +146,7 @@
         </tr>
         <tr>
             <th>Property Value</th>
-            <td>₹{{ number_format($commission->property->price ?? 0, 2) }}</td>
+            <td>{{ formatIndianCurrency($commission->property->price ?? 0) }}</td>
         </tr>
         <tr>
             <th>Associated Customer</th>
@@ -183,14 +183,14 @@
                     @if($commission->commission_type == 'percentage')
                         {{ number_format($commission->commission_value, 2) }}%
                     @else
-                        ₹{{ number_format($commission->commission_value, 2) }}
+                        {{ formatIndianCurrency($commission->commission_value) }}
                     @endif
                 </span>
             </td>
         </tr>
         <tr>
             <th>Calculated Payout</th>
-            <td><strong style="font-size:18px; color:#34D399;">₹{{ number_format($commission->commission_amount, 2) }}</strong></td>
+            <td><strong style="font-size:18px; color:#34D399;">{{ formatIndianCurrency($commission->commission_amount) }}</strong></td>
         </tr>
         <tr>
             <th>Payment Status</th>

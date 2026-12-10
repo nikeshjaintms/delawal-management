@@ -205,8 +205,8 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                         @endif
                     </td>
                     <td>
-                        <div style="font-size:11.5px;color:#34D399;font-weight:700;">Inc: ₹{{ number_format($farm->total_income, 2) }}</div>
-                        <div style="font-size:11.5px;color:#F87171;font-weight:700;">Exp: ₹{{ number_format($farm->total_expense, 2) }}</div>
+                        <div style="font-size:11.5px;color:#34D399;font-weight:700;">Inc: {{ formatIndianCurrency($farm->total_income) }}</div>
+                        <div style="font-size:11.5px;color:#F87171;font-weight:700;">Exp: {{ formatIndianCurrency($farm->total_expense) }}</div>
                     </td>
                     <td style="text-align:center;">
                         <span class="status-badge {{ $stCls }}">{{ $farm->status }}</span>

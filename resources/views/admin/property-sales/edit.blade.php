@@ -353,7 +353,7 @@ textarea.form-control { resize: vertical; min-height: 85px; }
                                     </div>
                                     <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px;">
                                         <div style="font-size: 12px; font-weight: 700; color: #34D399;">
-                                            ₹ {{ number_format($property->price ?? 0, 2) }}
+                                            {{ formatIndianCurrency($property->price ?? 0) }}
                                         </div>
                                         @if($propSize > 0)
                                             <span style="font-size: 11px; font-weight: 600; color: #CBD5E1;">

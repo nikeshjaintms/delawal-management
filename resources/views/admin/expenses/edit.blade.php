@@ -598,8 +598,8 @@ textarea.form-control { resize: vertical; min-height: 80px; }
                     </div>
                     <div>
                         <div style="font-size: 11px; text-transform: uppercase; color: #94A3B8; font-weight: 700; letter-spacing: 0.5px;">Rent &amp; Deposit</div>
-                        <div id="snap-rent-amt" style="font-size: 14px; font-weight: 800; color: #F59E0B; margin-top: 2px;">{{ $linkedRental ? '₹ '.number_format($linkedRental->rent_amount, 2).' / mo' : '₹ 0.00 / mo' }}</div>
-                        <div id="snap-deposit-amt" style="font-size: 11.5px; color: #94A3B8;">Dep: {{ $linkedRental ? '₹ '.number_format($linkedRental->security_deposit, 2) : '₹ 0.00' }}</div>
+                        <div id="snap-rent-amt" style="font-size: 14px; font-weight: 800; color: #F59E0B; margin-top: 2px;">{{ $linkedRental ? formatIndianCurrency($linkedRental->rent_amount).' / mo' : '₹ 0.00 / mo' }}</div>
+                        <div id="snap-deposit-amt" style="font-size: 11.5px; color: #94A3B8;">Dep: {{ $linkedRental ? formatIndianCurrency($linkedRental->security_deposit) : '₹ 0.00' }}</div>
                     </div>
                     <div>
                         <div style="font-size: 11px; text-transform: uppercase; color: #94A3B8; font-weight: 700; letter-spacing: 0.5px;">Lease Period</div>

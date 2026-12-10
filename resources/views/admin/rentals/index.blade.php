@@ -290,10 +290,10 @@ select.search-input option { background: #101622 !important; color: #FFFFFF !imp
                                 <div style="font-size:11px;color:#60A5FA;font-weight:700;">#{{ $rental->agreement_no }}</div>
                             @endif
                         </td>
-                        <td class="amount-col">₹{{ number_format($rental->rent_amount, 0) }}</td>
+                        <td class="amount-col">{{ formatIndianCurrency($rental->rent_amount, 0) }}</td>
                         <td style="color:#CBD5E1;">
                             @if($rental->security_deposit)
-                                ₹{{ number_format($rental->security_deposit, 0) }}
+                                {{ formatIndianCurrency($rental->security_deposit, 0) }}
                             @else
                                 <span style="color:#94A3B8;">-</span>
                             @endif

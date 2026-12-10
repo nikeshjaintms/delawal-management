@@ -444,7 +444,7 @@
         </div>
         <div class="kpi-meta">
             <span class="kpi-title">Total Invoiced</span>
-            <span class="kpi-val">₹{{ number_format($totalInvoicedAmount, 2) }}</span>
+            <span class="kpi-val">{{ formatIndianCurrency($totalInvoicedAmount) }}</span>
         </div>
     </div>
     <div class="kpi-card">
@@ -453,7 +453,7 @@
         </div>
         <div class="kpi-meta">
             <span class="kpi-title">Total Collected</span>
-            <span class="kpi-val" style="color: #34D399;">₹{{ number_format($totalPaidAmount, 2) }}</span>
+            <span class="kpi-val" style="color: #34D399;">{{ formatIndianCurrency($totalPaidAmount) }}</span>
         </div>
     </div>
     <div class="kpi-card">
@@ -462,7 +462,7 @@
         </div>
         <div class="kpi-meta">
             <span class="kpi-title">Balance Outstanding</span>
-            <span class="kpi-val" style="color: #FBBF24;">₹{{ number_format($totalBalanceAmount, 2) }}</span>
+            <span class="kpi-val" style="color: #FBBF24;">{{ formatIndianCurrency($totalBalanceAmount) }}</span>
         </div>
     </div>
     <div class="kpi-card">
@@ -597,13 +597,13 @@
                             </span>
                         </td>
                         <td style="text-align: right; font-weight: 800; color: #FFFFFF; white-space: nowrap;">
-                            ₹{{ number_format($inv->total_amount, 2) }}
+                            {{ formatIndianCurrency($inv->total_amount) }}
                         </td>
                         <td style="text-align: right; font-weight: 700; color: #34D399; white-space: nowrap;">
-                            ₹{{ number_format($inv->paid_amount, 2) }}
+                            {{ formatIndianCurrency($inv->paid_amount) }}
                         </td>
                         <td style="text-align: right; font-weight: 700; color: {{ $inv->balance_amount > 0 ? '#F87171' : '#94A3B8' }}; white-space: nowrap;">
-                            ₹{{ number_format($inv->balance_amount, 2) }}
+                            {{ formatIndianCurrency($inv->balance_amount) }}
                         </td>
                         <td style="text-align: center;">
                             <span class="badge-inv {{ $inv->payment_badge_class }}">

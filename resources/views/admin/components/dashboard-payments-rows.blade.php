@@ -26,7 +26,7 @@
             @endif
         </td>
         <td class="amt-strong amt-green" style="font-size: 13.5px; font-weight: 800; white-space: nowrap;">
-            ₹{{ number_format($payment->payment_amount, 2) }}
+            {{ formatIndianCurrency($payment->payment_amount) }}
         </td>
         <td>
             @php
@@ -64,7 +64,7 @@
             <i class="fa-solid fa-chart-line"></i> Total in Selected Period ({{ $recentPayments->count() }} Payments)
         </td>
         <td class="amt-strong" style="color: #10B981; font-size: 14px; padding: 10px 14px; white-space: nowrap;">
-            ₹{{ number_format($paymentTotalAmount ?? 0, 2) }}
+            {{ formatIndianCurrency($paymentTotalAmount ?? 0) }}
         </td>
         <td style="padding: 10px 14px;">
             <span class="ds-badge success">Filtered</span>

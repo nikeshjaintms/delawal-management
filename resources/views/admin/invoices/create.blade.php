@@ -527,7 +527,7 @@
                         @if(isset($propertySales))
                             @foreach($propertySales as $ps)
                                 <option value="{{ $ps->id }}">
-                                    {{ $ps->agreement_no ?: ('SALE #' . $ps->id) }} - {{ $ps->customer->name ?? 'Customer' }} (₹{{ number_format($ps->sale_amount ?? 0) }})
+                                    {{ $ps->agreement_no ?: ('SALE #' . $ps->id) }} - {{ $ps->customer->name ?? 'Customer' }} ({{ formatIndianCurrency($ps->sale_amount ?? 0, 0) }})
                                 </option>
                             @endforeach
                         @endif
@@ -554,7 +554,7 @@
                         @if(isset($bookings))
                             @foreach($bookings as $bk)
                                 <option value="{{ $bk->id }}">
-                                    {{ $bk->booking_code ?: ('BK #' . $bk->id) }} - {{ $bk->customer->name ?? 'Customer' }} (₹{{ number_format($bk->final_amount ?? 0) }})
+                                    {{ $bk->booking_code ?: ('BK #' . $bk->id) }} - {{ $bk->customer->name ?? 'Customer' }} ({{ formatIndianCurrency($bk->final_amount ?? 0, 0) }})
                                 </option>
                             @endforeach
                         @endif
@@ -581,7 +581,7 @@
                         @if(isset($rentals))
                             @foreach($rentals as $rt)
                                 <option value="{{ $rt->id }}">
-                                    {{ $rt->agreement_no ?: ('RA #' . $rt->id) }} - {{ $rt->tenant_name ?? ($rt->tenant->name ?? 'Tenant') }} (₹{{ number_format($rt->rent_amount ?? 0) }}/mo)
+                                    {{ $rt->agreement_no ?: ('RA #' . $rt->id) }} - {{ $rt->tenant_name ?? ($rt->tenant->name ?? 'Tenant') }} ({{ formatIndianCurrency($rt->rent_amount ?? 0, 0) }}/mo)
                                 </option>
                             @endforeach
                         @endif

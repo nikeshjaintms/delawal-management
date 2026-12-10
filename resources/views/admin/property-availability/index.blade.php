@@ -441,7 +441,7 @@ select.m-control option { background: #111827; color: #FFF; }
                     </td>
                     <td>
                         @if($prop->price > 0)
-                            <strong style="color: #34D399; font-size: 13.5px;">₹{{ number_format($prop->price, 2) }}</strong>
+                            <strong style="color: #34D399; font-size: 13.5px;">{{ formatIndianCurrency($prop->price) }}</strong>
                         @else
                             <span style="color: #64748B;">—</span>
                         @endif

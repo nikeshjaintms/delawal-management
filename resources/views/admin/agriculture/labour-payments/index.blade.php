@@ -138,7 +138,7 @@ select.filter-control option { background: #0F172A !important; color: #FFFFFF !i
         </div>
         <div class="kpi-info">
             <h4>Total Paid Out</h4>
-            <div class="kpi-val" style="color:#34D399;">₹{{ number_format($totalAmountPaid, 2) }}</div>
+            <div class="kpi-val" style="color:#34D399;">{{ formatIndianCurrency($totalAmountPaid) }}</div>
         </div>
     </div>
     <div class="kpi-card">
@@ -147,7 +147,7 @@ select.filter-control option { background: #0F172A !important; color: #FFFFFF !i
         </div>
         <div class="kpi-info">
             <h4>Advance Deductions</h4>
-            <div class="kpi-val" style="color:#C084FC;">₹{{ number_format($totalAdvanceDeducted, 2) }}</div>
+            <div class="kpi-val" style="color:#C084FC;">{{ formatIndianCurrency($totalAdvanceDeducted) }}</div>
         </div>
     </div>
     <div class="kpi-card">
@@ -281,7 +281,7 @@ select.filter-control option { background: #0F172A !important; color: #FFFFFF !i
                         @if($p->working_days > 0)
                             <span style="color:#FFFFFF;font-weight:600;">{{ (float)$p->working_days }} days</span>
                             @if($p->daily_wage_rate > 0)
-                                <div style="font-size:11px;color:#94A3B8;">@ ₹{{ number_format($p->daily_wage_rate, 2) }}</div>
+                                <div style="font-size:11px;color:#94A3B8;">@ {{ formatIndianCurrency($p->daily_wage_rate) }}</div>
                             @endif
                         @else
                             <span style="color:#94A3B8;">—</span>
@@ -289,21 +289,21 @@ select.filter-control option { background: #0F172A !important; color: #FFFFFF !i
                     </td>
                     <td>
                         @if($p->gross_amount > 0)
-                            <span style="color:#CBD5E1;">₹{{ number_format($p->gross_amount, 2) }}</span>
+                            <span style="color:#CBD5E1;">{{ formatIndianCurrency($p->gross_amount) }}</span>
                         @else
                             <span style="color:#94A3B8;">—</span>
                         @endif
                     </td>
                     <td>
                         @if($p->advance_deducted > 0)
-                            <span style="color:#F87171;font-weight:600;">-₹{{ number_format($p->advance_deducted, 2) }}</span>
+                            <span style="color:#F87171;font-weight:600;">-{{ formatIndianCurrency($p->advance_deducted) }}</span>
                         @else
                             <span style="color:#94A3B8;">—</span>
                         @endif
                     </td>
                     <td>
                         <strong style="color:{{ $p->payment_type === 'Advance Deduction' ? '#C084FC' : '#34D399' }};font-size:14.5px;">
-                            ₹{{ number_format($p->amount, 2) }}
+                            {{ formatIndianCurrency($p->amount) }}
                         </strong>
                     </td>
                     <td>

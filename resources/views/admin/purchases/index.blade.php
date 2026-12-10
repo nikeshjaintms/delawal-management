@@ -212,7 +212,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                     </td>
                     <td>
                         @if($purchase->purchase_amount > 0)
-                            <strong style="color:#60A5FA;font-size:14px;display:block;">₹{{ number_format($purchase->purchase_amount, 2) }}</strong>
+                            <strong style="color:#60A5FA;font-size:14px;display:block;">{{ formatIndianCurrency($purchase->purchase_amount) }}</strong>
                             @if($purchase->purchase_date)
                                 <small style="color:#94A3B8;font-size:11px;">{{ date('d M Y', strtotime($purchase->purchase_date)) }}</small>
                             @endif
@@ -223,10 +223,10 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                     <td>
                         @if($purchase->purchase_amount > 0)
                             <div style="font-size: 12px; color: #34D399; font-weight: 700;">
-                                <i class="fa-solid fa-check"></i> ₹{{ number_format($purchase->paid_amount ?? 0, 2) }}
+                                <i class="fa-solid fa-check"></i> {{ formatIndianCurrency($purchase->paid_amount ?? 0) }}
                             </div>
                             <div style="font-size: 12px; color: {{ ($purchase->due_amount ?? 0) > 0 ? '#F87171' : '#94A3B8' }}; font-weight: 700;">
-                                <i class="fa-solid fa-clock"></i> ₹{{ number_format($purchase->due_amount ?? 0, 2) }}
+                                <i class="fa-solid fa-clock"></i> {{ formatIndianCurrency($purchase->due_amount ?? 0) }}
                             </div>
                         @else
                             <span style="color: #94A3B8;">—</span>

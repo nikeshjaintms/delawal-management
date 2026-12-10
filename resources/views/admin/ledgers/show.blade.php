@@ -70,10 +70,10 @@
             <p>{{ \Carbon\Carbon::parse($ledger->ledger_date)->format('d M Y') }} &nbsp;·&nbsp; <span class="type-chip" style="font-size:12px;padding:2px 8px;">{{ $ledger->transaction_type }}</span></p>
             <div class="hero-amounts">
                 @if($hasDebit)
-                    <div class="amt-block deb"><div class="alabel">Debit</div><div class="aval">₹{{ number_format($ledger->debit_amount,2) }}</div></div>
+                    <div class="amt-block deb"><div class="alabel">Debit</div><div class="aval">{{ formatIndianCurrency($ledger->debit_amount) }}</div></div>
                 @endif
                 @if($hasCredit)
-                    <div class="amt-block crd"><div class="alabel">Credit</div><div class="aval">₹{{ number_format($ledger->credit_amount,2) }}</div></div>
+                    <div class="amt-block crd"><div class="alabel">Credit</div><div class="aval">{{ formatIndianCurrency($ledger->credit_amount) }}</div></div>
                 @endif
             </div>
         </div>
@@ -116,13 +116,13 @@
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-arrow-up"></i> Debit Amount</div>
             <div class="detail-value" style="font-size:18px;font-weight:800;color:#DC2626;">
-                {{ $ledger->debit_amount > 0 ? '₹'.number_format($ledger->debit_amount,2) : '—' }}
+                {{ $ledger->debit_amount > 0 ? formatIndianCurrency($ledger->debit_amount) : '—' }}
             </div>
         </div>
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-arrow-down"></i> Credit Amount</div>
             <div class="detail-value" style="font-size:18px;font-weight:800;color:#16803D;">
-                {{ $ledger->credit_amount > 0 ? '₹'.number_format($ledger->credit_amount,2) : '—' }}
+                {{ $ledger->credit_amount > 0 ? formatIndianCurrency($ledger->credit_amount) : '—' }}
             </div>
         </div>
     </div>

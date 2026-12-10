@@ -590,7 +590,7 @@ select.filter-ctrl option {
             <span class="stat-pill pill-red">Gross Total</span>
         </div>
         <div class="sc-label">Total Expenses</div>
-        <div class="sc-value" style="color: #F87171 !important;">₹{{ number_format($totalAmount, 2) }}</div>
+        <div class="sc-value" style="color: #F87171 !important;">{{ formatIndianCurrency($totalAmount) }}</div>
     </div>
 
     <div class="gst-stat-card stat-card-green">
@@ -599,7 +599,7 @@ select.filter-ctrl option {
             <span class="stat-pill pill-green">Settled</span>
         </div>
         <div class="sc-label">Paid Expenses</div>
-        <div class="sc-value" style="color: #34D399 !important;">₹{{ number_format($paidAmount, 2) }}</div>
+        <div class="sc-value" style="color: #34D399 !important;">{{ formatIndianCurrency($paidAmount) }}</div>
     </div>
 
     <div class="gst-stat-card stat-card-amber">
@@ -608,7 +608,7 @@ select.filter-ctrl option {
             <span class="stat-pill pill-amber">Outstanding</span>
         </div>
         <div class="sc-label">Pending Expenses</div>
-        <div class="sc-value" style="color: #FBBF24 !important;">₹{{ number_format($pendingAmount, 2) }}</div>
+        <div class="sc-value" style="color: #FBBF24 !important;">{{ formatIndianCurrency($pendingAmount) }}</div>
     </div>
 
     <div class="gst-stat-card stat-card-blue">
@@ -617,7 +617,7 @@ select.filter-ctrl option {
             <span class="stat-pill pill-blue">Today</span>
         </div>
         <div class="sc-label">Today's Expense</div>
-        <div class="sc-value" style="color: #60A5FA !important;">₹{{ number_format($todayAmount, 2) }}</div>
+        <div class="sc-value" style="color: #60A5FA !important;">{{ formatIndianCurrency($todayAmount) }}</div>
     </div>
 </div>
 
@@ -794,7 +794,7 @@ select.filter-ctrl option {
                         <td>
                             <span style="color: #94A3B8; font-size: 12px; font-weight: 600;">{{ $e->payment_mode ?? '—' }}</span>
                         </td>
-                        <td class="amt" style="font-weight: 800; color:#F87171; font-size: 14px;">₹{{ number_format($e->amount, 2) }}</td>
+                        <td class="amt" style="font-weight: 800; color:#F87171; font-size: 14px;">{{ formatIndianCurrency($e->amount) }}</td>
                         <td style="text-align: center;">
                             <span class="status-badge {{ $badgeClass }}">{{ $e->approval_status ?? 'Pending' }}</span>
                         </td>
@@ -819,7 +819,7 @@ select.filter-ctrl option {
                 <tfoot>
                     <tr>
                         <td colspan="6" style="text-align: left; font-size: 13px;">Total Summary (Filtered)</td>
-                        <td class="amt" style="color:#F87171; font-weight: 800; font-size: 15px;">₹{{ number_format($totalAmount, 2) }}</td>
+                        <td class="amt" style="color:#F87171; font-weight: 800; font-size: 15px;">{{ formatIndianCurrency($totalAmount) }}</td>
                         <td colspan="2"></td>
                     </tr>
                 </tfoot>
@@ -844,7 +844,7 @@ select.filter-ctrl option {
             <div class="summary-row-bar-wrap">
                 <div class="summary-row-bar" style="width:{{ min(100, round(($amt / $maxMonthly) * 100)) }}%;"></div>
             </div>
-            <div class="summary-row-amount">₹{{ number_format($amt, 2) }}</div>
+            <div class="summary-row-amount">{{ formatIndianCurrency($amt) }}</div>
         </div>
         @empty
         <p style="color:#64748B;font-size:13px;">No data.</p>
@@ -863,7 +863,7 @@ select.filter-ctrl option {
             <div class="summary-row-bar-wrap">
                 <div class="summary-row-bar" style="width:{{ min(100, round(($amt / $maxCat) * 100)) }}%;background:#10B981;"></div>
             </div>
-            <div class="summary-row-amount">₹{{ number_format($amt, 2) }}</div>
+            <div class="summary-row-amount">{{ formatIndianCurrency($amt) }}</div>
         </div>
         @empty
         <p style="color:#64748B;font-size:13px;">No data.</p>
@@ -882,7 +882,7 @@ select.filter-ctrl option {
             <div class="summary-row-bar-wrap">
                 <div class="summary-row-bar" style="width:{{ min(100, round(($amt / $maxProp) * 100)) }}%;background:#0EA5E9;"></div>
             </div>
-            <div class="summary-row-amount">₹{{ number_format($amt, 2) }}</div>
+            <div class="summary-row-amount">{{ formatIndianCurrency($amt) }}</div>
         </div>
         @empty
         <p style="color:#64748B;font-size:13px;">No data.</p>

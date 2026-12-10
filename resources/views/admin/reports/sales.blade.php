@@ -194,39 +194,39 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
     <div class="stat-card">
         <div class="sc-icon sc-purple"><i class="fa-solid fa-tag"></i></div>
         <div class="sc-label">Turnover (Sale Value)</div>
-        <div class="sc-value" style="color:#C084FC !important;">₹{{ number_format($totalSale, 2) }}</div>
+        <div class="sc-value" style="color:#C084FC !important;">{{ formatIndianCurrency($totalSale) }}</div>
         <div class="sc-sub">Total revenue recognized</div>
     </div>
     <div class="stat-card">
         <div class="sc-icon sc-amber"><i class="fa-solid fa-boxes-packing"></i></div>
         <div class="sc-label">Acquisition Cost</div>
-        <div class="sc-value" style="color:#FBBF24 !important;">₹{{ number_format($totalPurchaseCost, 2) }}</div>
+        <div class="sc-value" style="color:#FBBF24 !important;">{{ formatIndianCurrency($totalPurchaseCost) }}</div>
         <div class="sc-sub">Lidhi price of sold units</div>
     </div>
     <div class="stat-card">
         <div class="sc-icon sc-red"><i class="fa-solid fa-hand-holding-dollar"></i></div>
         <div class="sc-label">Broker Commission</div>
-        <div class="sc-value" style="color:#F87171 !important;">₹{{ number_format($totalCommission, 2) }}</div>
+        <div class="sc-value" style="color:#F87171 !important;">{{ formatIndianCurrency($totalCommission) }}</div>
         <div class="sc-sub">Committed brokerage</div>
     </div>
     <div class="stat-card" style="border:1.5px solid {{ $totalNetProfit >= 0 ? 'rgba(16,185,129,0.35)' : 'rgba(239,68,68,0.35)' }} !important;">
         <div class="sc-icon sc-green"><i class="fa-solid fa-sack-dollar"></i></div>
         <div class="sc-label">Realized Net Profit</div>
         <div class="sc-value" style="color:{{ $totalNetProfit >= 0 ? '#34D399' : '#F87171' }} !important;">
-            {{ $totalNetProfit >= 0 ? '' : '−' }}₹{{ number_format(abs($totalNetProfit), 2) }}
+            {{ $totalNetProfit >= 0 ? '' : '−' }}{{ formatIndianCurrency(abs($totalNetProfit)) }}
         </div>
         <div class="sc-sub">Margin: {{ $profitMargin }}%</div>
     </div>
     <div class="stat-card">
         <div class="sc-icon sc-teal"><i class="fa-solid fa-circle-check"></i></div>
         <div class="sc-label">Total Received</div>
-        <div class="sc-value" style="color:#2DD4BF !important;">₹{{ number_format($totalReceived, 2) }}</div>
+        <div class="sc-value" style="color:#2DD4BF !important;">{{ formatIndianCurrency($totalReceived) }}</div>
         <div class="sc-sub">Cash / bank inflow</div>
     </div>
     <div class="stat-card">
         <div class="sc-icon sc-red"><i class="fa-solid fa-clock"></i></div>
         <div class="sc-label">Total Pending</div>
-        <div class="sc-value" style="color:#F87171 !important;">₹{{ number_format($totalPending, 2) }}</div>
+        <div class="sc-value" style="color:#F87171 !important;">{{ formatIndianCurrency($totalPending) }}</div>
         <div class="sc-sub">Outstanding dues</div>
     </div>
 </div>
@@ -374,19 +374,19 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                     <td style="font-size:12.5px;color:#CBD5E1;">{{ $s->broker?->name ?? '—' }}</td>
                     {{-- Sale Value --}}
                     <td class="amt" style="color:#C084FC !important;font-weight:700;">
-                        ₹{{ number_format($s->sale_amount ?? 0, 2) }}
+                        {{ formatIndianCurrency($s->sale_amount ?? 0) }}
                     </td>
                     {{-- Purchase Cost (Lidhi Price) --}}
                     <td class="amt" style="color:#FBBF24 !important;font-weight:700;">
-                        ₹{{ number_format($pCost, 2) }}
+                        {{ formatIndianCurrency($pCost) }}
                     </td>
                     {{-- Commission --}}
                     <td class="amt" style="color:#F87171 !important;font-weight:700;">
-                        ₹{{ number_format($comm, 2) }}
+                        {{ formatIndianCurrency($comm) }}
                     </td>
                     {{-- Net Profit --}}
                     <td class="amt" style="color:{{ $isProf ? '#34D399' : '#F87171' }} !important;font-weight:800;">
-                        {{ $isProf ? '' : '−' }}₹{{ number_format(abs($nProfit), 2) }}
+                        {{ $isProf ? '' : '−' }}{{ formatIndianCurrency(abs($nProfit)) }}
                     </td>
                     {{-- Margin % --}}
                     <td class="amt" style="color:{{ $isProf ? '#34D399' : '#F87171' }} !important;font-weight:700;font-size:12px;">
@@ -394,11 +394,11 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                     </td>
                     {{-- Received --}}
                     <td class="amt" style="color:#2DD4BF !important;font-weight:700;">
-                        ₹{{ number_format($received, 2) }}
+                        {{ formatIndianCurrency($received) }}
                     </td>
                     {{-- Pending --}}
                     <td class="amt" style="color:#F87171 !important;font-weight:700;">
-                        ₹{{ number_format($pending, 2) }}
+                        {{ formatIndianCurrency($pending) }}
                     </td>
                     <td style="text-align:center;">
                         <span class="pay-badge {{ $badge }}">
@@ -434,15 +434,15 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                         <i class="fa-solid fa-calculator" style="color:#34D399;margin-right:6px;"></i>
                         ACCOUNTING TOTALS ({{ $totalBookings }} sale{{ $totalBookings!=1?'s':'' }})
                     </td>
-                    <td class="amt" style="color:#C084FC !important;font-size:13.5px;font-weight:800;">₹{{ number_format($totalSale, 2) }}</td>
-                    <td class="amt" style="color:#FBBF24 !important;font-size:13.5px;font-weight:800;">₹{{ number_format($totalPurchaseCost, 2) }}</td>
-                    <td class="amt" style="color:#F87171 !important;font-size:13.5px;font-weight:800;">₹{{ number_format($totalCommission, 2) }}</td>
+                    <td class="amt" style="color:#C084FC !important;font-size:13.5px;font-weight:800;">{{ formatIndianCurrency($totalSale) }}</td>
+                    <td class="amt" style="color:#FBBF24 !important;font-size:13.5px;font-weight:800;">{{ formatIndianCurrency($totalPurchaseCost) }}</td>
+                    <td class="amt" style="color:#F87171 !important;font-size:13.5px;font-weight:800;">{{ formatIndianCurrency($totalCommission) }}</td>
                     <td class="amt" style="color:{{ $totalNetProfit >= 0 ? '#34D399' : '#F87171' }} !important;font-size:14px;font-weight:800;">
-                        {{ $totalNetProfit >= 0 ? '' : '−' }}₹{{ number_format(abs($totalNetProfit), 2) }}
+                        {{ $totalNetProfit >= 0 ? '' : '−' }}{{ formatIndianCurrency(abs($totalNetProfit)) }}
                     </td>
                     <td class="amt" style="color:{{ $totalNetProfit >= 0 ? '#34D399' : '#F87171' }} !important;font-size:12.5px;font-weight:800;">{{ $profitMargin }}%</td>
-                    <td class="amt" style="color:#2DD4BF !important;font-size:13.5px;font-weight:800;">₹{{ number_format($totalReceived, 2) }}</td>
-                    <td class="amt" style="color:#F87171 !important;font-size:13.5px;font-weight:800;">₹{{ number_format($totalPending, 2) }}</td>
+                    <td class="amt" style="color:#2DD4BF !important;font-size:13.5px;font-weight:800;">{{ formatIndianCurrency($totalReceived) }}</td>
+                    <td class="amt" style="color:#F87171 !important;font-size:13.5px;font-weight:800;">{{ formatIndianCurrency($totalPending) }}</td>
                     <td colspan="2"></td>
                 </tr>
             </tfoot>
@@ -454,10 +454,10 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
                 margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.10);">
         <span style="font-size:12.5px;color:#CBD5E1;">
-            Turnover: <strong style="color:#C084FC !important;">₹{{ number_format($totalSale, 2) }}</strong>
-            &nbsp;·&nbsp; Purchase Cost: <strong style="color:#FBBF24 !important;">₹{{ number_format($totalPurchaseCost, 2) }}</strong>
-            &nbsp;·&nbsp; Commission: <strong style="color:#F87171 !important;">₹{{ number_format($totalCommission, 2) }}</strong>
-            &nbsp;·&nbsp; Net Profit: <strong style="color:{{ $totalNetProfit >= 0 ? '#34D399' : '#F87171' }} !important;">₹{{ number_format($totalNetProfit, 2) }} ({{ $profitMargin }}%)</strong>
+            Turnover: <strong style="color:#C084FC !important;">{{ formatIndianCurrency($totalSale) }}</strong>
+            &nbsp;·&nbsp; Purchase Cost: <strong style="color:#FBBF24 !important;">{{ formatIndianCurrency($totalPurchaseCost) }}</strong>
+            &nbsp;·&nbsp; Commission: <strong style="color:#F87171 !important;">{{ formatIndianCurrency($totalCommission) }}</strong>
+            &nbsp;·&nbsp; Net Profit: <strong style="color:{{ $totalNetProfit >= 0 ? '#34D399' : '#F87171' }} !important;">{{ formatIndianCurrency($totalNetProfit) }} ({{ $profitMargin }}%)</strong>
         </span>
         <span style="font-size:12px;color:#94A3B8;">
             <i class="fa-regular fa-clock"></i> Generated: {{ now()->format('d M Y, h:i A') }}

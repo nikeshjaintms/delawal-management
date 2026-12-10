@@ -123,7 +123,7 @@
             <div class="hero-badges">
                 <span class="badge badge-{{ $property->status }}">{{ ucfirst($property->status) }}</span>
                 @if($property->price !== null)
-                    <span class="price-chip">₹{{ number_format($property->price, 2) }}</span>
+                    <span class="price-chip">{{ formatIndianCurrency($property->price) }}</span>
                 @endif
                 @if($property->size)
                     <span style="font-size:13px;color:var(--text-secondary);">
@@ -217,7 +217,7 @@
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-indian-rupee-sign"></i> Price</div>
             @if($property->price !== null)
-                <div class="detail-value"><span class="price-chip">₹{{ number_format($property->price, 2) }}</span></div>
+                <div class="detail-value"><span class="price-chip">{{ formatIndianCurrency($property->price) }}</span></div>
             @else
                 <div class="detail-value empty">Not set</div>
             @endif
@@ -279,13 +279,13 @@
             <div class="detail-item">
                 <div class="detail-label"><i class="fa-solid fa-money-bill-wave"></i> Monthly Rent</div>
                 <div class="detail-value" style="color: #34D399; font-weight: 700;">
-                    ₹{{ number_format($activeRental->rent_amount, 2) }}
+                    {{ formatIndianCurrency($activeRental->rent_amount) }}
                 </div>
             </div>
             <div class="detail-item">
                 <div class="detail-label"><i class="fa-solid fa-shield-halved"></i> Security Deposit</div>
                 <div class="detail-value">
-                    {{ $activeRental->security_deposit ? '₹' . number_format($activeRental->security_deposit, 2) : '—' }}
+                    {{ $activeRental->security_deposit ? formatIndianCurrency($activeRental->security_deposit) : '—' }}
                 </div>
             </div>
             <div class="detail-item">

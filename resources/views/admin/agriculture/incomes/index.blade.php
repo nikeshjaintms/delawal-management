@@ -118,7 +118,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         </div>
         <div class="kpi-info">
             <h4>Total Agri Revenue</h4>
-            <div class="kpi-val" style="color:#34D399;">₹{{ number_format($totalIncomeAmount, 2) }}</div>
+            <div class="kpi-val" style="color:#34D399;">{{ formatIndianCurrency($totalIncomeAmount) }}</div>
         </div>
     </div>
     <div class="kpi-card">
@@ -127,7 +127,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         </div>
         <div class="kpi-info">
             <h4>Payment Received</h4>
-            <div class="kpi-val" style="color:#60A5FA;">₹{{ number_format($totalReceived, 2) }}</div>
+            <div class="kpi-val" style="color:#60A5FA;">{{ formatIndianCurrency($totalReceived) }}</div>
         </div>
     </div>
     <div class="kpi-card">
@@ -136,7 +136,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         </div>
         <div class="kpi-info">
             <h4>Pending Receivables</h4>
-            <div class="kpi-val" style="color:#FBBF24;">₹{{ number_format($totalPending, 2) }}</div>
+            <div class="kpi-val" style="color:#FBBF24;">{{ formatIndianCurrency($totalPending) }}</div>
         </div>
     </div>
 </div>
@@ -260,17 +260,17 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                     </td>
                     <td>
                         <strong style="color:#FBBF24;">{{ number_format($inc->quantity, 2) }}</strong> {{ $inc->unit }}
-                        <div style="font-size:11.5px;color:#94A3B8;">@ ₹{{ number_format($inc->rate, 2) }}</div>
+                        <div style="font-size:11.5px;color:#94A3B8;">@ {{ formatIndianCurrency($inc->rate) }}</div>
                     </td>
                     <td>
-                        <strong style="color:#34D399;font-size:14.5px;">₹{{ number_format($inc->total_amount, 2) }}</strong>
+                        <strong style="color:#34D399;font-size:14.5px;">{{ formatIndianCurrency($inc->total_amount) }}</strong>
                     </td>
                     <td>
-                        <span style="color:#60A5FA;font-weight:700;">₹{{ number_format($inc->payment_received, 2) }}</span>
+                        <span style="color:#60A5FA;font-weight:700;">{{ formatIndianCurrency($inc->payment_received) }}</span>
                     </td>
                     <td>
                         @if($inc->pending_amount > 0)
-                            <strong style="color:#F87171;">₹{{ number_format($inc->pending_amount, 2) }}</strong>
+                            <strong style="color:#F87171;">{{ formatIndianCurrency($inc->pending_amount) }}</strong>
                         @else
                             <span style="color:#34D399;font-size:12px;">₹0.00</span>
                         @endif

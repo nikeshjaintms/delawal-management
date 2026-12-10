@@ -236,7 +236,7 @@ select.form-control-glass option { background: #0F172A !important; color: #FFFFF
 <div class="form-header">
     <div class="form-title">
         <h2><i class="fa-solid fa-pen-to-square" style="color: #60A5FA;"></i> Edit Agriculture Expense</h2>
-        <p>Update expense record for {{ $expense->farm?->farm_name ?: 'Farm' }} (₹{{ number_format($expense->amount, 2) }}).</p>
+        <p>Update expense record for {{ $expense->farm?->farm_name ?: 'Farm' }} ({{ formatIndianCurrency($expense->amount) }}).</p>
     </div>
     <a href="{{ route('agriculture.expenses.index') }}" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back to Expenses</a>
 </div>

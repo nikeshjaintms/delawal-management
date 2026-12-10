@@ -219,16 +219,16 @@
                 @endif
                 @if($propertySale->sale_amount)
                     <span style="font-size:16px; font-weight:800; color:#34D399; margin-left: 6px;">
-                        ₹{{ number_format($propertySale->sale_amount, 2) }}
+                        {{ formatIndianCurrency($propertySale->sale_amount) }}
                     </span>
                 @endif
                 @if($propertySale->net_profit > 0)
                     <span class="badge" style="background: rgba(16, 185, 129, 0.20) !important; color: #34D399 !important; border: 1px solid rgba(16, 185, 129, 0.45) !important;">
-                        <i class="fa-solid fa-arrow-trend-up"></i> +₹{{ number_format($propertySale->net_profit, 2) }} Profit ({{ $propertySale->profit_margin_percentage }}%)
+                        <i class="fa-solid fa-arrow-trend-up"></i> +{{ formatIndianCurrency($propertySale->net_profit) }} Profit ({{ $propertySale->profit_margin_percentage }}%)
                     </span>
                 @elseif($propertySale->net_profit < 0)
                     <span class="badge" style="background: rgba(239, 68, 68, 0.20) !important; color: #F87171 !important; border: 1px solid rgba(239, 68, 68, 0.45) !important;">
-                        <i class="fa-solid fa-arrow-trend-down"></i> -₹{{ number_format(abs($propertySale->net_profit), 2) }} Loss
+                        <i class="fa-solid fa-arrow-trend-down"></i> -{{ formatIndianCurrency(abs($propertySale->net_profit)) }} Loss
                     </span>
                 @endif
             </div>
@@ -277,18 +277,18 @@
                 @endif
                 @if(($propertySale->broker_commission_amount ?? 0) > 0 || ($propertySale->broker_commission_paid ?? 0) > 0)
                     <div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.15); font-size: 12px;">
-                        <span style="color: #A78BFA; font-weight: 700;">Comm: ₹{{ number_format($propertySale->broker_commission_amount ?? 0, 2) }}</span>
+                        <span style="color: #A78BFA; font-weight: 700;">Comm: {{ formatIndianCurrency($propertySale->broker_commission_amount ?? 0) }}</span>
                         @if($propertySale->broker_commission_type === 'percentage' && $propertySale->broker_commission_rate > 0)
                             <small>({{ $propertySale->broker_commission_rate }}%)</small>
                         @endif
                         <div style="font-size: 11px; margin-top: 2px;">
-                            <span style="color: #34D399;">Paid: ₹{{ number_format($propertySale->broker_commission_paid ?? 0, 2) }}</span> | 
-                            <span style="color: #FBBF24;">Due: ₹{{ number_format($propertySale->broker_commission_due ?? 0, 2) }}</span>
+                            <span style="color: #34D399;">Paid: {{ formatIndianCurrency($propertySale->broker_commission_paid ?? 0) }}</span> | 
+                            <span style="color: #FBBF24;">Due: {{ formatIndianCurrency($propertySale->broker_commission_due ?? 0) }}</span>
                         </div>
                         @if(($propertySale->broker_commission_due ?? 0) > 0)
                             <div style="margin-top: 6px;">
                                 <button type="button" onclick="openBrokerPaymentModal()" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #FFFFFF; background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); border: 1px solid #FBBF24; padding: 4px 10px; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);">
-                                    <i class="fa-solid fa-hand-holding-dollar"></i> Pay Broker Due (₹{{ number_format($propertySale->broker_commission_due, 2) }})
+                                    <i class="fa-solid fa-hand-holding-dollar"></i> Pay Broker Due ({{ formatIndianCurrency($propertySale->broker_commission_due) }})
                                 </button>
                             </div>
                         @elseif(($propertySale->broker_commission_paid ?? 0) > 0 && ($propertySale->broker_commission_paid ?? 0) >= ($propertySale->broker_commission_amount ?? 0))
@@ -359,19 +359,19 @@
         <div class="detail-item" style="background: rgba(59, 130, 246, 0.08) !important; border: 1.5px solid rgba(59, 130, 246, 0.3) !important;">
             <div class="detail-label" style="color: #60A5FA !important;"><i class="fa-solid fa-tag" style="color: #60A5FA !important;"></i> Purchase Rate / {{ $propertySale->area_unit ?? 'Sq.Ft' }}</div>
             <div class="detail-value" style="font-size: 18px; color: #60A5FA !important;">
-                {{ $propertySale->purchase_rate ? '₹' . number_format($propertySale->purchase_rate, 2) : '—' }}
+                {{ $propertySale->purchase_rate ? formatIndianCurrency($propertySale->purchase_rate) : '—' }}
             </div>
             @if($propertySale->total_area && $propertySale->purchase_rate)
-                <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">Base: ₹{{ number_format($propertySale->total_area * $propertySale->purchase_rate, 2) }}</div>
+                <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">Base: {{ formatIndianCurrency($propertySale->total_area * $propertySale->purchase_rate) }}</div>
             @endif
         </div>
         <div class="detail-item" style="background: rgba(245, 158, 11, 0.08) !important; border: 1.5px solid rgba(245, 158, 11, 0.3) !important;">
             <div class="detail-label" style="color: #FBBF24 !important;"><i class="fa-solid fa-hand-holding-dollar" style="color: #FBBF24 !important;"></i> Sell Rate / {{ $propertySale->area_unit ?? 'Sq.Ft' }}</div>
             <div class="detail-value" style="font-size: 18px; color: #FBBF24 !important;">
-                {{ $propertySale->sell_rate ? '₹' . number_format($propertySale->sell_rate, 2) : '—' }}
+                {{ $propertySale->sell_rate ? formatIndianCurrency($propertySale->sell_rate) : '—' }}
             </div>
             @if($propertySale->total_area && $propertySale->sell_rate)
-                <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">Est. Total: ₹{{ number_format($propertySale->total_area * $propertySale->sell_rate, 2) }}</div>
+                <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">Est. Total: {{ formatIndianCurrency($propertySale->total_area * $propertySale->sell_rate) }}</div>
             @endif
         </div>
     </div>
@@ -411,7 +411,7 @@
                                 <i class="fa-solid fa-cart-shopping" style="font-size: 10px;"></i> Purchase Cost
                             </div>
                             <div style="font-size: 13.5px; font-weight: 800; color: #FBBF24; margin-top: 2px;">
-                                ₹{{ number_format($unitCost, 2) }}
+                                {{ formatIndianCurrency($unitCost) }}
                             </div>
                         </div>
                         <div>
@@ -419,7 +419,7 @@
                                 <i class="fa-solid fa-tag" style="font-size: 10px;"></i> Selling / Price
                             </div>
                             <div style="font-size: 13.5px; font-weight: 800; color: #93C5FD; margin-top: 2px;">
-                                ₹{{ number_format($unitSell, 2) }}
+                                {{ formatIndianCurrency($unitSell) }}
                             </div>
                         </div>
                     </div>
@@ -427,7 +427,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12);">
                         <span style="font-size: 12px; font-weight: 800; color: {{ $unitProfit >= 0 ? '#34D399' : '#F87171' }}; display: inline-flex; align-items: center; gap: 4px;">
                             <i class="fa-solid {{ $unitProfit >= 0 ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down' }}"></i>
-                            {{ $unitProfit >= 0 ? '+' : '' }}₹{{ number_format($unitProfit, 2) }} ({{ $unitMargin }}%)
+                            {{ $unitProfit >= 0 ? '+' : '' }}{{ formatIndianCurrency($unitProfit) }} ({{ $unitMargin }}%)
                         </span>
                         <span class="badge badge-{{ $p->status }}" style="font-size: 9.5px; padding: 2px 8px;">{{ ucfirst($p->status) }}</span>
                     </div>
@@ -472,14 +472,14 @@
                     </span>
                 </div>
                 <div style="font-size: 22px; font-weight: 900; color: #FFFFFF; letter-spacing: -0.5px;">
-                    ₹{{ number_format($totCostBasis, 2) }}
+                    {{ formatIndianCurrency($totCostBasis) }}
                 </div>
                 <div style="font-size: 11.5px; color: #94A3B8; margin-top: 4px;">
-                    Base Cost: ₹{{ number_format($totPurchaseCost, 2) }}
+                    Base Cost: {{ formatIndianCurrency($totPurchaseCost) }}
                 </div>
                 @if($totExpenses > 0)
                     <div style="font-size: 11px; color: #FCD34D; margin-top: 2px;">
-                        + ₹{{ number_format($totExpenses, 2) }} Incurred Expenses
+                        + {{ formatIndianCurrency($totExpenses) }} Incurred Expenses
                     </div>
                 @endif
             </div>
@@ -508,7 +508,7 @@
                     </span>
                 </div>
                 <div style="font-size: 22px; font-weight: 900; color: #FFFFFF; letter-spacing: -0.5px;">
-                    ₹{{ number_format($totSale, 2) }}
+                    {{ formatIndianCurrency($totSale) }}
                 </div>
                 <div style="font-size: 11.5px; color: #94A3B8; margin-top: 4px;">
                     Agreed Sale Contract Price
@@ -527,7 +527,7 @@
                     NET PROFIT / GAIN
                 </div>
                 <div style="font-size: 20px; font-weight: 900; color: {{ $isProf ? '#34D399' : '#F87171' }}; letter-spacing: -0.5px;">
-                    {{ $isProf ? '+' : '' }}₹{{ number_format($propertySale->net_profit, 2) }}
+                    {{ $isProf ? '+' : '' }}{{ formatIndianCurrency($propertySale->net_profit) }}
                 </div>
                 <div style="font-size: 11px; color: {{ $isProf ? '#A7F3D0' : '#FECACA' }}; font-weight: 700; margin-top: 2px;">
                     {{ $propertySale->profit_margin_percentage }}% Profit Margin
@@ -574,10 +574,10 @@
                     <i class="fa-solid fa-cart-shopping" style="color: #FBBF24 !important;"></i> Total Invested Basis
                 </div>
                 <div class="detail-value" style="font-size: 21px; font-weight: 800; color: #FBBF24 !important;">
-                    ₹{{ number_format($totCostBasis, 2) }}
+                    {{ formatIndianCurrency($totCostBasis) }}
                 </div>
                 <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">
-                    Cost: ₹{{ number_format($totPurchaseCost, 2) }} @if($totExpenses > 0) + Exp: ₹{{ number_format($totExpenses, 2) }} @endif
+                    Cost: {{ formatIndianCurrency($totPurchaseCost) }} @if($totExpenses > 0) + Exp: {{ formatIndianCurrency($totExpenses) }} @endif
                 </div>
             </div>
 
@@ -587,7 +587,7 @@
                     <i class="fa-solid fa-money-bill-wave" style="color: #60A5FA !important;"></i> Total Sale Value
                 </div>
                 <div class="detail-value" style="font-size: 21px; font-weight: 800; color: #60A5FA !important;">
-                    ₹{{ number_format($propertySale->sale_amount ?? 0, 2) }}
+                    {{ formatIndianCurrency($propertySale->sale_amount ?? 0) }}
                 </div>
                 <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">
                     Agreed customer contract price
@@ -603,7 +603,7 @@
                     <i class="fa-solid {{ $isProfit ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down' }}" style="color: {{ $isProfit ? '#34D399' : '#F87171' }} !important;"></i> Net {{ $isProfit ? 'Profit' : 'Loss' }}
                 </div>
                 <div class="detail-value" style="font-size: 21px; font-weight: 800; color: {{ $isProfit ? '#34D399' : '#F87171' }} !important;">
-                    {{ $isProfit ? '+' : '' }}₹{{ number_format($propertySale->net_profit, 2) }}
+                    {{ $isProfit ? '+' : '' }}{{ formatIndianCurrency($propertySale->net_profit) }}
                 </div>
                 <div style="font-size: 11px; color: {{ $isProfit ? '#A7F3D0' : '#FECACA' }}; margin-top: 4px; font-weight: 700;">
                     {{ $propertySale->profit_margin_percentage }}% Margin &nbsp;·&nbsp; {{ $propertySale->roi_percentage }}% ROI
@@ -616,10 +616,10 @@
                     <i class="fa-solid fa-hand-holding-dollar" style="color: #C084FC !important;"></i> Total Received / Paid
                 </div>
                 <div class="detail-value" style="font-size: 21px; font-weight: 800; color: #C084FC !important;">
-                    ₹{{ number_format($propertySale->booking_amount ?? 0, 2) }}
+                    {{ formatIndianCurrency($propertySale->booking_amount ?? 0) }}
                 </div>
                 <div style="font-size: 11px; color: #F87171; margin-top: 4px; font-weight: 600;">
-                    Outstanding Due: ₹{{ number_format($propertySale->remaining_amount ?? 0, 2) }}
+                    Outstanding Due: {{ formatIndianCurrency($propertySale->remaining_amount ?? 0) }}
                 </div>
             </div>
         </div>
@@ -629,27 +629,27 @@
             <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
                 <span style="color: #94A3B8; font-weight: 600;">Financial Formula:</span>
                 <span style="color: #60A5FA; font-weight: 700;">
-                    <i class="fa-solid fa-plus" style="font-size: 10px;"></i> Sale Price: ₹{{ number_format($propertySale->sale_amount ?? 0, 2) }}
+                    <i class="fa-solid fa-plus" style="font-size: 10px;"></i> Sale Price: {{ formatIndianCurrency($propertySale->sale_amount ?? 0) }}
                 </span>
                 <span style="color: #64748B;">—</span>
                 <span style="color: #F59E0B; font-weight: 700;">
-                    <i class="fa-solid fa-minus" style="font-size: 10px;"></i> Purchase Cost: ₹{{ number_format($totPurchaseCost, 2) }}
+                    <i class="fa-solid fa-minus" style="font-size: 10px;"></i> Purchase Cost: {{ formatIndianCurrency($totPurchaseCost) }}
                 </span>
                 @if($totExpenses > 0)
                     <span style="color: #64748B;">—</span>
                     <span style="color: #FCD34D; font-weight: 700;">
-                        <i class="fa-solid fa-minus" style="font-size: 10px;"></i> Expenses: ₹{{ number_format($totExpenses, 2) }}
+                        <i class="fa-solid fa-minus" style="font-size: 10px;"></i> Expenses: {{ formatIndianCurrency($totExpenses) }}
                     </span>
                 @endif
                 @if(($propertySale->broker_commission_amount ?? 0) > 0)
                     <span style="color: #64748B;">—</span>
                     <span style="color: #A78BFA; font-weight: 700;">
-                        <i class="fa-solid fa-minus" style="font-size: 10px;"></i> Broker Comm: ₹{{ number_format($propertySale->broker_commission_amount, 2) }}
+                        <i class="fa-solid fa-minus" style="font-size: 10px;"></i> Broker Comm: {{ formatIndianCurrency($propertySale->broker_commission_amount) }}
                     </span>
                 @endif
                 <span style="color: #64748B;">=</span>
                 <span style="color: {{ $isProfit ? '#34D399' : '#F87171' }}; font-weight: 800; font-size: 14px;">
-                    Net {{ $isProfit ? 'Profit' : 'Loss' }}: {{ $isProfit ? '+' : '' }}₹{{ number_format($propertySale->net_profit, 2) }}
+                    Net {{ $isProfit ? 'Profit' : 'Loss' }}: {{ $isProfit ? '+' : '' }}{{ formatIndianCurrency($propertySale->net_profit) }}
                 </span>
             </div>
             <div>
@@ -663,7 +663,7 @@
         <div style="padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                 <span style="font-size: 12px; font-weight: 700; color: #94A3B8; text-transform: uppercase;">Payment Progress ({{ $propertySale->paid_percentage }}% Cleared)</span>
-                <span style="font-size: 12px; color: #CBD5E1; font-weight: 700;">₹{{ number_format($propertySale->booking_amount ?? 0, 2) }} of ₹{{ number_format($propertySale->sale_amount ?? 0, 2) }}</span>
+                <span style="font-size: 12px; color: #CBD5E1; font-weight: 700;">{{ formatIndianCurrency($propertySale->booking_amount ?? 0) }} of {{ formatIndianCurrency($propertySale->sale_amount ?? 0) }}</span>
             </div>
             <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
                 <div style="width: {{ $propertySale->paid_percentage }}%; height: 100%; background: linear-gradient(90deg, #10B981, #34D399); border-radius: 999px; transition: width 0.3s ease;"></div>
@@ -706,7 +706,7 @@
                         </td>
                         <td>
                             <strong style="color: #34D399; font-size: 14px;">
-                                ₹{{ number_format($pay->payment_amount, 2) }}
+                                {{ formatIndianCurrency($pay->payment_amount) }}
                             </strong>
                         </td>
                         <td>
@@ -745,7 +745,7 @@
                 @empty
                     <tr>
                         <td colspan="8" align="center" style="padding: 24px; color: #94A3B8;">
-                            No installment payments recorded in table yet. Initial booking amount: ₹{{ number_format($propertySale->booking_amount ?? 0, 2) }}.
+                            No installment payments recorded in table yet. Initial booking amount: {{ formatIndianCurrency($propertySale->booking_amount ?? 0) }}.
                         </td>
                     </tr>
                 @endforelse
@@ -821,15 +821,15 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
                     <span style="color: #94A3B8;">Total Sale Value:</span>
-                    <strong style="color: #60A5FA;">₹ {{ number_format($propertySale->sale_amount ?? 0, 2) }}</strong>
+                    <strong style="color: #60A5FA;">{{ formatIndianCurrency($propertySale->sale_amount ?? 0) }}</strong>
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
                     <span style="color: #94A3B8;">Paid So Far:</span>
-                    <strong style="color: #34D399;">₹ {{ number_format($propertySale->booking_amount ?? 0, 2) }}</strong>
+                    <strong style="color: #34D399;">{{ formatIndianCurrency($propertySale->booking_amount ?? 0) }}</strong>
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 14px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.15);">
                     <span style="color: #F87171; font-weight: 700;">Remaining Due Balance:</span>
-                    <strong style="color: #F87171; font-size: 15px;">₹ {{ number_format($propertySale->remaining_amount ?? 0, 2) }}</strong>
+                    <strong style="color: #F87171; font-size: 15px;">{{ formatIndianCurrency($propertySale->remaining_amount ?? 0) }}</strong>
                 </div>
             </div>
 
@@ -898,7 +898,7 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 13px;">
                     <span style="color: #94A3B8;">Total Sale Value:</span>
-                    <strong style="color: #60A5FA;">₹ {{ number_format($propertySale->sale_amount ?? 0, 2) }}</strong>
+                    <strong style="color: #60A5FA;">{{ formatIndianCurrency($propertySale->sale_amount ?? 0) }}</strong>
                 </div>
             </div>
 
@@ -966,15 +966,15 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
                     <span style="color: #DDD6FE;">Total Commission:</span>
-                    <strong style="color: #A78BFA;">₹ {{ number_format($propertySale->broker_commission_amount ?? 0, 2) }}</strong>
+                    <strong style="color: #A78BFA;">{{ formatIndianCurrency($propertySale->broker_commission_amount ?? 0) }}</strong>
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
                     <span style="color: #DDD6FE;">Already Paid:</span>
-                    <strong style="color: #34D399;">₹ {{ number_format($propertySale->broker_commission_paid ?? 0, 2) }}</strong>
+                    <strong style="color: #34D399;">{{ formatIndianCurrency($propertySale->broker_commission_paid ?? 0) }}</strong>
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 13px; padding-top: 4px; border-top: 1px dashed rgba(255,255,255,0.15);">
                     <span style="color: #FBBF24; font-weight: 700;">Remaining Due:</span>
-                    <strong style="color: #FBBF24; font-size: 15px;">₹ {{ number_format($propertySale->broker_commission_due ?? 0, 2) }}</strong>
+                    <strong style="color: #FBBF24; font-size: 15px;">{{ formatIndianCurrency($propertySale->broker_commission_due ?? 0) }}</strong>
                 </div>
             </div>
 

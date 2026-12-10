@@ -225,15 +225,15 @@
     <div class="finance-kpi-grid">
         <div class="kpi-card kpi-total">
             <div class="kpi-title"><i class="fa-solid fa-file-invoice-dollar" style="color: #60A5FA;"></i> Total Contract</div>
-            <div class="kpi-value">₹{{ number_format($contractor->contract_amount ?? 0, 2) }}</div>
+            <div class="kpi-value">{{ formatIndianCurrency($contractor->contract_amount ?? 0) }}</div>
         </div>
         <div class="kpi-card kpi-paid">
             <div class="kpi-title"><i class="fa-solid fa-circle-check" style="color: #34D399;"></i> Paid (Installments)</div>
-            <div class="kpi-value" style="color: #34D399;">₹{{ number_format($contractor->paid_amount ?? 0, 2) }}</div>
+            <div class="kpi-value" style="color: #34D399;">{{ formatIndianCurrency($contractor->paid_amount ?? 0) }}</div>
         </div>
         <div class="kpi-card kpi-due">
             <div class="kpi-title"><i class="fa-solid fa-clock" style="color: #F87171;"></i> Remaining Due</div>
-            <div class="kpi-value" style="color: #F87171;">₹{{ number_format($contractor->due_amount ?? 0, 2) }}</div>
+            <div class="kpi-value" style="color: #F87171;">{{ formatIndianCurrency($contractor->due_amount ?? 0) }}</div>
         </div>
         <div class="kpi-card kpi-status">
             <div class="kpi-title"><i class="fa-solid fa-layer-group" style="color: #FBBF24;"></i> Total Payments</div>
@@ -306,7 +306,7 @@
                             </span>
                         </td>
                         <td>
-                            <strong style="color: #34D399; font-size: 14.5px;">₹{{ number_format($payment->amount, 2) }}</strong>
+                            <strong style="color: #34D399; font-size: 14.5px;">{{ formatIndianCurrency($payment->amount) }}</strong>
                         </td>
                         <td>
                             <span style="color: #E2E8F0;"><i class="fa-solid fa-credit-card" style="font-size: 11px; color: #60A5FA; margin-right: 4px;"></i> {{ $payment->payment_mode }}</span>
@@ -347,7 +347,7 @@
                                     title="Edit Payment">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </button>
-                                <form method="POST" action="{{ route('contractors.payments.destroy', [$contractor->id, $payment->id]) }}" onsubmit="return confirm('Are you sure you want to delete this payment of ₹{{ number_format($payment->amount, 2) }}?')" style="display:inline;">
+                                <form method="POST" action="{{ route('contractors.payments.destroy', [$contractor->id, $payment->id]) }}" onsubmit="return confirm('Are you sure you want to delete this payment of {{ formatIndianCurrency($payment->amount) }}?')" style="display:inline;">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #F87171; border-radius: 6px; padding: 4px 8px; font-size: 11.5px; cursor: pointer;" title="Delete Payment">

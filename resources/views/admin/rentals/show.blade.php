@@ -149,7 +149,7 @@
                 <span class="badge badge-{{ $rental->rental_status }}">{{ ucfirst($rental->rental_status) }}</span>
                 <span class="badge badge-{{ $rental->payment_status }}">{{ ucfirst($rental->payment_status) }}</span>
                 <span style="font-size:15px;font-weight:800;color:#FFFFFF;">
-                    ₹{{ number_format($rental->rent_amount, 0) }}<span style="font-size:12px;font-weight:400;color:#CBD5E1;">/mo</span>
+                    {{ formatIndianCurrency($rental->rent_amount, 0) }}<span style="font-size:12px;font-weight:400;color:#CBD5E1;">/mo</span>
                 </span>
                 @if($rental->agreement_document)
                     <a href="{{ asset('storage/' . $rental->agreement_document) }}" target="_blank" class="badge" style="background:rgba(37,99,235,0.3);color:#60A5FA;border:1px solid #3B82F6;text-decoration:none;">
@@ -227,15 +227,15 @@
     <div class="detail-grid">
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-indian-rupee-sign"></i> Monthly Rent</div>
-            <div class="detail-value amount-big" style="color:#60A5FA;">₹{{ number_format($rental->rent_amount, 2) }}</div>
+            <div class="detail-value amount-big" style="color:#60A5FA;">{{ formatIndianCurrency($rental->rent_amount) }}</div>
         </div>
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-shield-halved"></i> Security Deposit</div>
-            <div class="detail-value amount-big">₹{{ number_format($rental->security_deposit ?? 0, 2) }}</div>
+            <div class="detail-value amount-big">{{ formatIndianCurrency($rental->security_deposit ?? 0) }}</div>
         </div>
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-screwdriver-wrench"></i> Maintenance Charges</div>
-            <div class="detail-value" style="font-size: 13px; color: #94A3B8;">{{ ($rental->maintenance_amount && $rental->maintenance_amount > 0) ? '₹' . number_format($rental->maintenance_amount, 2) . '/mo' : 'Managed in Rent Collection' }}</div>
+            <div class="detail-value" style="font-size: 13px; color: #94A3B8;">{{ ($rental->maintenance_amount && $rental->maintenance_amount > 0) ? formatIndianCurrency($rental->maintenance_amount) . '/mo' : 'Managed in Rent Collection' }}</div>
         </div>
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-arrow-trend-up"></i> Annual Increment</div>
@@ -322,7 +322,7 @@
         <div style="background: rgba(16, 22, 34, 0.75); border: 1.5px solid rgba(245, 158, 11, 0.35); border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;">
             <div>
                 <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #FBBF24; letter-spacing: 0.6px;">Total Expenses</div>
-                <div style="font-size: 22px; font-weight: 800; color: #FFFFFF; margin-top: 4px;">₹{{ number_format($totalRentalExpense ?? 0, 2) }}</div>
+                <div style="font-size: 22px; font-weight: 800; color: #FFFFFF; margin-top: 4px;">{{ formatIndianCurrency($totalRentalExpense ?? 0) }}</div>
             </div>
             <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.30); display: flex; align-items: center; justify-content: center; color: #FBBF24; font-size: 18px;">
                 <i class="fa-solid fa-receipt"></i>
@@ -372,7 +372,7 @@
                                 {{ $exp->payment_mode ?: ($exp->paymentMode?->name ?? '—') }}
                             </td>
                             <td style="padding: 11px 14px; color: #F87171; font-weight: 800; font-size: 14px;">
-                                ₹{{ number_format($exp->amount, 2) }}
+                                {{ formatIndianCurrency($exp->amount) }}
                             </td>
                             <td style="padding: 11px 14px; text-align: center;">
                                 <a href="{{ route('expenses.show', $exp->id) }}" style="color: #60A5FA; font-weight: 700; text-decoration: none; font-size: 12px; margin-right: 8px;" title="View Voucher">
@@ -389,7 +389,7 @@
                             Total Rental Expenses:
                         </td>
                         <td style="padding: 11px 14px; font-weight: 900; color: #FBBF24; font-size: 15px;">
-                            ₹{{ number_format($totalRentalExpense ?? 0, 2) }}
+                            {{ formatIndianCurrency($totalRentalExpense ?? 0) }}
                         </td>
                         <td></td>
                     </tr>

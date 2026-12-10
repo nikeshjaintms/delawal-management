@@ -192,17 +192,17 @@
     <div class="gst-stat-card">
         <div class="sc-icon sc-blue"><i class="fa-solid fa-indian-rupee-sign"></i></div>
         <div class="sc-label">Total Loan Amount</div>
-        <div class="sc-value" style="color:#3B82F6;">₹{{ number_format($totalLoanAmt, 2) }}</div>
+        <div class="sc-value" style="color:#3B82F6;">{{ formatIndianCurrency($totalLoanAmt) }}</div>
     </div>
     <div class="gst-stat-card">
         <div class="sc-icon sc-green"><i class="fa-solid fa-circle-check"></i></div>
         <div class="sc-label">Total Approved Loan</div>
-        <div class="sc-value" style="color:#10B981;">₹{{ number_format($totalApproved, 2) }}</div>
+        <div class="sc-value" style="color:#10B981;">{{ formatIndianCurrency($totalApproved) }}</div>
     </div>
     <div class="gst-stat-card">
         <div class="sc-icon sc-amber"><i class="fa-solid fa-hourglass-half"></i></div>
         <div class="sc-label">Total Pending Loan</div>
-        <div class="sc-value" style="color:#F59E0B;">₹{{ number_format($totalPendingAmt, 2) }}</div>
+        <div class="sc-value" style="color:#F59E0B;">{{ formatIndianCurrency($totalPendingAmt) }}</div>
     </div>
     <div class="gst-stat-card">
         <div class="sc-icon sc-purple"><i class="fa-solid fa-file-invoice"></i></div>
@@ -358,13 +358,13 @@
                             @endif
                         </td>
                         <td class="amt" style="font-weight:700;color:#3B82F6;">
-                            ₹{{ number_format($loan->loan_amount, 2) }}
+                            {{ formatIndianCurrency($loan->loan_amount) }}
                         </td>
                         <td class="amt" style="font-weight:700;color:#10B981;">
-                            ₹{{ number_format($approvedAmt, 2) }}
+                            {{ formatIndianCurrency($approvedAmt) }}
                         </td>
                         <td class="amt" style="font-weight:700;color:#EF4444;">
-                            ₹{{ number_format($pendingAmt, 2) }}
+                            {{ formatIndianCurrency($pendingAmt) }}
                         </td>
                         <td style="text-align:center;">
                             <span class="status-badge sb-{{ $statusKey }}">
@@ -394,9 +394,9 @@
                         <td colspan="5" style="text-align:left;font-size:13px;">
                             <i class="fa-solid fa-sigma" style="color:#3B82F6;margin-right:5px;"></i> Totals
                         </td>
-                        <td class="amt" style="color:#3B82F6;">₹{{ number_format($totalLoanAmt, 2) }}</td>
-                        <td class="amt" style="color:#10B981;">₹{{ number_format($totalApproved, 2) }}</td>
-                        <td class="amt" style="color:#EF4444;">₹{{ number_format($totalPendingAmt, 2) }}</td>
+                        <td class="amt" style="color:#3B82F6;">{{ formatIndianCurrency($totalLoanAmt) }}</td>
+                        <td class="amt" style="color:#10B981;">{{ formatIndianCurrency($totalApproved) }}</td>
+                        <td class="amt" style="color:#EF4444;">{{ formatIndianCurrency($totalPendingAmt) }}</td>
                         <td colspan="2"></td>
                     </tr>
                 </tfoot>
@@ -408,7 +408,7 @@
         <div style="margin-top:16px;padding-top:14px;border-top:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <span style="font-size:12.5px;color:#64748B;">
                 <strong>{{ $totalApps }}</strong> loan{{ $totalApps != 1 ? 's' : '' }} &middot;
-                Total: <strong style="color:#3B82F6;">₹{{ number_format($totalLoanAmt, 2) }}</strong>
+                Total: <strong style="color:#3B82F6;">{{ formatIndianCurrency($totalLoanAmt) }}</strong>
             </span>
             <span style="font-size:12px;color:#94A3B8;">
                 <i class="fa-regular fa-clock"></i> Generated: {{ now()->format('d M Y, h:i A') }}
@@ -433,7 +433,7 @@
             <div class="summary-row-bar-wrap">
                 <div class="summary-row-bar" style="width:{{ min(100, round(($amt/$maxBank)*100)) }}%;background:#3B82F6;"></div>
             </div>
-            <div class="summary-row-amount" style="color:#3B82F6;">₹{{ number_format($amt, 2) }}</div>
+            <div class="summary-row-amount" style="color:#3B82F6;">{{ formatIndianCurrency($amt) }}</div>
         </div>
         @empty
         <p style="color:#64748B;font-size:13px;">No data available.</p>
@@ -452,7 +452,7 @@
             <div class="summary-row-bar-wrap">
                 <div class="summary-row-bar" style="width:{{ min(100, round(($amt/$maxCust)*100)) }}%;background:#0EA5E9;"></div>
             </div>
-            <div class="summary-row-amount" style="color:#0EA5E9;">₹{{ number_format($amt, 2) }}</div>
+            <div class="summary-row-amount" style="color:#0EA5E9;">{{ formatIndianCurrency($amt) }}</div>
         </div>
         @empty
         <p style="color:#64748B;font-size:13px;">No data available.</p>
@@ -471,7 +471,7 @@
             <div class="summary-row-bar-wrap">
                 <div class="summary-row-bar" style="width:{{ min(100, round(($amt/$maxType)*100)) }}%;background:#8B5CF6;"></div>
             </div>
-            <div class="summary-row-amount" style="color:#8B5CF6;">₹{{ number_format($amt, 2) }}</div>
+            <div class="summary-row-amount" style="color:#8B5CF6;">{{ formatIndianCurrency($amt) }}</div>
         </div>
         @empty
         <p style="color:#64748B;font-size:13px;">No data available.</p>

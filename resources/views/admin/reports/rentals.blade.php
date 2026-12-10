@@ -210,17 +210,17 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
     <div class="stat-card">
         <div class="sc-icon sc-teal"><i class="fa-solid fa-indian-rupee-sign"></i></div>
         <div class="sc-label">Total Rent Amount</div>
-        <div class="sc-value" style="color:#2DD4BF;">₹{{ number_format($totalRentAmt,2) }}</div>
+        <div class="sc-value" style="color:#2DD4BF;">{{ formatIndianCurrency($totalRentAmt) }}</div>
     </div>
     <div class="stat-card">
         <div class="sc-icon sc-green"><i class="fa-solid fa-circle-check"></i></div>
         <div class="sc-label">Total Rent Received</div>
-        <div class="sc-value" style="color:#34D399;">₹{{ number_format($totalReceived,2) }}</div>
+        <div class="sc-value" style="color:#34D399;">{{ formatIndianCurrency($totalReceived) }}</div>
     </div>
     <div class="stat-card">
         <div class="sc-icon sc-red"><i class="fa-solid fa-clock"></i></div>
         <div class="sc-label">Total Pending Rent</div>
-        <div class="sc-value" style="color:#F87171;">₹{{ number_format($totalPending,2) }}</div>
+        <div class="sc-value" style="color:#F87171;">{{ formatIndianCurrency($totalPending) }}</div>
     </div>
     <div class="stat-card">
         <div class="sc-icon sc-blue"><i class="fa-solid fa-house-user"></i></div>
@@ -400,13 +400,13 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                         <code class="code-chip">{{ $rp->property->property_code ?? $rp->rental?->property?->property_code ?? '—' }}</code>
                     </td>
                     <td class="amt" style="color:#2DD4BF !important;font-weight:800;font-size:14px;">
-                        ₹{{ number_format($rp->rent_amount, 2) }}
+                        {{ formatIndianCurrency($rp->rent_amount) }}
                     </td>
                     <td class="amt" style="color:#34D399 !important;font-weight:800;font-size:14px;">
-                        ₹{{ number_format($rp->paid_amount, 2) }}
+                        {{ formatIndianCurrency($rp->paid_amount) }}
                     </td>
                     <td class="amt" style="color:#F87171 !important;font-weight:800;font-size:14px;">
-                        ₹{{ number_format($rp->pending_amount, 2) }}
+                        {{ formatIndianCurrency($rp->pending_amount) }}
                     </td>
                     <td style="text-align:center;">
                         @if($rp->payment_mode)
@@ -451,9 +451,9 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                         <i class="fa-solid fa-calculator" style="color:#2DD4BF;margin-right:6px;"></i>
                         Total ({{ $records->count() }} record{{ $records->count()!=1?'s':'' }})
                     </td>
-                    <td class="amt" style="color:#2DD4BF !important;font-size:14px;font-weight:800;">₹{{ number_format($totalRentAmt,2) }}</td>
-                    <td class="amt" style="color:#34D399 !important;font-size:14px;font-weight:800;">₹{{ number_format($totalReceived,2) }}</td>
-                    <td class="amt" style="color:#F87171 !important;font-size:14px;font-weight:800;">₹{{ number_format($totalPending,2) }}</td>
+                    <td class="amt" style="color:#2DD4BF !important;font-size:14px;font-weight:800;">{{ formatIndianCurrency($totalRentAmt) }}</td>
+                    <td class="amt" style="color:#34D399 !important;font-size:14px;font-weight:800;">{{ formatIndianCurrency($totalReceived) }}</td>
+                    <td class="amt" style="color:#F87171 !important;font-size:14px;font-weight:800;">{{ formatIndianCurrency($totalPending) }}</td>
                     <td colspan="3"></td>
                 </tr>
             </tfoot>
@@ -466,8 +466,8 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                 margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);">
         <span style="font-size:13.5px;color:#FFFFFF !important;font-weight:700 !important;">
             <strong>{{ $records->count() }}</strong> record{{ $records->count()!=1?'s':'' }}
-            &nbsp;·&nbsp; Received: <strong style="color:#34D399 !important;">₹{{ number_format($totalReceived,2) }}</strong>
-            &nbsp;·&nbsp; Pending: <strong style="color:#F87171 !important;">₹{{ number_format($totalPending,2) }}</strong>
+            &nbsp;·&nbsp; Received: <strong style="color:#34D399 !important;">{{ formatIndianCurrency($totalReceived) }}</strong>
+            &nbsp;·&nbsp; Pending: <strong style="color:#F87171 !important;">{{ formatIndianCurrency($totalPending) }}</strong>
             &nbsp;·&nbsp; Active Rentals: <strong style="color:#60A5FA !important;">{{ $totalActive }}</strong>
         </span>
         <span style="font-size:13px;color:#FFFFFF !important;font-weight:700 !important;">

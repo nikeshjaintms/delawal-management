@@ -281,7 +281,7 @@
             <div class="detail-item" style="background: rgba(16, 22, 34, 0.85) !important; border-color: rgba(96, 165, 250, 0.4) !important;">
                 <div class="detail-label" style="color: #60A5FA !important;"><i class="fa-solid fa-money-bill-wave" style="color:#60A5FA !important;"></i> Total Purchase Deal Price</div>
                 <div class="detail-value" style="font-size: 22px; font-weight: 800; color: #60A5FA !important;">
-                    ₹{{ number_format($purchase->purchase_amount ?? 0, 2) }}
+                    {{ formatIndianCurrency($purchase->purchase_amount ?? 0) }}
                 </div>
             </div>
 
@@ -289,7 +289,7 @@
             <div class="detail-item" style="background: rgba(16, 22, 34, 0.85) !important; border-color: rgba(52, 211, 153, 0.4) !important;">
                 <div class="detail-label" style="color: #34D399 !important;"><i class="fa-solid fa-circle-check" style="color:#34D399 !important;"></i> Total Amount Paid So Far</div>
                 <div class="detail-value" style="font-size: 22px; font-weight: 800; color: #34D399 !important;">
-                    ₹{{ number_format($purchase->paid_amount ?? 0, 2) }}
+                    {{ formatIndianCurrency($purchase->paid_amount ?? 0) }}
                 </div>
             </div>
 
@@ -297,7 +297,7 @@
             <div class="detail-item" style="background: rgba(16, 22, 34, 0.85) !important; border-color: rgba(248, 113, 113, 0.4) !important;">
                 <div class="detail-label" style="color: #F87171 !important;"><i class="fa-solid fa-clock-rotate-left" style="color:#F87171 !important;"></i> Remaining Due Balance</div>
                 <div class="detail-value" style="font-size: 22px; font-weight: 800; color: #F87171 !important;">
-                    ₹{{ number_format($purchase->due_amount ?? 0, 2) }}
+                    {{ formatIndianCurrency($purchase->due_amount ?? 0) }}
                 </div>
             </div>
         </div>
@@ -306,7 +306,7 @@
         <div style="margin-top: 6px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                 <span style="font-size: 12px; font-weight: 700; color: #94A3B8; text-transform: uppercase;">Payment Progress ({{ $purchase->paid_percentage }}% Cleared)</span>
-                <span style="font-size: 12px; color: #CBD5E1; font-weight: 700;">₹{{ number_format($purchase->paid_amount ?? 0, 2) }} of ₹{{ number_format($purchase->purchase_amount ?? 0, 2) }}</span>
+                <span style="font-size: 12px; color: #CBD5E1; font-weight: 700;">{{ formatIndianCurrency($purchase->paid_amount ?? 0) }} of {{ formatIndianCurrency($purchase->purchase_amount ?? 0) }}</span>
             </div>
             <div style="width: 100%; height: 9px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
                 <div style="width: {{ $purchase->paid_percentage }}%; height: 100%; background: linear-gradient(90deg, #10B981, #34D399); border-radius: 999px; transition: width 0.3s ease;"></div>
@@ -368,7 +368,7 @@
                             </td>
                             <td>
                                 <span style="font-size: 15px; font-weight: 800; color: #34D399;">
-                                    ₹{{ number_format($pmt->amount, 2) }}
+                                    {{ formatIndianCurrency($pmt->amount) }}
                                 </span>
                             </td>
                             <td>
@@ -386,7 +386,7 @@
                                 <span style="color: #94A3B8; font-size: 13px;">{{ $pmt->remarks ?: '—' }}</span>
                             </td>
                             <td style="text-align: right;">
-                                <form action="{{ route('purchases.payments.destroy', [$purchase->id, $pmt->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this payment record of ₹{{ number_format($pmt->amount, 2) }}?');" style="display: inline;">
+                                <form action="{{ route('purchases.payments.destroy', [$purchase->id, $pmt->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this payment record of {{ formatIndianCurrency($pmt->amount) }}?');" style="display: inline;">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); color: #F87171; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s;" title="Delete Payment Record">
@@ -447,7 +447,7 @@
                     </div>
                     <div style="text-align: right;">
                         <div style="font-size: 11px; text-transform: uppercase; color: #F87171; font-weight: 700;">Remaining Due</div>
-                        <div style="font-size: 16px; font-weight: 800; color: #F87171;">₹{{ number_format($purchase->due_amount ?? 0, 2) }}</div>
+                        <div style="font-size: 16px; font-weight: 800; color: #F87171;">{{ formatIndianCurrency($purchase->due_amount ?? 0) }}</div>
                     </div>
                 </div>
 
@@ -473,7 +473,7 @@
                 @if((float)($purchase->due_amount ?? 0) > 0)
                     <div style="margin-top: -6px; margin-bottom: 14px; display: flex; gap: 8px;">
                         <button type="button" onclick="fillExactDue({{ (float)$purchase->due_amount }})" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: #34D399; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 6px; cursor: pointer;">
-                            <i class="fa-solid fa-circle-check"></i> Fill Remaining Due (₹{{ number_format($purchase->due_amount, 2) }})
+                            <i class="fa-solid fa-circle-check"></i> Fill Remaining Due ({{ formatIndianCurrency($purchase->due_amount) }})
                         </button>
                     </div>
                 @endif

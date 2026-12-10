@@ -745,7 +745,7 @@
                 <span class="pm-label" style="color: #60A5FA;"><i class="fa-solid fa-money-bill-wave"></i> Total Purchase Price</span>
                 <span class="pm-value" style="color: #60A5FA; font-size: 17px; font-weight: 800;">
                     @if($propertyMaster->purchase_price > 0)
-                        ₹{{ number_format($propertyMaster->purchase_price, 2) }}
+                        {{ formatIndianCurrency($propertyMaster->purchase_price) }}
                     @else
                         <span style="color: #94A3B8; font-size: 14px; font-weight: 500;">—</span>
                     @endif
@@ -754,13 +754,13 @@
             <div class="pm-item">
                 <span class="pm-label" style="color: #34D399;"><i class="fa-solid fa-circle-check"></i> Paid Amount</span>
                 <span class="pm-value" style="color: #34D399; font-size: 16px; font-weight: 800;">
-                    ₹{{ number_format($propertyMaster->paid_amount ?? 0, 2) }}
+                    {{ formatIndianCurrency($propertyMaster->paid_amount ?? 0) }}
                 </span>
             </div>
             <div class="pm-item">
                 <span class="pm-label" style="color: #F87171;"><i class="fa-solid fa-clock-rotate-left"></i> Due Balance</span>
                 <span class="pm-value" style="color: #F87171; font-size: 16px; font-weight: 800;">
-                    ₹{{ number_format($propertyMaster->due_amount ?? 0, 2) }}
+                    {{ formatIndianCurrency($propertyMaster->due_amount ?? 0) }}
                 </span>
             </div>
             <div class="pm-item">
@@ -827,13 +827,13 @@
             <div class="pm-item">
                 <span class="pm-label" style="color: #A78BFA;"><i class="fa-solid fa-hand-holding-dollar"></i> Broker Commission</span>
                 <span class="pm-value" style="color: #A78BFA; font-weight: 800;">
-                    ₹{{ number_format($propertyMaster->broker_commission_amount ?? 0, 2) }}
+                    {{ formatIndianCurrency($propertyMaster->broker_commission_amount ?? 0) }}
                     @if($propertyMaster->broker_commission_type === 'percentage' && $propertyMaster->broker_commission_rate > 0)
                         <small style="color: #C4B5FD; font-size: 11.5px; font-weight: 600;">({{ $propertyMaster->broker_commission_rate }}%)</small>
                     @endif
                     <div style="font-size: 11.5px; font-weight: 600; margin-top: 2px;">
-                        <span style="color: #34D399;">Paid: ₹{{ number_format($propertyMaster->broker_commission_paid ?? 0, 2) }}</span> | 
-                        <span style="color: #FBBF24;">Due: ₹{{ number_format($propertyMaster->broker_commission_due ?? 0, 2) }}</span>
+                        <span style="color: #34D399;">Paid: {{ formatIndianCurrency($propertyMaster->broker_commission_paid ?? 0) }}</span> | 
+                        <span style="color: #FBBF24;">Due: {{ formatIndianCurrency($propertyMaster->broker_commission_due ?? 0) }}</span>
                     </div>
                     @if($propertyMaster->broker_commission_payment_mode || $propertyMaster->broker_commission_payment_date)
                         <div style="font-size: 11px; color: #94A3B8; margin-top: 3px; font-weight: 500;">
@@ -887,7 +887,7 @@
             <div class="pm-item" style="grid-column: 1 / -1;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                     <span class="pm-label" style="margin-bottom: 0;">Payment Progress ({{ $propertyMaster->paid_percentage }}% Paid)</span>
-                    <span style="font-size: 12px; color: #94A3B8; font-weight: 600;">₹{{ number_format($propertyMaster->paid_amount ?? 0, 2) }} of ₹{{ number_format($propertyMaster->purchase_price ?? 0, 2) }}</span>
+                    <span style="font-size: 12px; color: #94A3B8; font-weight: 600;">{{ formatIndianCurrency($propertyMaster->paid_amount ?? 0) }} of {{ formatIndianCurrency($propertyMaster->purchase_price ?? 0) }}</span>
                 </div>
                 <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
                     <div style="width: {{ $propertyMaster->paid_percentage }}%; height: 100%; background: linear-gradient(90deg, #10B981, #34D399); border-radius: 999px; transition: width 0.3s ease;"></div>
@@ -949,7 +949,7 @@
         </div>
         <div class="kpi-content">
             <span class="kpi-label">Paid Amount</span>
-            <span class="kpi-val" style="color: #34D399; font-size: 15px;">₹{{ number_format($propertyMaster->paid_amount ?? 0, 2) }}</span>
+            <span class="kpi-val" style="color: #34D399; font-size: 15px;">{{ formatIndianCurrency($propertyMaster->paid_amount ?? 0) }}</span>
         </div>
     </div>
 
@@ -959,7 +959,7 @@
         </div>
         <div class="kpi-content">
             <span class="kpi-label">Due Balance</span>
-            <span class="kpi-val" style="color: #F87171; font-size: 15px;">₹{{ number_format($propertyMaster->due_amount ?? 0, 2) }}</span>
+            <span class="kpi-val" style="color: #F87171; font-size: 15px;">{{ formatIndianCurrency($propertyMaster->due_amount ?? 0) }}</span>
         </div>
     </div>
 
@@ -1000,19 +1000,19 @@
         <div style="background: rgba(16, 22, 34, 0.75); border: 1px solid rgba(96, 165, 250, 0.3); border-radius: 14px; padding: 16px;">
             <span style="font-size: 11px; font-weight: 700; color: #60A5FA; text-transform: uppercase;"><i class="fa-solid fa-money-bill-wave"></i> Total Agreed Deal Price</span>
             <div style="font-size: 20px; font-weight: 800; color: #60A5FA; margin-top: 4px;">
-                ₹{{ number_format($propertyMaster->purchase_price ?? 0, 2) }}
+                {{ formatIndianCurrency($propertyMaster->purchase_price ?? 0) }}
             </div>
         </div>
         <div style="background: rgba(16, 22, 34, 0.75); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 14px; padding: 16px;">
             <span style="font-size: 11px; font-weight: 700; color: #34D399; text-transform: uppercase;"><i class="fa-solid fa-circle-check"></i> Total Amount Paid So Far</span>
             <div style="font-size: 20px; font-weight: 800; color: #34D399; margin-top: 4px;">
-                ₹{{ number_format($propertyMaster->paid_amount ?? 0, 2) }}
+                {{ formatIndianCurrency($propertyMaster->paid_amount ?? 0) }}
             </div>
         </div>
         <div style="background: rgba(16, 22, 34, 0.75); border: 1px solid rgba(248, 113, 113, 0.3); border-radius: 14px; padding: 16px;">
             <span style="font-size: 11px; font-weight: 700; color: #F87171; text-transform: uppercase;"><i class="fa-solid fa-clock-rotate-left"></i> Remaining Due Balance</span>
             <div style="font-size: 20px; font-weight: 800; color: #F87171; margin-top: 4px;">
-                ₹{{ number_format($propertyMaster->due_amount ?? 0, 2) }}
+                {{ formatIndianCurrency($propertyMaster->due_amount ?? 0) }}
             </div>
         </div>
     </div>
@@ -1071,7 +1071,7 @@
                             </td>
                             <td style="padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);">
                                 <span style="font-size: 15px; font-weight: 800; color: #34D399;">
-                                    ₹{{ number_format($pmt->amount, 2) }}
+                                    {{ formatIndianCurrency($pmt->amount) }}
                                 </span>
                             </td>
                             <td style="padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);">
@@ -1103,7 +1103,7 @@
                                         title="Edit Payment Record">
                                     <i class="fa-solid fa-pen-to-square"></i> Edit
                                 </button>
-                                <form action="{{ route('property-masters.payments.destroy', [$propertyMaster->id, $pmt->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this payment record of ₹{{ number_format($pmt->amount, 2) }}?');" style="display: inline;">
+                                <form action="{{ route('property-masters.payments.destroy', [$propertyMaster->id, $pmt->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this payment record of {{ formatIndianCurrency($pmt->amount) }}?');" style="display: inline;">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); color: #F87171; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s;" title="Delete Payment Record">
@@ -1227,9 +1227,9 @@
                         </td>
                         <td>
                             <div style="font-size: 13px;">
-                                <strong style="color: #FBBF24;">₹{{ number_format($plot->purchase_rate ?: ($plot->price ?: 0), 2) }}</strong>
+                                <strong style="color: #FBBF24;">{{ formatIndianCurrency($plot->purchase_rate ?: ($plot->price ?: 0)) }}</strong>
                                 @if($plot->price && $plot->purchase_rate && $plot->price != $plot->purchase_rate)
-                                    <small style="color: #94A3B8; display: block;">Sell: ₹{{ number_format($plot->price, 2) }}</small>
+                                    <small style="color: #94A3B8; display: block;">Sell: {{ formatIndianCurrency($plot->price) }}</small>
                                 @endif
                             </div>
                         </td>
@@ -1669,7 +1669,7 @@
                     </div>
                     <div style="text-align: right;">
                         <div style="font-size: 11px; text-transform: uppercase; color: #F87171; font-weight: 700;">Remaining Due</div>
-                        <div style="font-size: 16px; font-weight: 800; color: #F87171;">₹{{ number_format($propertyMaster->due_amount ?? 0, 2) }}</div>
+                        <div style="font-size: 16px; font-weight: 800; color: #F87171;">{{ formatIndianCurrency($propertyMaster->due_amount ?? 0) }}</div>
                     </div>
                 </div>
 
@@ -1692,7 +1692,7 @@
                 @if((float)($propertyMaster->due_amount ?? 0) > 0)
                     <div style="margin-top: -8px; margin-bottom: 16px;">
                         <button type="button" onclick="fillExactPmDue({{ (float)$propertyMaster->due_amount }})" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: #34D399; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 6px; cursor: pointer;">
-                            <i class="fa-solid fa-circle-check"></i> Fill Remaining Due (₹{{ number_format($propertyMaster->due_amount, 2) }})
+                            <i class="fa-solid fa-circle-check"></i> Fill Remaining Due ({{ formatIndianCurrency($propertyMaster->due_amount) }})
                         </button>
                     </div>
                 @endif

@@ -122,7 +122,7 @@
                 @if($expense->expense_category) &nbsp;·&nbsp; {{ $expense->expense_category }} @endif
             </p>
             <div class="hero-badges">
-                <span class="amount-big">₹{{ number_format($expense->amount, 2) }}</span>
+                <span class="amount-big">{{ formatIndianCurrency($expense->amount) }}</span>
                 @php $st = $expense->approval_status ?? 'Pending'; @endphp
                 <span class="status-badge status-{{ strtolower($st) }}">
                     @if($st == 'Approved') <i class="fa-solid fa-circle-check"></i>
@@ -247,7 +247,7 @@
             <div class="detail-label"><i class="fa-solid fa-hand-holding-dollar"></i> Tenant Recovery</div>
             <div class="detail-value">
                 @if($expense->is_tenant_recoverable)
-                    <span style="color: #34D399; font-weight: 800;">₹{{ number_format($expense->recovery_amount ?: $expense->amount, 2) }}</span>
+                    <span style="color: #34D399; font-weight: 800;">{{ formatIndianCurrency($expense->recovery_amount ?: $expense->amount) }}</span>
                     <span style="font-size: 11px; color: #CBD5E1; margin-left: 6px;">(Recoverable)</span>
                 @else
                     <span style="color: #94A3B8; font-weight: 500;">Non-Recoverable (Owner/Firm Expense)</span>
@@ -283,7 +283,7 @@
     <div class="detail-grid-3">
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-indian-rupee-sign"></i> Amount</div>
-            <div class="detail-value amount-big">₹{{ number_format($expense->amount, 2) }}</div>
+            <div class="detail-value amount-big">{{ formatIndianCurrency($expense->amount) }}</div>
         </div>
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-wallet"></i> Payment Mode</div>

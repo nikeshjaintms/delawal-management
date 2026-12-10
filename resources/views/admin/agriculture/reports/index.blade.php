@@ -233,7 +233,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 </div>
                 <div class="kpi-info">
                     <h4>Total Agri Revenue</h4>
-                    <div class="kpi-val" style="color:#34D399;">₹{{ number_format($reportData['totalIncome'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color:#34D399;">{{ formatIndianCurrency($reportData['totalIncome'] ?? 0) }}</div>
                 </div>
             </div>
             <div class="kpi-card">
@@ -242,7 +242,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 </div>
                 <div class="kpi-info">
                     <h4>Total Expenses</h4>
-                    <div class="kpi-val" style="color:#F87171;">₹{{ number_format($reportData['totalExpense'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color:#F87171;">{{ formatIndianCurrency($reportData['totalExpense'] ?? 0) }}</div>
                 </div>
             </div>
             <div class="kpi-card">
@@ -251,7 +251,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 </div>
                 <div class="kpi-info">
                     <h4>Labour Wages Total</h4>
-                    <div class="kpi-val" style="color:#60A5FA;">₹{{ number_format($reportData['labourExpense'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color:#60A5FA;">{{ formatIndianCurrency($reportData['labourExpense'] ?? 0) }}</div>
                 </div>
             </div>
             <div class="kpi-card">
@@ -261,7 +261,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 </div>
                 <div class="kpi-info">
                     <h4>Net Profit / Loss</h4>
-                    <div class="kpi-val" style="color: {{ $pVal >= 0 ? '#34D399' : '#F87171' }};">{{ $pVal >= 0 ? '+' : '' }}₹{{ number_format($pVal, 2) }}</div>
+                    <div class="kpi-val" style="color: {{ $pVal >= 0 ? '#34D399' : '#F87171' }};">{{ $pVal >= 0 ? '+' : '' }}{{ formatIndianCurrency($pVal) }}</div>
                 </div>
             </div>
         </div>
@@ -272,7 +272,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 @forelse($reportData['categoryBreakdown'] ?? [] as $cat => $sum)
                     <div class="breakdown-item">
                         <span style="color:#CBD5E1;">{{ $cat }}</span>
-                        <strong style="color:#F87171;">₹{{ number_format($sum, 2) }}</strong>
+                        <strong style="color:#F87171;">{{ formatIndianCurrency($sum) }}</strong>
                     </div>
                 @empty
                     <div style="color:#94A3B8;text-align:center;padding:20px;">No expense records in selected period.</div>
@@ -284,7 +284,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                 @forelse($reportData['incomeBreakdown'] ?? [] as $iType => $sum)
                     <div class="breakdown-item">
                         <span style="color:#CBD5E1;">{{ $iType }}</span>
-                        <strong style="color:#34D399;">₹{{ number_format($sum, 2) }}</strong>
+                        <strong style="color:#34D399;">{{ formatIndianCurrency($sum) }}</strong>
                     </div>
                 @empty
                     <div style="color:#94A3B8;text-align:center;padding:20px;">No income records in selected period.</div>
@@ -298,19 +298,19 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
             <div class="kpi-card">
                 <div class="kpi-info">
                     <h4>Total Billed</h4>
-                    <div class="kpi-val" style="color:#34D399;">₹{{ number_format($reportData['totalAmount'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color:#34D399;">{{ formatIndianCurrency($reportData['totalAmount'] ?? 0) }}</div>
                 </div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-info">
                     <h4>Payment Received</h4>
-                    <div class="kpi-val" style="color:#60A5FA;">₹{{ number_format($reportData['totalReceived'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color:#60A5FA;">{{ formatIndianCurrency($reportData['totalReceived'] ?? 0) }}</div>
                 </div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-info">
                     <h4>Pending Receivables</h4>
-                    <div class="kpi-val" style="color:#F87171;">₹{{ number_format($reportData['totalPending'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color:#F87171;">{{ formatIndianCurrency($reportData['totalPending'] ?? 0) }}</div>
                 </div>
             </div>
         </div>
@@ -339,10 +339,10 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                         <td>{{ $inc->farm?->farm_name ?: '—' }}</td>
                         <td><strong>{{ $inc->crop_product }}</strong> ({{ $inc->income_type }})</td>
                         <td>{{ $inc->customer?->name ?: ($inc->buyer_name ?: 'Direct') }}</td>
-                        <td>{{ number_format($inc->quantity, 2) }} {{ $inc->unit }} @ ₹{{ number_format($inc->rate, 2) }}</td>
-                        <td><strong style="color:#34D399;">₹{{ number_format($inc->total_amount, 2) }}</strong></td>
-                        <td><span style="color:#60A5FA;">₹{{ number_format($inc->payment_received, 2) }}</span></td>
-                        <td><span style="color:#F87171;">₹{{ number_format($inc->pending_amount, 2) }}</span></td>
+                        <td>{{ number_format($inc->quantity, 2) }} {{ $inc->unit }} @ {{ formatIndianCurrency($inc->rate) }}</td>
+                        <td><strong style="color:#34D399;">{{ formatIndianCurrency($inc->total_amount) }}</strong></td>
+                        <td><span style="color:#60A5FA;">{{ formatIndianCurrency($inc->payment_received) }}</span></td>
+                        <td><span style="color:#F87171;">{{ formatIndianCurrency($inc->pending_amount) }}</span></td>
                         <td>{{ $inc->payment_status }}</td>
                     </tr>
                     @empty
@@ -358,7 +358,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
             <div class="kpi-card">
                 <div class="kpi-info">
                     <h4>Total Filtered Expenses</h4>
-                    <div class="kpi-val" style="color:#F87171;">₹{{ number_format($reportData['totalAmount'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color:#F87171;">{{ formatIndianCurrency($reportData['totalAmount'] ?? 0) }}</div>
                 </div>
             </div>
         </div>
@@ -389,7 +389,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                         <td>{{ $exp->expense_type }}</td>
                         <td>{{ $exp->vendor?->name ?: ($exp->contractor?->name ?: ($exp->labour?->name ?: '—')) }}</td>
                         <td>{{ $exp->bill_no ?: ($exp->invoice_no ?: '—') }}</td>
-                        <td><strong style="color:#F87171;">₹{{ number_format($exp->amount, 2) }}</strong></td>
+                        <td><strong style="color:#F87171;">{{ formatIndianCurrency($exp->amount) }}</strong></td>
                         <td>{{ $exp->payment_method ?: 'Cash' }}</td>
                         <td>{{ $exp->payment_status }}</td>
                     </tr>
@@ -406,19 +406,19 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
             <div class="kpi-card">
                 <div class="kpi-info">
                     <h4>Total Paid to Labours</h4>
-                    <div class="kpi-val" style="color:#34D399;">₹{{ number_format($reportData['totalPaid'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color:#34D399;">{{ formatIndianCurrency($reportData['totalPaid'] ?? 0) }}</div>
                 </div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-info">
                     <h4>Outstanding Advances</h4>
-                    <div class="kpi-val" style="color:#F87171;">₹{{ number_format($reportData['totalAdvanceBalance'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color:#F87171;">{{ formatIndianCurrency($reportData['totalAdvanceBalance'] ?? 0) }}</div>
                 </div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-info">
                     <h4>Pending Wages</h4>
-                    <div class="kpi-val" style="color:#FBBF24;">₹{{ number_format($reportData['totalPending'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color:#FBBF24;">{{ formatIndianCurrency($reportData['totalPending'] ?? 0) }}</div>
                 </div>
             </div>
         </div>
@@ -445,11 +445,11 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                         <td><strong style="color:#FFFFFF;">{{ $lab->name }}</strong></td>
                         <td>{{ $lab->labour_type }}</td>
                         <td>{{ $lab->farm?->farm_name ?: 'General' }}</td>
-                        <td>₹{{ number_format($lab->total_earned, 2) }}</td>
-                        <td>₹{{ number_format($lab->total_advance, 2) }}</td>
-                        <td><strong style="color:#34D399;">₹{{ number_format($lab->total_paid, 2) }}</strong></td>
-                        <td><span style="color:#F87171;font-weight:700;">₹{{ number_format($lab->advance_balance, 2) }}</span></td>
-                        <td><span style="color:#FBBF24;font-weight:700;">₹{{ number_format($lab->pending_amount, 2) }}</span></td>
+                        <td>{{ formatIndianCurrency($lab->total_earned) }}</td>
+                        <td>{{ formatIndianCurrency($lab->total_advance) }}</td>
+                        <td><strong style="color:#34D399;">{{ formatIndianCurrency($lab->total_paid) }}</strong></td>
+                        <td><span style="color:#F87171;font-weight:700;">{{ formatIndianCurrency($lab->advance_balance) }}</span></td>
+                        <td><span style="color:#FBBF24;font-weight:700;">{{ formatIndianCurrency($lab->pending_amount) }}</span></td>
                     </tr>
                     @empty
                     <tr><td colspan="9" style="text-align:center;padding:30px;color:#94A3B8;">No labour records found.</td></tr>
@@ -470,19 +470,19 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
             <div class="kpi-card">
                 <div class="kpi-info">
                     <h4>Total Farm Revenue</h4>
-                    <div class="kpi-val" style="color:#34D399;">₹{{ number_format($reportData['totalIncome'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color:#34D399;">{{ formatIndianCurrency($reportData['totalIncome'] ?? 0) }}</div>
                 </div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-info">
                     <h4>Total Farm Expenses</h4>
-                    <div class="kpi-val" style="color:#F87171;">₹{{ number_format($reportData['totalExpense'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color:#F87171;">{{ formatIndianCurrency($reportData['totalExpense'] ?? 0) }}</div>
                 </div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-info">
                     <h4>Net Farm Profit</h4>
-                    <div class="kpi-val" style="color: {{ ($reportData['netProfit'] ?? 0) >= 0 ? '#34D399' : '#F87171' }};">₹{{ number_format($reportData['netProfit'] ?? 0, 2) }}</div>
+                    <div class="kpi-val" style="color: {{ ($reportData['netProfit'] ?? 0) >= 0 ? '#34D399' : '#F87171' }};">{{ formatIndianCurrency($reportData['netProfit'] ?? 0) }}</div>
                 </div>
             </div>
         </div>
@@ -512,11 +512,11 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                         <td>{{ $f->survey_no ?: '—' }}</td>
                         <td>{{ $fs['land_area'] }}</td>
                         <td><span style="color:#34D399;font-weight:700;">{{ $fs['crop'] }}</span></td>
-                        <td><strong style="color:#34D399;">₹{{ number_format($fs['total_income'], 2) }}</strong></td>
-                        <td><strong style="color:#F87171;">₹{{ number_format($fs['total_expense'], 2) }}</strong></td>
+                        <td><strong style="color:#34D399;">{{ formatIndianCurrency($fs['total_income']) }}</strong></td>
+                        <td><strong style="color:#F87171;">{{ formatIndianCurrency($fs['total_expense']) }}</strong></td>
                         <td>
                             <strong style="color: {{ $fs['net_profit'] >= 0 ? '#34D399' : '#F87171' }};">
-                                {{ $fs['net_profit'] >= 0 ? '+' : '' }}₹{{ number_format($fs['net_profit'], 2) }}
+                                {{ $fs['net_profit'] >= 0 ? '+' : '' }}{{ formatIndianCurrency($fs['net_profit']) }}
                             </strong>
                         </td>
                     </tr>

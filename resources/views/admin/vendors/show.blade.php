@@ -484,7 +484,7 @@
         </div>
         <div>
             <div class="kpi-title">Total Purchases / Bills</div>
-            <div class="kpi-val" style="color: #60A5FA;">₹{{ number_format($totalExpenseAmount, 2) }}</div>
+            <div class="kpi-val" style="color: #60A5FA;">{{ formatIndianCurrency($totalExpenseAmount) }}</div>
             <div class="kpi-sub">{{ $totalBillsCount }} Total Bills Recorded</div>
         </div>
     </div>
@@ -496,7 +496,7 @@
         </div>
         <div>
             <div class="kpi-title">Paid / Approved</div>
-            <div class="kpi-val" style="color: #4ADE80;">₹{{ number_format($approvedExpenseAmount, 2) }}</div>
+            <div class="kpi-val" style="color: #4ADE80;">{{ formatIndianCurrency($approvedExpenseAmount) }}</div>
             <div class="kpi-sub">Total Cleared Payments</div>
         </div>
     </div>
@@ -508,7 +508,7 @@
         </div>
         <div>
             <div class="kpi-title">Pending / Due</div>
-            <div class="kpi-val" style="color: #FBBF24;">₹{{ number_format($pendingExpenseAmount, 2) }}</div>
+            <div class="kpi-val" style="color: #FBBF24;">{{ formatIndianCurrency($pendingExpenseAmount) }}</div>
             <div class="kpi-sub">Awaiting Approval / Payment</div>
         </div>
     </div>
@@ -520,7 +520,7 @@
         </div>
         <div>
             <div class="kpi-title">Purchase Orders (PO)</div>
-            <div class="kpi-val" style="color: #C084FC;">₹{{ number_format($totalPOAmount, 2) }}</div>
+            <div class="kpi-val" style="color: #C084FC;">{{ formatIndianCurrency($totalPOAmount) }}</div>
             <div class="kpi-sub">{{ $totalPOsCount }} Orders Issued</div>
         </div>
     </div>
@@ -631,9 +631,9 @@
                                 </span>
                             </td>
                             <td style="text-align:right;">
-                                <div class="amount-cell">₹{{ number_format($exp->amount, 2) }}</div>
+                                <div class="amount-cell">{{ formatIndianCurrency($exp->amount) }}</div>
                                 @if($exp->total_gst > 0)
-                                    <div style="font-size:10.5px; color:#94A3B8;">Incl. GST: ₹{{ number_format($exp->total_gst, 2) }}</div>
+                                    <div style="font-size:10.5px; color:#94A3B8;">Incl. GST: {{ formatIndianCurrency($exp->total_gst) }}</div>
                                 @endif
                             </td>
                             <td>
@@ -677,11 +677,11 @@
                                 Total Purchases / Bills Sum:
                             </td>
                             <td style="text-align:right; font-size:16px; color:#60A5FA; padding:14px 16px;">
-                                ₹{{ number_format($totalExpenseAmount, 2) }}
+                                {{ formatIndianCurrency($totalExpenseAmount) }}
                             </td>
                             <td colspan="4" style="color:#94A3B8; font-size:11.5px; padding:14px 16px;">
-                                Paid: <span style="color:#4ADE80; font-weight:bold;">₹{{ number_format($approvedExpenseAmount, 2) }}</span> | 
-                                Pending: <span style="color:#FBBF24; font-weight:bold;">₹{{ number_format($pendingExpenseAmount, 2) }}</span>
+                                Paid: <span style="color:#4ADE80; font-weight:bold;">{{ formatIndianCurrency($approvedExpenseAmount) }}</span> | 
+                                Pending: <span style="color:#FBBF24; font-weight:bold;">{{ formatIndianCurrency($pendingExpenseAmount) }}</span>
                             </td>
                         </tr>
                     </tfoot>
@@ -739,7 +739,7 @@
                         @endif
                     </div>
                     <div style="text-align:right;">
-                        <div style="font-size:16px; font-weight:800; color:#FFFFFF;">Total: ₹{{ number_format($po->grand_total, 2) }}</div>
+                        <div style="font-size:16px; font-weight:800; color:#FFFFFF;">Total: {{ formatIndianCurrency($po->grand_total) }}</div>
                         <div style="margin-top:4px;">
                             <a href="{{ route('purchase-orders.show', $po->id) }}" class="btn-action btn-dark-glass" style="font-size:11.5px; padding:4px 10px;">
                                 <i class="fa-solid fa-eye"></i> View PO
@@ -773,9 +773,9 @@
                                     @endif
                                 </td>
                                 <td style="text-align:right; font-weight:700;">{{ $item->quantity }} {{ $item->material->unit ?? ($item->unit ?? '') }}</td>
-                                <td style="text-align:right;">₹{{ number_format($item->unit_price ?: $item->rate, 2) }}</td>
+                                <td style="text-align:right;">{{ formatIndianCurrency($item->unit_price ?: $item->rate) }}</td>
                                 <td style="text-align:right;">{{ $item->gst_pct ?? 0 }}%</td>
-                                <td style="text-align:right; font-weight:800; color:#60A5FA;">₹{{ number_format($item->line_total, 2) }}</td>
+                                <td style="text-align:right; font-weight:800; color:#60A5FA;">{{ formatIndianCurrency($item->line_total) }}</td>
                             </tr>
                             @endforeach
                         </tbody>
@@ -819,7 +819,7 @@
                         <td>{{ $dn->note_date ? \Carbon\Carbon::parse($dn->note_date)->format('d M Y') : $dn->created_at->format('d M Y') }}</td>
                         <td>{{ $dn->project->project_name ?? 'General' }}</td>
                         <td>{{ $dn->reason ?: $dn->remarks ?: 'Material return / adjustment' }}</td>
-                        <td style="text-align:right; font-weight:800; color:#F87171;">₹{{ number_format($dn->amount, 2) }}</td>
+                        <td style="text-align:right; font-weight:800; color:#F87171;">{{ formatIndianCurrency($dn->amount) }}</td>
                     </tr>
                     @endforeach
                 </tbody>

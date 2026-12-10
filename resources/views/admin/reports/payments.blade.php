@@ -388,8 +388,8 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
         <div>
             <div class="sc-label">Total Received</div>
             <div class="sc-value-wrap">
-                <div class="sc-value" style="color:#34D399 !important;" title="Exact: ₹{{ number_format($totalReceived, 2) }}">
-                    ₹{{ number_format($totalReceived, 2) }}
+                <div class="sc-value" style="color:#34D399 !important;" title="Exact: {{ formatIndianCurrency($totalReceived) }}">
+                    {{ formatIndianCurrency($totalReceived) }}
                 </div>
             </div>
             <div class="sc-sub">Customer Sales &amp; Rental Inflow</div>
@@ -405,8 +405,8 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
         <div>
             <div class="sc-label">Total Paid</div>
             <div class="sc-value-wrap">
-                <div class="sc-value" style="color:#F87171 !important;" title="Exact: ₹{{ number_format($totalPaid, 2) }}">
-                    ₹{{ number_format($totalPaid, 2) }}
+                <div class="sc-value" style="color:#F87171 !important;" title="Exact: {{ formatIndianCurrency($totalPaid) }}">
+                    {{ formatIndianCurrency($totalPaid) }}
                 </div>
             </div>
             <div class="sc-sub">Vendor Expenses &amp; Loan EMIs</div>
@@ -422,8 +422,8 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
         <div>
             <div class="sc-label">Net Balance</div>
             <div class="sc-value-wrap">
-                <div class="sc-value" style="color:{{ $netBalance >= 0 ? '#22D3EE' : '#F87171' }} !important;" title="Exact: ₹{{ number_format($netBalance, 2) }}">
-                    {{ $netBalance < 0 ? '− ' : '' }}₹{{ number_format(abs($netBalance), 2) }}
+                <div class="sc-value" style="color:{{ $netBalance >= 0 ? '#22D3EE' : '#F87171' }} !important;" title="Exact: {{ formatIndianCurrency($netBalance) }}">
+                    {{ $netBalance < 0 ? '− ' : '' }}{{ formatIndianCurrency(abs($netBalance)) }}
                 </div>
             </div>
             <div class="sc-sub">Net Cash Flow (Inflow − Outflow)</div>
@@ -465,8 +465,8 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
         <div>
             <div class="sc-label">Pending Due</div>
             <div class="sc-value-wrap">
-                <div class="sc-value" style="color:{{ $totalPending > 0 ? '#FBBF24' : '#34D399' }} !important;" title="Exact: ₹{{ number_format($totalPending, 2) }}">
-                    ₹{{ number_format($totalPending, 2) }}
+                <div class="sc-value" style="color:{{ $totalPending > 0 ? '#FBBF24' : '#34D399' }} !important;" title="Exact: {{ formatIndianCurrency($totalPending) }}">
+                    {{ formatIndianCurrency($totalPending) }}
                 </div>
             </div>
             <div class="sc-sub">
@@ -490,11 +490,11 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
             <div style="display:flex;flex-direction:column;gap:5px;margin-top:4px;">
                 <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(16, 185, 129, 0.12);border:1px solid rgba(16, 185, 129, 0.25);border-radius:8px;padding:4px 10px;">
                     <span style="font-size:11.5px;color:#94A3B8;font-weight:700;"><i class="fa-solid fa-arrow-down-long" style="color:#34D399;font-size:10px;"></i> Inflow</span>
-                    <span style="font-size:13px;font-weight:800;color:#34D399;">+ ₹{{ number_format($todayReceived ?? 0, 2) }}</span>
+                    <span style="font-size:13px;font-weight:800;color:#34D399;">+ {{ formatIndianCurrency($todayReceived ?? 0) }}</span>
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(239, 68, 68, 0.12);border:1px solid rgba(239, 68, 68, 0.25);border-radius:8px;padding:4px 10px;">
                     <span style="font-size:11.5px;color:#94A3B8;font-weight:700;"><i class="fa-solid fa-arrow-up-long" style="color:#F87171;font-size:10px;"></i> Outflow</span>
-                    <span style="font-size:13px;font-weight:800;color:#F87171;">− ₹{{ number_format($todayPaid ?? 0, 2) }}</span>
+                    <span style="font-size:13px;font-weight:800;color:#F87171;">− {{ formatIndianCurrency($todayPaid ?? 0) }}</span>
                 </div>
             </div>
         </div>
@@ -695,13 +695,13 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                     </td>
                     <td class="amt" style="font-weight:800;font-size:14.5px;">
                         @if(($p->direction ?? '') === 'received')
-                            <span style="color:#34D399 !important;">+ ₹{{ number_format($p->amount, 2) }}</span>
+                            <span style="color:#34D399 !important;">+ {{ formatIndianCurrency($p->amount) }}</span>
                         @else
-                            <span style="color:#F87171 !important;">− ₹{{ number_format($p->amount, 2) }}</span>
+                            <span style="color:#F87171 !important;">− {{ formatIndianCurrency($p->amount) }}</span>
                         @endif
                     </td>
                     <td class="amt" style="font-weight:700;font-size:13.5px;color:{{ ($p->pending_amount ?? 0) > 0 ? '#FBBF24' : '#94A3B8' }} !important;">
-                        {{ ($p->pending_amount ?? 0) > 0 ? '₹' . number_format($p->pending_amount, 2) : '—' }}
+                        {{ ($p->pending_amount ?? 0) > 0 ? formatIndianCurrency($p->pending_amount) : '—' }}
                     </td>
                     <td style="text-align:center;">
                         <span class="pay-badge {{ $p->status_class ?? 'pb-paid' }}">
@@ -741,15 +741,15 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                         <i class="fa-solid fa-calculator" style="color:#60A5FA;margin-right:6px;"></i>
                         Total ({{ $totalTransactions }} transaction{{ $totalTransactions!=1?'s':'' }})
                         &nbsp;·&nbsp;
-                        <span style="color:#34D399;">Received: +₹{{ number_format($totalReceived, 2) }}</span>
+                        <span style="color:#34D399;">Received: +{{ formatIndianCurrency($totalReceived) }}</span>
                         &nbsp;·&nbsp;
-                        <span style="color:#F87171;">Paid: −₹{{ number_format($totalPaid, 2) }}</span>
+                        <span style="color:#F87171;">Paid: −{{ formatIndianCurrency($totalPaid) }}</span>
                     </td>
                     <td class="amt" style="color:{{ $netBalance >= 0 ? '#34D399' : '#F87171' }} !important;font-size:14.5px;font-weight:800;">
-                        Net: {{ $netBalance < 0 ? '− ' : '' }}₹{{ number_format(abs($netBalance), 2) }}
+                        Net: {{ $netBalance < 0 ? '− ' : '' }}{{ formatIndianCurrency(abs($netBalance)) }}
                     </td>
                     <td class="amt" style="color:#FBBF24 !important;font-size:13.5px;font-weight:800;">
-                        {{ $totalPending > 0 ? '₹' . number_format($totalPending, 2) : '—' }}
+                        {{ $totalPending > 0 ? formatIndianCurrency($totalPending) : '—' }}
                     </td>
                     <td colspan="2"></td>
                 </tr>
@@ -763,9 +763,9 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                 margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);">
         <span style="font-size:13.5px;color:#FFFFFF !important;font-weight:700 !important;">
             <strong>{{ $totalTransactions }}</strong> record{{ $totalTransactions!=1?'s':'' }}
-            &nbsp;·&nbsp; Total Received: <strong style="color:#34D399 !important;">+ ₹{{ number_format($totalReceived,2) }}</strong>
-            &nbsp;·&nbsp; Total Paid: <strong style="color:#F87171 !important;">− ₹{{ number_format($totalPaid,2) }}</strong>
-            &nbsp;·&nbsp; Net Balance: <strong style="color:{{ $netBalance >= 0 ? '#22D3EE' : '#F87171' }} !important;">₹{{ number_format($netBalance,2) }}</strong>
+            &nbsp;·&nbsp; Total Received: <strong style="color:#34D399 !important;">+ {{ formatIndianCurrency($totalReceived) }}</strong>
+            &nbsp;·&nbsp; Total Paid: <strong style="color:#F87171 !important;">− {{ formatIndianCurrency($totalPaid) }}</strong>
+            &nbsp;·&nbsp; Net Balance: <strong style="color:{{ $netBalance >= 0 ? '#22D3EE' : '#F87171' }} !important;">{{ formatIndianCurrency($netBalance) }}</strong>
         </span>
         <span style="font-size:13px;color:#FFFFFF !important;font-weight:700 !important;">
             <i class="fa-regular fa-clock" style="color:#60A5FA;"></i> Generated: {{ now()->format('d M Y, h:i A') }}

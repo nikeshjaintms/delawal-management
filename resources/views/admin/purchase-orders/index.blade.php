@@ -345,7 +345,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                     <td>{{ $po->po_date ? $po->po_date->format('d M Y') : '-' }}</td>
                     <td>{{ $po->delivery_date ? $po->delivery_date->format('d M Y') : '—' }}</td>
                     <td><span class="badge badge-{{ $po->status }}">{{ $po->status }}</span></td>
-                    <td style="text-align:right; font-weight:700; color: #34D399;">₹{{ number_format($po->grand_total, 2) }}</td>
+                    <td style="text-align:right; font-weight:700; color: #34D399;">{{ formatIndianCurrency($po->grand_total) }}</td>
                     <td style="text-align:right;">
                         <div class="table-action-buttons">
                             @if($authUser->hasPermission('purchase_order_view') || $authUser->isAdmin())
@@ -386,7 +386,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
     @if($totalAmount > 0)
     <div style="margin-top:20px; text-align:right; font-size:15px; font-weight:700; color: #E2E8F0;">
-        Total Amount: <span style="color:#34D399; font-size:17px; margin-left:6px;">₹{{ number_format($totalAmount, 2) }}</span>
+        Total Amount: <span style="color:#34D399; font-size:17px; margin-left:6px;">{{ formatIndianCurrency($totalAmount) }}</span>
     </div>
     @endif
 

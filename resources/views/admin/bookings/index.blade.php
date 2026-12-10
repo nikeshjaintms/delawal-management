@@ -246,7 +246,7 @@
                                                     'project' => $p->project->project_name ?? ($p->propertyMaster->property_name ?? 'Direct Plot'),
                                                     'size' => $p->formatted_size ?: ($p->size ? $p->size . ' ' . ($p->size_unit ?? 'sq.ft') : '-'),
                                                     'facing' => $p->facing ?: '-',
-                                                    'price' => $p->price ? '₹' . number_format($p->price, 2) : ($p->purchase_rate ? '₹' . number_format($p->purchase_rate, 2) : '-'),
+                                                    'price' => $p->price ? formatIndianCurrency($p->price) : ($p->purchase_rate ? formatIndianCurrency($p->purchase_rate) : '-'),
                                                     'url' => route('properties.show', $p->id)
                                                 ];
                                             })->values()
@@ -296,13 +296,13 @@
                         <td>
                             @if($booking->final_amount)
                                 <div class="amount-wrap">
-                                    <strong class="amount-net">₹{{ number_format($booking->final_amount, 2) }}</strong>
+                                    <strong class="amount-net">{{ formatIndianCurrency($booking->final_amount) }}</strong>
                                     @if($booking->discount_amount > 0)
-                                        <span class="discount-pill">-₹{{ number_format($booking->discount_amount, 2) }} Off</span>
+                                        <span class="discount-pill">-{{ formatIndianCurrency($booking->discount_amount) }} Off</span>
                                     @endif
                                 </div>
                             @elseif($booking->total_amount)
-                                <strong class="amount-net">₹{{ number_format($booking->total_amount, 2) }}</strong>
+                                <strong class="amount-net">{{ formatIndianCurrency($booking->total_amount) }}</strong>
                             @else
                                 <span class="text-muted-dash">—</span>
                             @endif
@@ -312,7 +312,7 @@
                         <td>
                             @if($booking->booking_amount)
                                 <span class="paid-advance-pill">
-                                    ₹{{ number_format($booking->booking_amount, 2) }}
+                                    {{ formatIndianCurrency($booking->booking_amount) }}
                                 </span>
                             @else
                                 <span class="text-muted-dash">—</span>

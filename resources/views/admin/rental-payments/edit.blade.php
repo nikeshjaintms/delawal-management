@@ -138,7 +138,7 @@ textarea.form-control { resize: vertical; min-height: 90px; }
                     {{ $rental->property->property_name ?? '' }}
                     @if($rental->property?->unit_no) — Unit {{ $rental->property->unit_no }} @endif
                 @endif
-                &nbsp;·&nbsp; Monthly Rent: <strong>₹{{ number_format($rental->rent_amount, 0) }}</strong>
+                &nbsp;·&nbsp; Monthly Rent: <strong>{{ formatIndianCurrency($rental->rent_amount, 0) }}</strong>
             </p>
         </div>
     </div>

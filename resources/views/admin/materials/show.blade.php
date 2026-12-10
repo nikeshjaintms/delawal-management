@@ -65,11 +65,11 @@
         </div>
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-tag"></i> Unit Price</div>
-            <div class="detail-value stock-val" style="color: #10B981;">₹ {{ number_format($material->unit_price ?? 0, 2) }} <small style="font-size:13px;font-weight:400;">/ {{ $material->unit }}</small></div>
+            <div class="detail-value stock-val" style="color: #10B981;">{{ formatIndianCurrency($material->unit_price ?? 0) }} <small style="font-size:13px;font-weight:400;">/ {{ $material->unit }}</small></div>
         </div>
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-coins"></i> Total Price / Value</div>
-            <div class="detail-value stock-val" style="color: #60A5FA;">₹ {{ number_format($material->total_price ?? (($material->opening_stock ?? 0) * ($material->unit_price ?? 0)), 2) }}</div>
+            <div class="detail-value stock-val" style="color: #60A5FA;">{{ formatIndianCurrency($material->total_price ?? (($material->opening_stock ?? 0) * ($material->unit_price ?? 0))) }}</div>
         </div>
     </div>
     <div class="section-title"><i class="fa-solid fa-circle-info"></i> Material Info</div>

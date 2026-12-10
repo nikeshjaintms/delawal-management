@@ -134,7 +134,7 @@
             </div>
             <div>
                 <div class="detail-label"><i class="fa-solid fa-indian-rupee-sign"></i> Price / Valuation</div>
-                <div class="detail-value" style="color:#34D399;">₹{{ number_format((float)($property->price ?? 0), 2) }}</div>
+                <div class="detail-value" style="color:#34D399;">{{ formatIndianCurrency((float)($property->price ?? 0)) }}</div>
             </div>
         @endif
     </div>

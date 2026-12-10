@@ -117,7 +117,7 @@
                 <th>Quantity & Rate</th>
                 <td>
                     <span style="color:#FBBF24;font-weight:700;">{{ number_format($income->quantity, 2) }} {{ $income->unit }}</span>
-                    &nbsp;@ ₹{{ number_format($income->rate, 2) }} / {{ $income->unit }}
+                    &nbsp;@ {{ formatIndianCurrency($income->rate) }} / {{ $income->unit }}
                 </td>
             </tr>
             <tr>
@@ -139,7 +139,7 @@
         <div class="card-box">
             <div class="amount-hero">
                 <span>Total Sale Value</span>
-                <h2>₹{{ number_format($income->total_amount, 2) }}</h2>
+                <h2>{{ formatIndianCurrency($income->total_amount) }}</h2>
                 <div style="margin-top: 10px;">
                     @php
                         $stCls = 'st-pending';
@@ -153,13 +153,13 @@
             <table class="info-table">
                 <tr>
                     <th>Payment Received</th>
-                    <td><strong style="color:#34D399;">₹{{ number_format($income->payment_received, 2) }}</strong></td>
+                    <td><strong style="color:#34D399;">{{ formatIndianCurrency($income->payment_received) }}</strong></td>
                 </tr>
                 <tr>
                     <th>Pending Balance</th>
                     <td>
                         @if($income->pending_amount > 0)
-                            <strong style="color:#F87171;">₹{{ number_format($income->pending_amount, 2) }}</strong>
+                            <strong style="color:#F87171;">{{ formatIndianCurrency($income->pending_amount) }}</strong>
                         @else
                             <span style="color:#34D399;">₹0.00 (Fully Paid)</span>
                         @endif

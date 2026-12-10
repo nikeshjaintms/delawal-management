@@ -135,7 +135,7 @@ input[type=number] { -moz-appearance: textfield !important; }
                             $propMasterTitle = $p->propertyMaster->property_name ?? ($p->project->propertyMaster->property_name ?? ($p->project->project_name ?? 'Property'));
                         @endphp
                         <option value="{{ $p->id }}" data-project-id="{{ $p->project_id }}" data-project="{{ $propMasterTitle }}" data-price="{{ $p->price }}" {{ old('property_id', $commission->property_id) == $p->id ? 'selected' : '' }}>
-                            {{ $propMasterTitle }} — {{ $p->property_name }} - ₹{{ number_format($p->price, 0) }}
+                            {{ $propMasterTitle }} — {{ $p->property_name }} - {{ formatIndianCurrency($p->price, 0) }}
                         </option>
                     @endforeach
                 </select>

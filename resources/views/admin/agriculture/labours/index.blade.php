@@ -139,21 +139,21 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         <div class="stat-icon-wrap gold"><i class="fa-solid fa-hand-holding-dollar"></i></div>
         <div class="stat-body-custom">
             <div class="sc-label">Total Advance Given</div>
-            <div class="sc-value" style="color:#FBBF24 !important;">₹{{ number_format($totalAdvance, 2) }}</div>
+            <div class="sc-value" style="color:#FBBF24 !important;">{{ formatIndianCurrency($totalAdvance) }}</div>
         </div>
     </div>
     <div class="stat-card-custom">
         <div class="stat-icon-wrap green"><i class="fa-solid fa-money-bill-wave"></i></div>
         <div class="stat-body-custom">
             <div class="sc-label">Total Paid</div>
-            <div class="sc-value" style="color:#34D399 !important;">₹{{ number_format($totalPaid, 2) }}</div>
+            <div class="sc-value" style="color:#34D399 !important;">{{ formatIndianCurrency($totalPaid) }}</div>
         </div>
     </div>
     <div class="stat-card-custom">
         <div class="stat-icon-wrap red"><i class="fa-solid fa-clock-rotate-left"></i></div>
         <div class="stat-body-custom">
             <div class="sc-label">Pending Wage Payments</div>
-            <div class="sc-value" style="color:#F87171 !important;">₹{{ number_format($totalPending, 2) }}</div>
+            <div class="sc-value" style="color:#F87171 !important;">{{ formatIndianCurrency($totalPending) }}</div>
         </div>
     </div>
 </div>
@@ -257,14 +257,14 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                     <td>{{ $labour->field_crop ?: 'General' }}</td>
                     <td style="text-align:right;font-weight:700;color:#FFFFFF;">
                         @if($labour->labour_type === 'Normal Labour')
-                            ₹{{ number_format($labour->daily_wage, 2) }} <span style="font-size:11px;color:#94A3B8;font-weight:400;">/ day</span>
+                            {{ formatIndianCurrency($labour->daily_wage) }} <span style="font-size:11px;color:#94A3B8;font-weight:400;">/ day</span>
                         @else
-                            ₹{{ number_format($labour->fixed_salary, 2) }} <span style="font-size:11px;color:#94A3B8;font-weight:400;">/ mo</span>
+                            {{ formatIndianCurrency($labour->fixed_salary) }} <span style="font-size:11px;color:#94A3B8;font-weight:400;">/ mo</span>
                         @endif
                     </td>
-                    <td style="text-align:right;font-weight:700;color:#FBBF24;">₹{{ number_format($labour->advance_balance, 2) }}</td>
+                    <td style="text-align:right;font-weight:700;color:#FBBF24;">{{ formatIndianCurrency($labour->advance_balance) }}</td>
                     <td style="text-align:right;font-weight:700;color: {{ $labour->pending_amount > 0 ? '#F87171' : '#34D399' }};">
-                        ₹{{ number_format($labour->pending_amount, 2) }}
+                        {{ formatIndianCurrency($labour->pending_amount) }}
                     </td>
                     <td style="text-align:center;">
                         <span class="status-badge {{ $labour->status === 'Active' ? 'st-active' : 'st-inact' }}">{{ $labour->status }}</span>

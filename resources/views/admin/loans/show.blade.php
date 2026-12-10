@@ -367,7 +367,7 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
                 @else
                     <span class="nature-badge-hero nb-taken"><i class="fa-solid fa-hand-holding-dollar"></i> Loan Taken</span>
                 @endif
-                <span class="amount-big" style="font-size:18px;font-weight:800;color:#FBBF24;">₹{{ number_format($loan->loan_amount,2) }}</span>
+                <span class="amount-big" style="font-size:18px;font-weight:800;color:#FBBF24;">{{ formatIndianCurrency($loan->loan_amount) }}</span>
                 <span class="loan-status ls-{{ strtolower($loan->loan_status) }}">{{ $loan->loan_status }}</span>
                 @if($loan->has_emi)
                     <span class="badge-emi-status bes-has-emi"><i class="fa-solid fa-calendar-check"></i> EMI Enabled</span>
@@ -473,7 +473,7 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
         <div class="detail-grid-3">
             <div class="detail-item">
                 <div class="detail-label"><i class="fa-solid fa-indian-rupee-sign"></i> {{ $isGiven ? 'Given Loan Amount' : 'Loan Amount' }}</div>
-                <div class="detail-value amount-big">₹{{ number_format($loan->loan_amount,2) }}</div>
+                <div class="detail-value amount-big">{{ formatIndianCurrency($loan->loan_amount) }}</div>
             </div>
             <div class="detail-item">
                 <div class="detail-label"><i class="fa-solid fa-percent"></i> Interest Rate</div>
@@ -481,7 +481,7 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
             </div>
             <div class="detail-item">
                 <div class="detail-label"><i class="fa-solid fa-wallet"></i> Monthly EMI</div>
-                <div class="detail-value" style="color:#F87171;font-size:16px;font-weight:700;">₹{{ number_format($loan->emi_amount,2)}} / month</div>
+                <div class="detail-value" style="color:#F87171;font-size:16px;font-weight:700;">{{ formatIndianCurrency($loan->emi_amount) }} / month</div>
             </div>
             <div class="detail-item">
                 <div class="detail-label"><i class="fa-solid fa-calendar-days"></i> Total EMI Months</div>
@@ -500,7 +500,7 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
         <div class="detail-grid-3">
             <div class="detail-item">
                 <div class="detail-label"><i class="fa-solid fa-indian-rupee-sign"></i> {{ $isGiven ? 'Given Loan Amount' : 'Total Loan Amount' }}</div>
-                <div class="detail-value amount-big">₹{{ number_format($loan->loan_amount,2) }}</div>
+                <div class="detail-value amount-big">{{ formatIndianCurrency($loan->loan_amount) }}</div>
             </div>
             <div class="detail-item">
                 <div class="detail-label"><i class="fa-solid fa-calendar"></i> {{ $isGiven ? 'Given Date' : 'Loan Date' }}</div>
@@ -530,12 +530,12 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:10px;">
             <div>
-                <span class="amt-paid">₹{{ number_format($loan->paid_amount,2) }}</span>
+                <span class="amt-paid">{{ formatIndianCurrency($loan->paid_amount) }}</span>
                 <span style="color:#94A3B8;font-size:13px;font-weight:600;"> {{ $isGiven ? 'Total Received / Recovered' : 'Total Paid' }}</span>
             </div>
             <div style="font-size:14px;font-weight:800;color:#60A5FA;">{{ $pct }}% {{ $isGiven ? 'Recovered' : 'Completed' }}</div>
             <div>
-                <span class="amt-pending">₹{{ number_format($loan->pending_amount,2) }}</span>
+                <span class="amt-pending">{{ formatIndianCurrency($loan->pending_amount) }}</span>
                 <span style="color:#F87171;font-size:13px;font-weight:700;"> {{ $isGiven ? 'Pending to Receive' : 'Total Pending Balance' }}</span>
             </div>
         </div>
@@ -576,7 +576,7 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
                     <tr>
                         <td>{{ $idx + 1 }}</td>
                         <td style="color:#FFFFFF;font-weight:600;">{{ \Carbon\Carbon::parse($payment->payment_date)->format('d M Y') }}</td>
-                        <td style="text-align:right;color:#34D399;font-weight:800;font-size:14.5px;">₹{{ number_format($payment->amount, 2) }}</td>
+                        <td style="text-align:right;color:#34D399;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($payment->amount) }}</td>
                         <td>
                             <span class="type-chip" style="color:#60A5FA;border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.12);">
                                 {{ $payment->paymentMode->name ?? $payment->payment_mode ?? 'Direct' }}
@@ -655,15 +655,15 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
             <div style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.3);border-radius:12px;padding:14px 16px;margin-bottom:18px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:#CBD5E1;margin-bottom:4px;">
                     <span>{{ $isGiven ? 'Given Loan Amount:' : 'Total Loan Amount:' }}</span>
-                    <strong style="color:#FFFFFF;">₹{{ number_format($loan->loan_amount, 2) }}</strong>
+                    <strong style="color:#FFFFFF;">{{ formatIndianCurrency($loan->loan_amount) }}</strong>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:#CBD5E1;margin-bottom:4px;">
                     <span>{{ $isGiven ? 'Already Received:' : 'Already Paid:' }}</span>
-                    <strong style="color:#34D399;">₹{{ number_format($loan->paid_amount, 2) }}</strong>
+                    <strong style="color:#34D399;">{{ formatIndianCurrency($loan->paid_amount) }}</strong>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#CBD5E1;">
                     <span>{{ $isGiven ? 'Pending to Collect:' : 'Current Pending Balance:' }}</span>
-                    <strong style="color:#F87171;">₹{{ number_format($loan->pending_amount, 2) }}</strong>
+                    <strong style="color:#F87171;">{{ formatIndianCurrency($loan->pending_amount) }}</strong>
                 </div>
             </div>
 

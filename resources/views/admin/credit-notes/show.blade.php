@@ -110,7 +110,7 @@
             <p>{{ \Carbon\Carbon::parse($creditNote->credit_note_date)->format('d M Y') }}
                @if($creditNote->customer) &nbsp;·&nbsp; {{ $creditNote->customer->name }} @endif</p>
             <div class="hero-badges">
-                <span style="font-size:21px;font-weight:800;color:#34D399;">₹{{ number_format($creditNote->credit_amount,2) }}</span>
+                <span style="font-size:21px;font-weight:800;color:#34D399;">{{ formatIndianCurrency($creditNote->credit_amount) }}</span>
                 <span class="cn-badge {{ $badge }}">{{ $creditNote->status }}</span>
             </div>
         </div>
@@ -154,27 +154,27 @@
     <div class="gst-summary">
         <div class="gst-row">
             <span style="color:#CBD5E1;">Taxable Amount</span>
-            <span style="font-weight:700;color:#FFFFFF;">₹{{ number_format($creditNote->taxable_amount,2) }}</span>
+            <span style="font-weight:700;color:#FFFFFF;">{{ formatIndianCurrency($creditNote->taxable_amount) }}</span>
         </div>
         <div class="gst-row">
             <span style="color:#60A5FA;">CGST {{ $creditNote->cgst_rate ? '('.$creditNote->cgst_rate.'%)' : '' }}</span>
-            <span style="font-weight:700;color:#60A5FA;">₹{{ number_format($creditNote->cgst_amount,2) }}</span>
+            <span style="font-weight:700;color:#60A5FA;">{{ formatIndianCurrency($creditNote->cgst_amount) }}</span>
         </div>
         <div class="gst-row">
             <span style="color:#2DD4BF;">SGST {{ $creditNote->sgst_rate ? '('.$creditNote->sgst_rate.'%)' : '' }}</span>
-            <span style="font-weight:700;color:#2DD4BF;">₹{{ number_format($creditNote->sgst_amount,2) }}</span>
+            <span style="font-weight:700;color:#2DD4BF;">{{ formatIndianCurrency($creditNote->sgst_amount) }}</span>
         </div>
         <div class="gst-row">
             <span style="color:#C4B5FD;">IGST {{ $creditNote->igst_rate ? '('.$creditNote->igst_rate.'%)' : '' }}</span>
-            <span style="font-weight:700;color:#C4B5FD;">₹{{ number_format($creditNote->igst_amount,2) }}</span>
+            <span style="font-weight:700;color:#C4B5FD;">{{ formatIndianCurrency($creditNote->igst_amount) }}</span>
         </div>
         <div class="gst-row">
             <span style="color:#F87171;font-weight:600;">Total GST</span>
-            <span style="font-weight:700;color:#F87171;">₹{{ number_format($creditNote->total_gst,2) }}</span>
+            <span style="font-weight:700;color:#F87171;">{{ formatIndianCurrency($creditNote->total_gst) }}</span>
         </div>
         <div class="gst-row" style="border-bottom:none;">
             <span style="font-size:15px;font-weight:800;color:#FFFFFF;">Credit Amount (Grand Total)</span>
-            <span style="font-size:18px;font-weight:800;color:#34D399;">₹{{ number_format($creditNote->credit_amount,2) }}</span>
+            <span style="font-size:18px;font-weight:800;color:#34D399;">{{ formatIndianCurrency($creditNote->credit_amount) }}</span>
         </div>
     </div>
 

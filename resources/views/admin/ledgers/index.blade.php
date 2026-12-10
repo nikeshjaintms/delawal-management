@@ -66,18 +66,18 @@
 <div class="sum-cards">
     <div class="sum-card">
         <div class="sum-icon red"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-        <div class="sum-body"><div class="s-label">Total Debit</div><div class="s-value" style="color:#DC2626;">₹{{ number_format($totalDebit,2) }}</div></div>
+        <div class="sum-body"><div class="s-label">Total Debit</div><div class="s-value" style="color:#DC2626;">{{ formatIndianCurrency($totalDebit) }}</div></div>
     </div>
     <div class="sum-card">
         <div class="sum-icon green"><i class="fa-solid fa-download"></i></div>
-        <div class="sum-body"><div class="s-label">Total Credit</div><div class="s-value" style="color:#16803D;">₹{{ number_format($totalCredit,2) }}</div></div>
+        <div class="sum-body"><div class="s-label">Total Credit</div><div class="s-value" style="color:#16803D;">{{ formatIndianCurrency($totalCredit) }}</div></div>
     </div>
     <div class="sum-card">
         <div class="sum-icon {{ $balance >= 0 ? 'blue' : 'red' }}"><i class="fa-solid fa-scale-balanced"></i></div>
         <div class="sum-body">
             <div class="s-label">Balance (Credit − Debit)</div>
             <div class="s-value" style="color:{{ $balance >= 0 ? '#1D4ED8' : '#DC2626' }};">
-                {{ $balance >= 0 ? '' : '−' }}₹{{ number_format(abs($balance),2) }}
+                {{ $balance >= 0 ? '' : '−' }}{{ formatIndianCurrency(abs($balance)) }}
             </div>
         </div>
     </div>

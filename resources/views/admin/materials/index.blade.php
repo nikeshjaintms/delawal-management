@@ -230,9 +230,9 @@
                     </td>
                     <td style="white-space: nowrap !important;">{{ $mat->unit ?? '-' }}</td>
                     <td style="white-space: nowrap !important; font-weight: 600;">{{ number_format($mat->opening_stock, 2) }}</td>
-                    <td style="white-space: nowrap !important;">₹ {{ number_format($mat->unit_price ?? 0, 2) }}</td>
+                    <td style="white-space: nowrap !important;">{{ formatIndianCurrency($mat->unit_price ?? 0) }}</td>
                     <td style="white-space: nowrap !important;">
-                        <strong style="color: #60A5FA;">₹ {{ number_format($mat->total_price ?? (($mat->opening_stock ?? 0) * ($mat->unit_price ?? 0)), 2) }}</strong>
+                        <strong style="color: #60A5FA;">{{ formatIndianCurrency($mat->total_price ?? (($mat->opening_stock ?? 0) * ($mat->unit_price ?? 0))) }}</strong>
                     </td>
                     <td><span class="badge badge-{{ $mat->status }}">{{ ucfirst($mat->status) }}</span></td>
                     <td style="text-align: right;">

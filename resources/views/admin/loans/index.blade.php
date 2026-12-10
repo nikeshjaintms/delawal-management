@@ -370,23 +370,23 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
         <div class="stat-icon blue"><i class="fa-solid fa-hand-holding-dollar"></i></div>
         <div class="stat-body">
             <div class="s-label">Loan Taken</div>
-            <div class="s-value" style="color:#60A5FA !important;">₹{{ number_format($totalTaken ?? 0, 2) }}</div>
-            <div class="s-sub">Pending to Pay: <span style="color:#F87171;">₹{{ number_format($pendingTaken ?? 0, 2) }}</span></div>
+            <div class="s-value" style="color:#60A5FA !important;">{{ formatIndianCurrency($totalTaken ?? 0) }}</div>
+            <div class="s-sub">Pending to Pay: <span style="color:#F87171;">{{ formatIndianCurrency($pendingTaken ?? 0) }}</span></div>
         </div>
     </div>
     <div class="stat-card">
         <div class="stat-icon green"><i class="fa-solid fa-handshake-angle"></i></div>
         <div class="stat-body">
             <div class="s-label">Loan Given</div>
-            <div class="s-value" style="color:#34D399 !important;">₹{{ number_format($totalGiven ?? 0, 2) }}</div>
-            <div class="s-sub">Pending to Receive: <span style="color:#FBBF24;">₹{{ number_format($pendingGiven ?? 0, 2) }}</span></div>
+            <div class="s-value" style="color:#34D399 !important;">{{ formatIndianCurrency($totalGiven ?? 0) }}</div>
+            <div class="s-sub">Pending to Receive: <span style="color:#FBBF24;">{{ formatIndianCurrency($pendingGiven ?? 0) }}</span></div>
         </div>
     </div>
     <div class="stat-card">
         <div class="stat-icon gold"><i class="fa-solid fa-money-bill-transfer"></i></div>
         <div class="stat-body">
             <div class="s-label">Total Repaid / Collected</div>
-            <div class="s-value" style="color:#FBBF24 !important;">₹{{ number_format($totalPaid ?? 0, 2) }}</div>
+            <div class="s-value" style="color:#FBBF24 !important;">{{ formatIndianCurrency($totalPaid ?? 0) }}</div>
             <div class="s-sub">Total Paid Amount Across Loans</div>
         </div>
     </div>
@@ -394,7 +394,7 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
         <div class="stat-icon purple"><i class="fa-solid fa-vault"></i></div>
         <div class="stat-body">
             <div class="s-label">Total Portfolio Volume</div>
-            <div class="s-value" style="color:#C084FC !important;">₹{{ number_format($totalLoan ?? 0, 2) }}</div>
+            <div class="s-value" style="color:#C084FC !important;">{{ formatIndianCurrency($totalLoan ?? 0) }}</div>
             <div class="s-sub">Combined Active & Completed</div>
         </div>
     </div>
@@ -549,13 +549,13 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
                             <span style="color:#94A3B8;">—</span>
                         @endif
                     </td>
-                    <td style="text-align:right;font-weight:700;color:#FBBF24 !important;">₹{{ number_format($loan->loan_amount,2) }}</td>
+                    <td style="text-align:right;font-weight:700;color:#FBBF24 !important;">{{ formatIndianCurrency($loan->loan_amount) }}</td>
                     <td style="text-align:right;font-weight:700;color:{{ $loan->pending_amount > 0 ? '#F87171' : '#34D399' }} !important;">
-                        ₹{{ number_format($loan->pending_amount, 2) }}
+                        {{ formatIndianCurrency($loan->pending_amount) }}
                     </td>
                     <td style="text-align:right;color:#60A5FA !important;font-weight:700;">
                         @if($loan->has_emi && $loan->emi_amount)
-                            ₹{{ number_format($loan->emi_amount,2) }}
+                            {{ formatIndianCurrency($loan->emi_amount) }}
                             <div style="font-size:11px;color:#94A3B8;font-weight:500;">{{ $loan->total_emi_months }} mos</div>
                         @else
                             <span style="color:#94A3B8;font-size:11.5px;font-weight:600;background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:6px;">No EMI</span>

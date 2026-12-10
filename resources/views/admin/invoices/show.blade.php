@@ -609,9 +609,9 @@
                             </td>
                             <td style="color: #94A3B8; font-size: 12px;">{{ $item->hsn_sac_code ?: '—' }}</td>
                             <td style="text-align: right; font-weight: 600;">{{ number_format($itemQty, 2) }} {{ $item->unit }}</td>
-                            <td style="text-align: right; font-weight: 600;">₹{{ number_format($item->unit_price, 2) }}</td>
-                            <td style="text-align: right; color: #FBBF24;">{{ $item->discount_amount > 0 ? '₹' . number_format($item->discount_amount, 2) : '—' }}</td>
-                            <td style="text-align: right; font-weight: 800; color: #FFFFFF;">₹{{ number_format($item->total_price, 2) }}</td>
+                            <td style="text-align: right; font-weight: 600;">{{ formatIndianCurrency($item->unit_price) }}</td>
+                            <td style="text-align: right; color: #FBBF24;">{{ $item->discount_amount > 0 ? formatIndianCurrency($item->discount_amount) : '—' }}</td>
+                            <td style="text-align: right; font-weight: 800; color: #FFFFFF;">{{ formatIndianCurrency($item->total_price) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -710,47 +710,47 @@
             <table class="summary-table">
                 <tr>
                     <td>Subtotal</td>
-                    <td style="text-align: right; font-weight: 700; color: #FFFFFF;">₹{{ number_format($invoice->subtotal, 2) }}</td>
+                    <td style="text-align: right; font-weight: 700; color: #FFFFFF;">{{ formatIndianCurrency($invoice->subtotal) }}</td>
                 </tr>
                 @if($invoice->discount_amount > 0)
                     <tr>
                         <td>Discount ({{ $invoice->discount_type == 'percentage' ? $invoice->discount_value . '%' : 'Fixed' }})</td>
-                        <td style="text-align: right; color: #FBBF24;">-₹{{ number_format($invoice->discount_amount, 2) }}</td>
+                        <td style="text-align: right; color: #FBBF24;">-{{ formatIndianCurrency($invoice->discount_amount) }}</td>
                     </tr>
                 @endif
                 @if($invoice->tax_type === 'gst_intra' && $invoice->tax_amount > 0)
                     <tr>
                         <td>CGST ({{ $invoice->tax_percent / 2 }}%)</td>
-                        <td style="text-align: right; color: #CBD5E1;">+₹{{ number_format($invoice->cgst_amount, 2) }}</td>
+                        <td style="text-align: right; color: #CBD5E1;">+{{ formatIndianCurrency($invoice->cgst_amount) }}</td>
                     </tr>
                     <tr>
                         <td>SGST ({{ $invoice->tax_percent / 2 }}%)</td>
-                        <td style="text-align: right; color: #CBD5E1;">+₹{{ number_format($invoice->sgst_amount, 2) }}</td>
+                        <td style="text-align: right; color: #CBD5E1;">+{{ formatIndianCurrency($invoice->sgst_amount) }}</td>
                     </tr>
                 @elseif($invoice->tax_type === 'gst_inter' && $invoice->tax_amount > 0)
                     <tr>
                         <td>IGST ({{ $invoice->tax_percent }}%)</td>
-                        <td style="text-align: right; color: #CBD5E1;">+₹{{ number_format($invoice->igst_amount, 2) }}</td>
+                        <td style="text-align: right; color: #CBD5E1;">+{{ formatIndianCurrency($invoice->igst_amount) }}</td>
                     </tr>
                 @endif
                 @if($invoice->round_off != 0)
                     <tr>
                         <td>Round Off</td>
-                        <td style="text-align: right; color: #94A3B8;">{{ $invoice->round_off > 0 ? '+' : '' }}₹{{ number_format($invoice->round_off, 2) }}</td>
+                        <td style="text-align: right; color: #94A3B8;">{{ $invoice->round_off > 0 ? '+' : '' }}{{ formatIndianCurrency($invoice->round_off) }}</td>
                     </tr>
                 @endif
                 <tr class="grand">
                     <td>Grand Total</td>
-                    <td class="val" style="text-align: right;">₹{{ number_format($invoice->total_amount, 2) }}</td>
+                    <td class="val" style="text-align: right;">{{ formatIndianCurrency($invoice->total_amount) }}</td>
                 </tr>
                 <tr>
                     <td style="color: #34D399; font-weight: 700;">Paid Amount</td>
-                    <td style="text-align: right; color: #34D399; font-weight: 800;">₹{{ number_format($invoice->paid_amount, 2) }}</td>
+                    <td style="text-align: right; color: #34D399; font-weight: 800;">{{ formatIndianCurrency($invoice->paid_amount) }}</td>
                 </tr>
                 <tr>
                     <td style="color: {{ $invoice->balance_amount > 0 ? '#F87171' : '#94A3B8' }}; font-weight: 700;">Balance Due</td>
                     <td style="text-align: right; color: {{ $invoice->balance_amount > 0 ? '#F87171' : '#94A3B8' }}; font-weight: 800; font-size: 16px;">
-                        ₹{{ number_format($invoice->balance_amount, 2) }}
+                        {{ formatIndianCurrency($invoice->balance_amount) }}
                     </td>
                 </tr>
                 <tr>
@@ -789,7 +789,7 @@
                         <div style="background: rgba(15, 23, 42, 0.60); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
                             <div>
                                 <div style="font-size: 14px; font-weight: 800; color: #34D399;">
-                                    ₹{{ number_format($pmt->amount, 2) }}
+                                    {{ formatIndianCurrency($pmt->amount) }}
                                 </div>
                                 <div style="font-size: 11.5px; color: #94A3B8;">
                                     {{ $pmt->payment_date->format('d M, Y') }} &bull; {{ $pmt->payment_mode }}
@@ -851,7 +851,7 @@
             <div class="form-group">
                 <label class="form-label">Payment Amount (₹) <span class="req">*</span></label>
                 <input type="number" step="0.01" min="0.01" max="{{ $invoice->balance_amount > 0 ? $invoice->balance_amount : 99999999 }}" name="amount" value="{{ $invoice->balance_amount }}" class="f-control" required>
-                <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Remaining Balance: ₹{{ number_format($invoice->balance_amount, 2) }}</div>
+                <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Remaining Balance: {{ formatIndianCurrency($invoice->balance_amount) }}</div>
             </div>
 
             <div class="form-group">

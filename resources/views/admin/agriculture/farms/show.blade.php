@@ -136,18 +136,18 @@
     <div class="stat-mini-grid">
         <div class="stat-mini-card">
             <div class="stat-mini-label">Total Farm Income</div>
-            <div class="stat-mini-val" style="color:#34D399;">₹{{ number_format($totalIncome, 2) }}</div>
-            <div style="font-size:11.5px;color:#94A3B8;margin-top:4px;">Received: ₹{{ number_format($incomeReceived, 2) }}</div>
+            <div class="stat-mini-val" style="color:#34D399;">{{ formatIndianCurrency($totalIncome) }}</div>
+            <div style="font-size:11.5px;color:#94A3B8;margin-top:4px;">Received: {{ formatIndianCurrency($incomeReceived) }}</div>
         </div>
         <div class="stat-mini-card">
             <div class="stat-mini-label">Total Farm Expense</div>
-            <div class="stat-mini-val" style="color:#F87171;">₹{{ number_format($totalExpense, 2) }}</div>
-            <div style="font-size:11.5px;color:#94A3B8;margin-top:4px;">Labour: ₹{{ number_format($labourExpense, 2) }}</div>
+            <div class="stat-mini-val" style="color:#F87171;">{{ formatIndianCurrency($totalExpense) }}</div>
+            <div style="font-size:11.5px;color:#94A3B8;margin-top:4px;">Labour: {{ formatIndianCurrency($labourExpense) }}</div>
         </div>
         <div class="stat-mini-card">
             <div class="stat-mini-label">Net Farm Profit / Loss</div>
             <div class="stat-mini-val" style="color: {{ $netProfit >= 0 ? '#34D399' : '#F87171' }};">
-                ₹{{ number_format($netProfit, 2) }}
+                {{ formatIndianCurrency($netProfit) }}
             </div>
             <div style="font-size:11.5px;color:#CBD5E1;margin-top:4px;">Income − Expense</div>
         </div>
@@ -226,12 +226,12 @@
                         <td>{{ $lab->field_crop ?: 'General' }}</td>
                         <td style="text-align:right;font-weight:700;color:#FFFFFF;">
                             @if($lab->labour_type === 'Normal Labour')
-                                ₹{{ number_format($lab->daily_wage, 2) }} / day
+                                {{ formatIndianCurrency($lab->daily_wage) }} / day
                             @else
-                                ₹{{ number_format($lab->fixed_salary, 2) }} / mo
+                                {{ formatIndianCurrency($lab->fixed_salary) }} / mo
                             @endif
                         </td>
-                        <td style="text-align:right;font-weight:700;color:#FBBF24;">₹{{ number_format($lab->advance_balance, 2) }}</td>
+                        <td style="text-align:right;font-weight:700;color:#FBBF24;">{{ formatIndianCurrency($lab->advance_balance) }}</td>
                         <td style="text-align:center;">
                             <a href="{{ route('agriculture.labours.show', $lab->id) }}" class="btn-view" style="font-size:11.5px;padding:4px 8px;"><i class="fa fa-eye"></i> View</a>
                         </td>
@@ -269,10 +269,10 @@
                         <td>{{ \Carbon\Carbon::parse($inc->income_date)->format('d M Y') }}</td>
                         <td><strong style="color:#FFFFFF;">{{ $inc->crop_product }}</strong></td>
                         <td>{{ $inc->quantity }} {{ $inc->unit }}</td>
-                        <td>₹{{ number_format($inc->rate, 2) }}</td>
+                        <td>{{ formatIndianCurrency($inc->rate) }}</td>
                         <td>{{ $inc->buyer_display_name }}</td>
-                        <td style="text-align:right;color:#34D399;font-weight:800;">₹{{ number_format($inc->total_amount, 2) }}</td>
-                        <td style="text-align:right;color:#F87171;font-weight:700;">₹{{ number_format($inc->pending_amount, 2) }}</td>
+                        <td style="text-align:right;color:#34D399;font-weight:800;">{{ formatIndianCurrency($inc->total_amount) }}</td>
+                        <td style="text-align:right;color:#F87171;font-weight:700;">{{ formatIndianCurrency($inc->pending_amount) }}</td>
                     </tr>
                     @endforeach
                 </tbody>
@@ -309,7 +309,7 @@
                             <div style="font-size:11.5px;color:#94A3B8;">{{ $exp->description ?: 'Farm Expense' }}</div>
                         </td>
                         <td>{{ $exp->payment_method ?: 'Cash' }}</td>
-                        <td style="text-align:right;color:#F87171;font-weight:800;">₹{{ number_format($exp->amount, 2) }}</td>
+                        <td style="text-align:right;color:#F87171;font-weight:800;">{{ formatIndianCurrency($exp->amount) }}</td>
                     </tr>
                     @endforeach
                 </tbody>

@@ -172,9 +172,9 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
                 <span class="type-chip">{{ $labour->labour_type }}</span>
                 <span style="color:#FFFFFF;font-weight:700;">
                     @if($labour->labour_type === 'Normal Labour')
-                        ₹{{ number_format($labour->daily_wage, 2) }} / day
+                        {{ formatIndianCurrency($labour->daily_wage) }} / day
                     @else
-                        ₹{{ number_format($labour->fixed_salary, 2) }} / mo
+                        {{ formatIndianCurrency($labour->fixed_salary) }} / mo
                     @endif
                 </span>
                 <span style="color:#CBD5E1;font-size:12.5px;">Joined: {{ $labour->joining_date ? \Carbon\Carbon::parse($labour->joining_date)->format('d M Y') : '—' }}</span>
@@ -186,28 +186,28 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
     <div class="stat-mini-grid">
         <div class="stat-mini-card">
             <div class="stat-mini-label">Total Earned Wages</div>
-            <div class="stat-mini-val" style="color:#60A5FA;">₹{{ number_format($labour->total_earned, 2) }}</div>
+            <div class="stat-mini-val" style="color:#60A5FA;">{{ formatIndianCurrency($labour->total_earned) }}</div>
             <div style="font-size:11px;color:#94A3B8;margin-top:4px;">Calculated earned salary/wages</div>
         </div>
         <div class="stat-mini-card">
             <div class="stat-mini-label">Total Advance Given</div>
-            <div class="stat-mini-val" style="color:#FBBF24;">₹{{ number_format($labour->total_advance, 2) }}</div>
+            <div class="stat-mini-val" style="color:#FBBF24;">{{ formatIndianCurrency($labour->total_advance) }}</div>
             <div style="font-size:11px;color:#94A3B8;margin-top:4px;">Total cash advance disbursed</div>
         </div>
         <div class="stat-mini-card">
             <div class="stat-mini-label">Outstanding Advance Balance</div>
-            <div class="stat-mini-val" style="color:#FBBF24;">₹{{ number_format($labour->advance_balance, 2) }}</div>
+            <div class="stat-mini-val" style="color:#FBBF24;">{{ formatIndianCurrency($labour->advance_balance) }}</div>
             <div style="font-size:11px;color:#94A3B8;margin-top:4px;">Remaining advance to be adjusted</div>
         </div>
         <div class="stat-mini-card">
             <div class="stat-mini-label">Total Net Paid</div>
-            <div class="stat-mini-val" style="color:#34D399;">₹{{ number_format($labour->total_paid, 2) }}</div>
+            <div class="stat-mini-val" style="color:#34D399;">{{ formatIndianCurrency($labour->total_paid) }}</div>
             <div style="font-size:11px;color:#94A3B8;margin-top:4px;">Actual money paid out</div>
         </div>
         <div class="stat-mini-card">
             <div class="stat-mini-label">Pending Wage Payment</div>
             <div class="stat-mini-val" style="color: {{ $labour->pending_amount > 0 ? '#F87171' : '#34D399' }};">
-                ₹{{ number_format($labour->pending_amount, 2) }}
+                {{ formatIndianCurrency($labour->pending_amount) }}
             </div>
             <div style="font-size:11px;color:#94A3B8;margin-top:4px;">Unpaid balance</div>
         </div>
@@ -272,14 +272,14 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
                         </td>
                         <td>
                             @if($pmt->payment_type === 'Daily Wage' && (float)$pmt->working_days > 0)
-                                {{ $pmt->working_days }} days @ ₹{{ number_format($pmt->daily_wage_rate, 2) }}
+                                {{ $pmt->working_days }} days @ {{ formatIndianCurrency($pmt->daily_wage_rate) }}
                             @else
                                 —
                             @endif
                         </td>
-                        <td style="text-align:right;color:#60A5FA;font-weight:700;">₹{{ number_format($pmt->gross_amount, 2) }}</td>
-                        <td style="text-align:right;color:#FBBF24;font-weight:700;">₹{{ number_format($pmt->advance_deducted, 2) }}</td>
-                        <td style="text-align:right;color:#34D399;font-weight:800;font-size:14px;">₹{{ number_format($pmt->amount, 2) }}</td>
+                        <td style="text-align:right;color:#60A5FA;font-weight:700;">{{ formatIndianCurrency($pmt->gross_amount) }}</td>
+                        <td style="text-align:right;color:#FBBF24;font-weight:700;">{{ formatIndianCurrency($pmt->advance_deducted) }}</td>
+                        <td style="text-align:right;color:#34D399;font-weight:800;font-size:14px;">{{ formatIndianCurrency($pmt->amount) }}</td>
                         <td>{{ $pmt->payment_mode ?: 'Cash' }}</td>
                         <td>
                             <div style="font-size:12px;color:#CBD5E1;">{{ $pmt->reference_no ? 'Ref: ' . $pmt->reference_no : '' }}</div>
@@ -332,10 +332,10 @@ select.form-control-modal option { background: #101622; color: #FFFFFF; }
                     <span>Worker:</span> <strong style="color:#FFFFFF;">{{ $labour->name }} ({{ $labour->labour_type }})</strong>
                 </div>
                 <div style="display:flex;justify-content:space-between;font-size:13px;color:#CBD5E1;margin-bottom:3px;">
-                    <span>Advance Balance:</span> <strong style="color:#FBBF24;">₹{{ number_format($labour->advance_balance, 2) }}</strong>
+                    <span>Advance Balance:</span> <strong style="color:#FBBF24;">{{ formatIndianCurrency($labour->advance_balance) }}</strong>
                 </div>
                 <div style="display:flex;justify-content:space-between;font-size:13px;color:#CBD5E1;">
-                    <span>Pending Wage:</span> <strong style="color:#F87171;">₹{{ number_format($labour->pending_amount, 2) }}</strong>
+                    <span>Pending Wage:</span> <strong style="color:#F87171;">{{ formatIndianCurrency($labour->pending_amount) }}</strong>
                 </div>
             </div>
 

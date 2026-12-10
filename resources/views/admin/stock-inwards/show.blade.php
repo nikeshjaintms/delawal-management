@@ -154,8 +154,8 @@
                 <td class="num">{{ number_format($item->quantity, 2) }} {{ $item->material->unit ?? '' }}</td>
                 <td class="num" style="color:{{ $item->qty_damaged > 0 ? '#DC2626' : '#0F1F35' }};">{{ number_format($item->qty_damaged, 2) }}</td>
                 <td class="num" style="color:#059669; font-weight:600;">{{ number_format($item->quantity - $item->qty_damaged, 2) }}</td>
-                <td class="num">₹{{ number_format($item->rate, 2) }}</td>
-                <td class="num" style="font-weight:600;">₹{{ number_format($item->total_amount, 2) }}</td>
+                <td class="num">{{ formatIndianCurrency($item->rate) }}</td>
+                <td class="num" style="font-weight:600;">{{ formatIndianCurrency($item->total_amount) }}</td>
             </tr>
             @endforeach
         </tbody>
@@ -163,16 +163,16 @@
 
     <div class="summary-wrapper">
         <div class="summary-box">
-            <div class="summary-row"><span>Sub Total:</span><span>₹{{ number_format($subTotal, 2) }}</span></div>
-            <div class="summary-row"><span>Discount:</span><span>₹{{ number_format($discount, 2) }}</span></div>
-            <div class="summary-row"><span>Taxable Value:</span><span>₹{{ number_format($taxable, 2) }}</span></div>
+            <div class="summary-row"><span>Sub Total:</span><span>{{ formatIndianCurrency($subTotal) }}</span></div>
+            <div class="summary-row"><span>Discount:</span><span>{{ formatIndianCurrency($discount) }}</span></div>
+            <div class="summary-row"><span>Taxable Value:</span><span>{{ formatIndianCurrency($taxable) }}</span></div>
             @if($igst > 0)
-                <div class="summary-row"><span>IGST:</span><span>₹{{ number_format($igst, 2) }}</span></div>
+                <div class="summary-row"><span>IGST:</span><span>{{ formatIndianCurrency($igst) }}</span></div>
             @else
-                <div class="summary-row"><span>CGST:</span><span>₹{{ number_format($cgst, 2) }}</span></div>
-                <div class="summary-row"><span>SGST:</span><span>₹{{ number_format($sgst, 2) }}</span></div>
+                <div class="summary-row"><span>CGST:</span><span>{{ formatIndianCurrency($cgst) }}</span></div>
+                <div class="summary-row"><span>SGST:</span><span>{{ formatIndianCurrency($sgst) }}</span></div>
             @endif
-            <div class="summary-row"><span>Grand Total:</span><span>₹{{ number_format($grandTotal, 2) }}</span></div>
+            <div class="summary-row"><span>Grand Total:</span><span>{{ formatIndianCurrency($grandTotal) }}</span></div>
         </div>
     </div>
     @else
@@ -191,8 +191,8 @@
                 <td>1</td>
                 <td><strong>{{ $stockInward->material->material_name ?? '-' }}</strong></td>
                 <td class="num">{{ number_format($stockInward->quantity, 2) }} {{ $stockInward->material->unit ?? '' }}</td>
-                <td class="num">₹{{ number_format($stockInward->rate, 2) }}</td>
-                <td class="num" style="font-weight:700; color:#059669;">₹{{ number_format($stockInward->total_amount ?: ($stockInward->quantity * $stockInward->rate), 2) }}</td>
+                <td class="num">{{ formatIndianCurrency($stockInward->rate) }}</td>
+                <td class="num" style="font-weight:700; color:#059669;">{{ formatIndianCurrency($stockInward->total_amount ?: ($stockInward->quantity * $stockInward->rate)) }}</td>
             </tr>
         </tbody>
     </table>

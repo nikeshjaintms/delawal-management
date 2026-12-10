@@ -114,7 +114,7 @@
 
         <div class="detail-item">
             <div class="detail-label"><i class="fa-solid fa-indian-rupee-sign"></i> Amount</div>
-            <div class="detail-value" style="color:#34D399 !important; font-weight:800; font-size:16px;">₹{{ number_format($income->amount, 2) }}</div>
+            <div class="detail-value" style="color:#34D399 !important; font-weight:800; font-size:16px;">{{ formatIndianCurrency($income->amount) }}</div>
         </div>
 
         <div class="detail-item">

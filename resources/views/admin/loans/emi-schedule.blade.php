@@ -358,11 +358,11 @@ textarea.form-control { resize: vertical; min-height: 75px; }
     </div>
     <div class="info-item">
         <div class="info-label">Loan Amount</div>
-        <div class="info-value val-loan">₹{{ number_format($loan->loan_amount,2) }}</div>
+        <div class="info-value val-loan">{{ formatIndianCurrency($loan->loan_amount) }}</div>
     </div>
     <div class="info-item">
         <div class="info-label">EMI / Month</div>
-        <div class="info-value val-emi" style="color:{{ $isGiven ? '#34D399' : '#F87171' }} !important;">₹{{ number_format($loan->emi_amount,2) }}</div>
+        <div class="info-value val-emi" style="color:{{ $isGiven ? '#34D399' : '#F87171' }} !important;">{{ formatIndianCurrency($loan->emi_amount) }}</div>
     </div>
     <div class="info-item">
         <div class="info-label">Total EMIs</div>
@@ -370,11 +370,11 @@ textarea.form-control { resize: vertical; min-height: 75px; }
     </div>
     <div class="info-item">
         <div class="info-label">{{ $isGiven ? 'Received' : 'Paid' }}</div>
-        <div class="info-value val-paid">₹{{ number_format($loan->paid_amount,2) }}</div>
+        <div class="info-value val-paid">{{ formatIndianCurrency($loan->paid_amount) }}</div>
     </div>
     <div class="info-item">
         <div class="info-label">Pending</div>
-        <div class="info-value val-pending">₹{{ number_format($loan->pending_amount,2) }}</div>
+        <div class="info-value val-pending">{{ formatIndianCurrency($loan->pending_amount) }}</div>
     </div>
 </div>
 
@@ -406,9 +406,9 @@ textarea.form-control { resize: vertical; min-height: 75px; }
                     <td style="color:#94A3B8;">{{ $i+1 }}</td>
                     <td style="font-weight:700;color:#FFFFFF;">{{ $monthName }}</td>
                     <td style="font-size:13px;white-space:nowrap;">{{ \Carbon\Carbon::parse($emi->emi_date)->format('d M Y') }}</td>
-                    <td style="text-align:right;font-weight:700;color:#FFFFFF;">₹{{ number_format($emi->emi_amount,2) }}</td>
-                    <td style="text-align:right;color:#34D399;font-weight:700;">₹{{ number_format($emi->paid_amount,2) }}</td>
-                    <td style="text-align:right;color:#F87171;font-weight:700;">₹{{ number_format($emi->pending_amount,2) }}</td>
+                    <td style="text-align:right;font-weight:700;color:#FFFFFF;">{{ formatIndianCurrency($emi->emi_amount) }}</td>
+                    <td style="text-align:right;color:#34D399;font-weight:700;">{{ formatIndianCurrency($emi->paid_amount) }}</td>
+                    <td style="text-align:right;color:#F87171;font-weight:700;">{{ formatIndianCurrency($emi->pending_amount) }}</td>
                     <td style="font-size:13px;">{{ !empty($emi->payment_date) ? \Carbon\Carbon::parse($emi->payment_date)->format('d M Y') : '—' }}</td>
                     <td style="font-size:12.5px;">{{ $emi->payment_mode ?? '—' }}</td>
                     <td style="text-align:center;">

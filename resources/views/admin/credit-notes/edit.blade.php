@@ -169,11 +169,11 @@ textarea.form-control { resize: vertical; min-height: 85px; }
                 </div>
             </div>
             <div class="calc-box">
-                <div class="calc-row"><span style="color:#CBD5E1;">Taxable Amount</span><span style="font-weight:700;color:#FFFFFF;" id="calc_taxable">₹{{ number_format($creditNote->taxable_amount,2) }}</span></div>
-                <div class="calc-row"><span style="color:#CBD5E1;">Total GST</span><span style="font-weight:700;color:#F87171;" id="calc_gst">₹{{ number_format($creditNote->total_gst,2) }}</span></div>
+                <div class="calc-row"><span style="color:#CBD5E1;">Taxable Amount</span><span style="font-weight:700;color:#FFFFFF;" id="calc_taxable">{{ formatIndianCurrency($creditNote->taxable_amount) }}</span></div>
+                <div class="calc-row"><span style="color:#CBD5E1;">Total GST</span><span style="font-weight:700;color:#F87171;" id="calc_gst">{{ formatIndianCurrency($creditNote->total_gst) }}</span></div>
                 <div class="calc-row">
                     <span style="font-weight:800;font-size:15px;color:#FFFFFF;">Credit Amount (Grand Total)</span>
-                    <span style="font-weight:800;font-size:18px;color:#34D399;" id="calc_credit">₹{{ number_format($creditNote->credit_amount,2) }}</span>
+                    <span style="font-weight:800;font-size:18px;color:#34D399;" id="calc_credit">{{ formatIndianCurrency($creditNote->credit_amount) }}</span>
                 </div>
             </div>
         </div>

@@ -170,32 +170,32 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
     <div class="gst-stat-card">
         <div class="sc-icon sc-amber"><i class="fa-solid fa-indian-rupee-sign"></i></div>
         <div class="sc-label">Taxable Amount</div>
-        <div class="sc-value" style="color:#FBBF24 !important;">₹{{ number_format($totalTaxable,2) }}</div>
+        <div class="sc-value" style="color:#FBBF24 !important;">{{ formatIndianCurrency($totalTaxable) }}</div>
     </div>
     <div class="gst-stat-card">
         <div class="sc-icon sc-sky"><i class="fa-solid fa-coins"></i></div>
         <div class="sc-label">Total CGST</div>
-        <div class="sc-value" style="color:#38BDF8 !important;">₹{{ number_format($totalCgst,2) }}</div>
+        <div class="sc-value" style="color:#38BDF8 !important;">{{ formatIndianCurrency($totalCgst) }}</div>
     </div>
     <div class="gst-stat-card">
         <div class="sc-icon sc-teal"><i class="fa-solid fa-landmark"></i></div>
         <div class="sc-label">Total SGST</div>
-        <div class="sc-value" style="color:#2DD4BF !important;">₹{{ number_format($totalSgst,2) }}</div>
+        <div class="sc-value" style="color:#2DD4BF !important;">{{ formatIndianCurrency($totalSgst) }}</div>
     </div>
     <div class="gst-stat-card">
         <div class="sc-icon sc-purple"><i class="fa-solid fa-globe"></i></div>
         <div class="sc-label">Total IGST</div>
-        <div class="sc-value" style="color:#C084FC !important;">₹{{ number_format($totalIgst,2) }}</div>
+        <div class="sc-value" style="color:#C084FC !important;">{{ formatIndianCurrency($totalIgst) }}</div>
     </div>
     <div class="gst-stat-card">
         <div class="sc-icon sc-red"><i class="fa-solid fa-percent"></i></div>
         <div class="sc-label">Total GST</div>
-        <div class="sc-value" style="color:#F87171 !important;">₹{{ number_format($totalGst,2) }}</div>
+        <div class="sc-value" style="color:#F87171 !important;">{{ formatIndianCurrency($totalGst) }}</div>
     </div>
     <div class="gst-stat-card">
         <div class="sc-icon sc-green"><i class="fa-solid fa-circle-check"></i></div>
         <div class="sc-label">Grand Total</div>
-        <div class="sc-value" style="color:#34D399 !important;">₹{{ number_format($grandTotal,2) }}</div>
+        <div class="sc-value" style="color:#34D399 !important;">{{ formatIndianCurrency($grandTotal) }}</div>
     </div>
 </div>
 
@@ -348,30 +348,30 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                             <span style="color:#94A3B8;">—</span>
                         @endif
                     </td>
-                    <td class="amt" style="color:#FBBF24 !important;font-weight:700;">₹{{ number_format($exp->computed_taxable,2) }}</td>
+                    <td class="amt" style="color:#FBBF24 !important;font-weight:700;">{{ formatIndianCurrency($exp->computed_taxable) }}</td>
                     <td class="amt amt-gst" style="color:#38BDF8 !important;">
-                        ₹{{ number_format($exp->computed_cgst,2) }}
+                        {{ formatIndianCurrency($exp->computed_cgst) }}
                         @if($exp->cgst_rate)
                             <div style="font-size:11px;color:#94A3B8;font-weight:500;">({{ $exp->cgst_rate }}%)</div>
                         @endif
                     </td>
                     <td class="amt amt-gst" style="color:#2DD4BF !important;">
-                        ₹{{ number_format($exp->computed_sgst,2) }}
+                        {{ formatIndianCurrency($exp->computed_sgst) }}
                         @if($exp->sgst_rate)
                             <div style="font-size:11px;color:#94A3B8;font-weight:500;">({{ $exp->sgst_rate }}%)</div>
                         @endif
                     </td>
                     <td class="amt amt-gst" style="color:#C084FC !important;">
-                        ₹{{ number_format($exp->computed_igst,2) }}
+                        {{ formatIndianCurrency($exp->computed_igst) }}
                         @if($exp->igst_rate)
                             <div style="font-size:11px;color:#94A3B8;font-weight:500;">({{ $exp->igst_rate }}%)</div>
                         @endif
                     </td>
                     <td class="amt" style="color:#F87171 !important;font-weight:800;">
-                        ₹{{ number_format($exp->computed_total_gst,2) }}
+                        {{ formatIndianCurrency($exp->computed_total_gst) }}
                     </td>
                     <td class="amt amt-grand">
-                        ₹{{ number_format($exp->computed_grand_total,2) }}
+                        {{ formatIndianCurrency($exp->computed_grand_total) }}
                     </td>
                     <td style="text-align:center;">
                         <span class="status-badge {{ $badge }}">
@@ -410,12 +410,12 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                         <i class="fa-solid fa-calculator" style="color:#FB923C;margin-right:6px;"></i>
                         Total ({{ $totalBills }} bill{{ $totalBills!=1?'s':'' }})
                     </td>
-                    <td class="amt" style="color:#FBBF24 !important;font-size:14px;font-weight:800;">₹{{ number_format($totalTaxable,2) }}</td>
-                    <td class="amt" style="color:#38BDF8 !important;font-size:14px;font-weight:800;">₹{{ number_format($totalCgst,2) }}</td>
-                    <td class="amt" style="color:#2DD4BF !important;font-size:14px;font-weight:800;">₹{{ number_format($totalSgst,2) }}</td>
-                    <td class="amt" style="color:#C084FC !important;font-size:14px;font-weight:800;">₹{{ number_format($totalIgst,2) }}</td>
-                    <td class="amt" style="color:#F87171 !important;font-size:14px;font-weight:800;">₹{{ number_format($totalGst,2) }}</td>
-                    <td class="amt amt-grand" style="font-size:15px;color:#34D399 !important;font-weight:800;">₹{{ number_format($grandTotal,2) }}</td>
+                    <td class="amt" style="color:#FBBF24 !important;font-size:14px;font-weight:800;">{{ formatIndianCurrency($totalTaxable) }}</td>
+                    <td class="amt" style="color:#38BDF8 !important;font-size:14px;font-weight:800;">{{ formatIndianCurrency($totalCgst) }}</td>
+                    <td class="amt" style="color:#2DD4BF !important;font-size:14px;font-weight:800;">{{ formatIndianCurrency($totalSgst) }}</td>
+                    <td class="amt" style="color:#C084FC !important;font-size:14px;font-weight:800;">{{ formatIndianCurrency($totalIgst) }}</td>
+                    <td class="amt" style="color:#F87171 !important;font-size:14px;font-weight:800;">{{ formatIndianCurrency($totalGst) }}</td>
+                    <td class="amt amt-grand" style="font-size:15px;color:#34D399 !important;font-weight:800;">{{ formatIndianCurrency($grandTotal) }}</td>
                     <td colspan="2"></td>
                 </tr>
             </tfoot>
@@ -427,8 +427,8 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
     <div class="rpt-footer-bar">
         <span style="font-size:13.5px;color:#FFFFFF !important;font-weight:700 !important;">
             <strong>{{ $totalBills }}</strong> record{{ $totalBills!=1?'s':'' }}
-            &nbsp;·&nbsp; Grand Total: <strong style="color:#34D399 !important;">₹{{ number_format($grandTotal,2) }}</strong>
-            &nbsp;·&nbsp; Total GST: <strong style="color:#F87171 !important;">₹{{ number_format($totalGst,2) }}</strong>
+            &nbsp;·&nbsp; Grand Total: <strong style="color:#34D399 !important;">{{ formatIndianCurrency($grandTotal) }}</strong>
+            &nbsp;·&nbsp; Total GST: <strong style="color:#F87171 !important;">{{ formatIndianCurrency($totalGst) }}</strong>
         </span>
         <span style="font-size:13px;color:#FFFFFF !important;font-weight:700 !important;"><i class="fa-regular fa-clock" style="color:#FB923C;"></i> Generated: {{ now()->format('d M Y, h:i A') }}</span>
     </div>

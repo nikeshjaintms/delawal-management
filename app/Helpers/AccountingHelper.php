@@ -17,7 +17,8 @@ class AccountingHelper
     public static function formatIndianCurrency($number, int $decimals = 2, bool $withSymbol = true): string
     {
         if ($number === null || $number === '') {
-            return ($withSymbol ? '₹' : '') . '0.00';
+            $dec = $decimals > 0 ? '.' . str_repeat('0', $decimals) : '';
+            return ($withSymbol ? '₹' : '') . '0' . $dec;
         }
 
         $isNegative = (float) $number < 0;

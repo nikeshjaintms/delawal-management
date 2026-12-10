@@ -307,11 +307,11 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                     </td>
                     <td><span style="font-size:12.5px;color:#CBD5E1;">{{ $loan->loan_type }}</span></td>
                     <td style="color:#CBD5E1;">{{ $loan->property?->property_name ?? '—' }}</td>
-                    <td style="text-align:right;font-weight:700;color:#FBBF24 !important;">₹{{ number_format($loan->loan_amount,2) }}</td>
-                    <td style="text-align:right;color:{{ $isGiven ? '#34D399' : '#F87171' }} !important;font-weight:700;">₹{{ number_format($loan->emi_amount,2) }}</td>
+                    <td style="text-align:right;font-weight:700;color:#FBBF24 !important;">{{ formatIndianCurrency($loan->loan_amount) }}</td>
+                    <td style="text-align:right;color:{{ $isGiven ? '#34D399' : '#F87171' }} !important;font-weight:700;">{{ formatIndianCurrency($loan->emi_amount) }}</td>
                     <td style="color:#CBD5E1;">{{ $loan->total_emi_months }} mo</td>
-                    <td style="text-align:right;color:#34D399 !important;font-weight:700;">₹{{ number_format($loan->paid_amount,2) }}</td>
-                    <td style="text-align:right;color:#F87171 !important;font-weight:700;">₹{{ number_format($loan->pending_amount,2) }}</td>
+                    <td style="text-align:right;color:#34D399 !important;font-weight:700;">{{ formatIndianCurrency($loan->paid_amount) }}</td>
+                    <td style="text-align:right;color:#F87171 !important;font-weight:700;">{{ formatIndianCurrency($loan->pending_amount) }}</td>
                     <td>
                         <div class="progress-wrap">
                             <div class="progress-bar" style="width:{{ $pct }}%;"></div>

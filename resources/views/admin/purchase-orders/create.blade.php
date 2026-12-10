@@ -349,7 +349,7 @@ input[type=number] {
                                             data-project-id="{{ $mat->project_id ?? '' }}"
                                             data-contractor-id="{{ $mat->contractor_id ?? '' }}"
                                             {{ (isset($item['material_id']) && $item['material_id'] == $mat->id) ? 'selected' : '' }}>
-                                        {{ $mat->material_name }} (Stock: {{ number_format($mat->current_stock, 2) }} {{ $mat->unit }} | ₹{{ number_format($mat->unit_price ?? 0, 2) }})
+                                        {{ $mat->material_name }} (Stock: {{ number_format($mat->current_stock, 2) }} {{ $mat->unit }} | {{ formatIndianCurrency($mat->unit_price ?? 0) }})
                                     </option>
                                 @endforeach
                             </select>
@@ -547,7 +547,7 @@ input[type=number] {
                                         data-unit="{{ $mat->unit ?? '' }}"
                                         data-project-id="{{ $mat->project_id ?? '' }}"
                                         data-contractor-id="{{ $mat->contractor_id ?? '' }}">
-                                    {{ $mat->material_name }} (Stock: {{ number_format($mat->current_stock, 2) }} {{ $mat->unit }} | ₹{{ number_format($mat->unit_price ?? 0, 2) }})
+                                    {{ $mat->material_name }} (Stock: {{ number_format($mat->current_stock, 2) }} {{ $mat->unit }} | {{ formatIndianCurrency($mat->unit_price ?? 0) }})
                                 </option>
                             @endforeach
                         </select>

@@ -229,21 +229,21 @@ select.filter-select option { background: #111827 !important; color: #FFFFFF !im
     <div class="kpi-card">
         <div class="kpi-info">
             <h4>Total Paid (All Payments)</h4>
-            <p style="color: #34D399 !important;">₹{{ number_format($totalPaid ?? 0, 2) }}</p>
+            <p style="color: #34D399 !important;">{{ formatIndianCurrency($totalPaid ?? 0) }}</p>
         </div>
         <div class="kpi-icon-box bg-light-green"><i class="fa-solid fa-money-bill-wave"></i></div>
     </div>
     <div class="kpi-card">
         <div class="kpi-info">
             <h4>Total Contract Value</h4>
-            <p style="color: #60A5FA !important;">₹{{ number_format($totalContract ?? 0, 2) }}</p>
+            <p style="color: #60A5FA !important;">{{ formatIndianCurrency($totalContract ?? 0) }}</p>
         </div>
         <div class="kpi-icon-box bg-light-blue"><i class="fa-solid fa-file-contract"></i></div>
     </div>
     <div class="kpi-card">
         <div class="kpi-info">
             <h4>Total Outstanding Due</h4>
-            <p style="color: #F87171 !important;">₹{{ number_format($totalDue ?? 0, 2) }}</p>
+            <p style="color: #F87171 !important;">{{ formatIndianCurrency($totalDue ?? 0) }}</p>
         </div>
         <div class="kpi-icon-box bg-light-red"><i class="fa-solid fa-clock"></i></div>
     </div>
@@ -391,16 +391,16 @@ select.filter-select option { background: #111827 !important; color: #FFFFFF !im
                     <td>
                         @if($con->contract_amount > 0)
                             <div style="font-size: 12.5px; font-weight: 700; color: #FFFFFF;">
-                                Contract: <span style="color: #60A5FA;">₹{{ number_format($con->contract_amount, 2) }}</span>
+                                Contract: <span style="color: #60A5FA;">{{ formatIndianCurrency($con->contract_amount) }}</span>
                                 @if($con->due_amount > 0)
-                                    <span style="color: #F87171; font-size: 11px; font-weight: 700; margin-left: 4px;">Due: ₹{{ number_format($con->due_amount, 2) }}</span>
+                                    <span style="color: #F87171; font-size: 11px; font-weight: 700; margin-left: 4px;">Due: {{ formatIndianCurrency($con->due_amount) }}</span>
                                 @endif
                             </div>
                         @endif
 
                         @if($con->paid_amount > 0 || $payCount > 0)
                             <div style="font-size: 13px; font-weight: 800; color: #34D399; margin-top: 2px;">
-                                Total Paid: ₹{{ number_format($con->paid_amount, 2) }}
+                                Total Paid: {{ formatIndianCurrency($con->paid_amount) }}
                             </div>
                         @endif
 
@@ -421,7 +421,7 @@ select.filter-select option { background: #111827 !important; color: #FFFFFF !im
                                             @endif
                                         </div>
                                         <strong style="color: #34D399; font-size: 11.5px; font-weight: 800; white-space: nowrap;">
-                                            ₹{{ number_format($pay->amount, 2) }}
+                                            {{ formatIndianCurrency($pay->amount) }}
                                         </strong>
                                     </div>
                                 @endforeach

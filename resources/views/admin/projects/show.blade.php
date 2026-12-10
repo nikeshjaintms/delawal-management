@@ -987,25 +987,25 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
                 <span class="pk-val">{{ $soldPlots }} Plots</span>
             </div>
         </div>
-        <div class="pk-card" style="border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08);" title="Total Inflow Collected: ₹{{ number_format($grandTotalProjectIncome ?? 0, 2) }}">
+        <div class="pk-card" style="border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08);" title="Total Inflow Collected: {{ formatIndianCurrency($grandTotalProjectIncome ?? 0) }}">
             <div class="pk-icon pk-emerald"><i class="fa-solid fa-arrow-trend-up"></i></div>
             <div class="pk-info">
                 <span class="pk-label" style="color: #6EE7B7;">Total Inflow</span>
-                <span class="pk-val" style="color: #34D399 !important;">₹{{ number_format($grandTotalProjectIncome ?? 0, 2) }}</span>
+                <span class="pk-val" style="color: #34D399 !important;">{{ formatIndianCurrency($grandTotalProjectIncome ?? 0) }}</span>
             </div>
         </div>
-        <div class="pk-card" style="border-color: rgba(244, 63, 94, 0.35); background: rgba(244, 63, 94, 0.08);" title="Total Project Outflows: ₹{{ number_format($grandTotalProjectCost ?? ($totalExpenses ?? 0), 2) }}">
+        <div class="pk-card" style="border-color: rgba(244, 63, 94, 0.35); background: rgba(244, 63, 94, 0.08);" title="Total Project Outflows: {{ formatIndianCurrency($grandTotalProjectCost ?? ($totalExpenses ?? 0)) }}">
             <div class="pk-icon pk-rose"><i class="fa-solid fa-receipt"></i></div>
             <div class="pk-info">
                 <span class="pk-label" style="color: #FDA4AF;">Total Outflows</span>
-                <span class="pk-val" style="color: #FB7185 !important;">₹{{ number_format($grandTotalProjectCost ?? ($totalExpenses ?? 0), 2) }}</span>
+                <span class="pk-val" style="color: #FB7185 !important;">{{ formatIndianCurrency($grandTotalProjectCost ?? ($totalExpenses ?? 0)) }}</span>
             </div>
         </div>
-        <div class="pk-card" style="border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.08);" title="Net Profit / Balance: ₹{{ number_format($netProjectProfit ?? 0, 2) }}">
+        <div class="pk-card" style="border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.08);" title="Net Profit / Balance: {{ formatIndianCurrency($netProjectProfit ?? 0) }}">
             <div class="pk-icon pk-cyan"><i class="fa-solid fa-chart-line"></i></div>
             <div class="pk-info">
                 <span class="pk-label" style="color: #7DD3FC;">Net Margin</span>
-                <span class="pk-val" style="color: {{ ($netProjectProfit ?? 0) >= 0 ? '#38BDF8' : '#F87171' }} !important;">{{ ($netProjectProfit ?? 0) >= 0 ? '+₹' : '-₹' }}{{ number_format(abs($netProjectProfit ?? 0), 2) }}</span>
+                <span class="pk-val" style="color: {{ ($netProjectProfit ?? 0) >= 0 ? '#38BDF8' : '#F87171' }} !important;">{{ ($netProjectProfit ?? 0) >= 0 ? '+' : '−' }}{{ formatIndianCurrency(abs($netProjectProfit ?? 0)) }}</span>
             </div>
         </div>
     </div>
@@ -1093,7 +1093,7 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
                         </td>
                         <td><code class="code-chip">{{ $property->property_code }}</code></td>
                         <td>
-                            <strong style="color: #34D399; font-size: 13.5px;">₹{{ number_format($property->price ?: ($property->purchase_rate ?: 0), 2) }}</strong>
+                            <strong style="color: #34D399; font-size: 13.5px;">{{ formatIndianCurrency($property->price ?: ($property->purchase_rate ?: 0)) }}</strong>
                         </td>
                         <td>
                             @if($property->size)
@@ -1231,7 +1231,7 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
             </div>
             <div>
                 <div style="font-size: 10.5px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;">Total Inflow Collected</div>
-                <div style="font-size: 17px; font-weight: 800; color: #34D399 !important; line-height: 1.2; margin-top: 2px;">₹{{ number_format($grandTotalProjectIncome ?? 0, 2) }}</div>
+                <div style="font-size: 17px; font-weight: 800; color: #34D399 !important; line-height: 1.2; margin-top: 2px;">{{ formatIndianCurrency($grandTotalProjectIncome ?? 0) }}</div>
             </div>
         </div>
 
@@ -1241,7 +1241,7 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
             </div>
             <div>
                 <div style="font-size: 10.5px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;">Sales Installments</div>
-                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">₹{{ number_format($paymentsCollectedTotal ?? 0, 2) }}</div>
+                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">{{ formatIndianCurrency($paymentsCollectedTotal ?? 0) }}</div>
             </div>
         </div>
 
@@ -1251,7 +1251,7 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
             </div>
             <div>
                 <div style="font-size: 10.5px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;">Booking Advances</div>
-                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">₹{{ number_format($bookingAdvanceTotal ?? 0, 2) }}</div>
+                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">{{ formatIndianCurrency($bookingAdvanceTotal ?? 0) }}</div>
             </div>
         </div>
 
@@ -1261,7 +1261,7 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
             </div>
             <div>
                 <div style="font-size: 10.5px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;">Rental Income</div>
-                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">₹{{ number_format($rentalIncomeTotal ?? 0, 2) }}</div>
+                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">{{ formatIndianCurrency($rentalIncomeTotal ?? 0) }}</div>
             </div>
         </div>
 
@@ -1271,7 +1271,7 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
             </div>
             <div>
                 <div style="font-size: 10.5px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;">Direct / Misc Incomes</div>
-                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">₹{{ number_format($generalIncomeTotal ?? 0, 2) }}</div>
+                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">{{ formatIndianCurrency($generalIncomeTotal ?? 0) }}</div>
             </div>
         </div>
 
@@ -1281,7 +1281,7 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
             </div>
             <div>
                 <div style="font-size: 10.5px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;">Total Sales Booked</div>
-                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">₹{{ number_format($totalSalesValue ?? 0, 2) }}</div>
+                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">{{ formatIndianCurrency($totalSalesValue ?? 0) }}</div>
             </div>
         </div>
     </div>
@@ -1376,7 +1376,7 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
                                     @endif
                                 </td>
                                 <td>
-                                    <strong style="color: #34D399 !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">₹{{ number_format($inc->amount, 2) }}</strong>
+                                    <strong style="color: #34D399 !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">{{ formatIndianCurrency($inc->amount) }}</strong>
                                 </td>
                                 <td>
                                     <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11.5px; white-space: nowrap;">
@@ -1471,13 +1471,13 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
                                     </span>
                                 </td>
                                 <td style="color: #CBD5E1; white-space: nowrap;">
-                                    ₹{{ number_format($pay->total_amount ?: ($pay->propertySale?->grand_total ?: 0), 2) }}
+                                    {{ formatIndianCurrency($pay->total_amount ?: ($pay->propertySale?->grand_total ?: 0)) }}
                                 </td>
                                 <td>
-                                    <strong style="color: #34D399 !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">₹{{ number_format($pay->payment_amount, 2) }}</strong>
+                                    <strong style="color: #34D399 !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">{{ formatIndianCurrency($pay->payment_amount) }}</strong>
                                 </td>
                                 <td style="color: #FDA4AF; font-weight: 700; white-space: nowrap;">
-                                    ₹{{ number_format($pay->pending_amount ?: 0, 2) }}
+                                    {{ formatIndianCurrency($pay->pending_amount ?: 0) }}
                                 </td>
                                 <td>
                                     <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11.5px; white-space: nowrap;">
@@ -1552,13 +1552,13 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
                                     </span>
                                 </td>
                                 <td style="color: #CBD5E1; white-space: nowrap;">
-                                    ₹{{ number_format($bk->final_amount ?: ($bk->total_amount ?: 0), 2) }}
+                                    {{ formatIndianCurrency($bk->final_amount ?: ($bk->total_amount ?: 0)) }}
                                 </td>
                                 <td>
-                                    <strong style="color: #34D399 !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">₹{{ number_format($bk->booking_amount ?: 0, 2) }}</strong>
+                                    <strong style="color: #34D399 !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">{{ formatIndianCurrency($bk->booking_amount ?: 0) }}</strong>
                                 </td>
                                 <td style="color: #FDA4AF; font-weight: 700; white-space: nowrap;">
-                                    ₹{{ number_format($bk->remaining_amount ?: 0, 2) }}
+                                    {{ formatIndianCurrency($bk->remaining_amount ?: 0) }}
                                 </td>
                                 <td>
                                     <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11.5px; white-space: nowrap;">
@@ -1631,13 +1631,13 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
                                     </span>
                                 </td>
                                 <td style="color: #CBD5E1; white-space: nowrap;">
-                                    ₹{{ number_format($rp->rent_amount ?: 0, 2) }}
+                                    {{ formatIndianCurrency($rp->rent_amount ?: 0) }}
                                 </td>
                                 <td>
-                                    <strong style="color: #34D399 !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">₹{{ number_format($rp->paid_amount ?: 0, 2) }}</strong>
+                                    <strong style="color: #34D399 !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">{{ formatIndianCurrency($rp->paid_amount ?: 0) }}</strong>
                                 </td>
                                 <td style="color: #FDA4AF; font-weight: 700; white-space: nowrap;">
-                                    ₹{{ number_format($rp->pending_amount ?: 0, 2) }}
+                                    {{ formatIndianCurrency($rp->pending_amount ?: 0) }}
                                 </td>
                                 <td>
                                     <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11.5px; white-space: nowrap;">
@@ -1712,7 +1712,7 @@ select.m-form-control option { background: #101622; color: #FFFFFF; }
                                     </span>
                                 </td>
                                 <td>
-                                    <strong style="color: #34D399 !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">₹{{ number_format($inc->amount, 2) }}</strong>
+                                    <strong style="color: #34D399 !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">{{ formatIndianCurrency($inc->amount) }}</strong>
                                 </td>
                                 <td>
                                     <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11.5px; white-space: nowrap;">
@@ -1820,15 +1820,15 @@ function toggleProjectIncomeTab(tab) {
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px;">
         <div style="background: rgba(15, 23, 42, 0.60); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 12px; padding: 12px 16px;">
             <span style="font-size: 11px; font-weight: 700; color: #94A3B8; text-transform: uppercase;">Total Invoiced</span>
-            <div style="font-size: 17px; font-weight: 800; color: #60A5FA; margin-top: 2px;">₹{{ number_format($projectInvoicesTotal, 2) }}</div>
+            <div style="font-size: 17px; font-weight: 800; color: #60A5FA; margin-top: 2px;">{{ formatIndianCurrency($projectInvoicesTotal) }}</div>
         </div>
         <div style="background: rgba(15, 23, 42, 0.60); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 12px; padding: 12px 16px;">
             <span style="font-size: 11px; font-weight: 700; color: #94A3B8; text-transform: uppercase;">Collected / Paid</span>
-            <div style="font-size: 17px; font-weight: 800; color: #34D399; margin-top: 2px;">₹{{ number_format($projectInvoicesPaid, 2) }}</div>
+            <div style="font-size: 17px; font-weight: 800; color: #34D399; margin-top: 2px;">{{ formatIndianCurrency($projectInvoicesPaid) }}</div>
         </div>
         <div style="background: rgba(15, 23, 42, 0.60); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 12px; padding: 12px 16px;">
             <span style="font-size: 11px; font-weight: 700; color: #94A3B8; text-transform: uppercase;">Outstanding Balance</span>
-            <div style="font-size: 17px; font-weight: 800; color: #FBBF24; margin-top: 2px;">₹{{ number_format($projectInvoicesBalance, 2) }}</div>
+            <div style="font-size: 17px; font-weight: 800; color: #FBBF24; margin-top: 2px;">{{ formatIndianCurrency($projectInvoicesBalance) }}</div>
         </div>
         <div style="background: rgba(15, 23, 42, 0.60); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 12px; padding: 12px 16px;">
             <span style="font-size: 11px; font-weight: 700; color: #94A3B8; text-transform: uppercase;">Invoice Count</span>
@@ -1877,13 +1877,13 @@ function toggleProjectIncomeTab(tab) {
                                 </span>
                             </td>
                             <td style="text-align: right; font-weight: 800; color: #FFFFFF;">
-                                ₹{{ number_format($inv->total_amount, 2) }}
+                                {{ formatIndianCurrency($inv->total_amount) }}
                             </td>
                             <td style="text-align: right; font-weight: 700; color: #34D399;">
-                                ₹{{ number_format($inv->paid_amount, 2) }}
+                                {{ formatIndianCurrency($inv->paid_amount) }}
                             </td>
                             <td style="text-align: right; font-weight: 700; color: {{ $inv->balance_amount > 0 ? '#F87171' : '#94A3B8' }};">
-                                ₹{{ number_format($inv->balance_amount, 2) }}
+                                {{ formatIndianCurrency($inv->balance_amount) }}
                             </td>
                             <td style="text-align: center;">
                                 <span class="badge-inv {{ $inv->payment_badge_class }}" style="font-size: 10.5px; padding: 3px 8px; border-radius: 6px;">
@@ -1964,7 +1964,7 @@ function toggleProjectIncomeTab(tab) {
             </div>
             <div>
                 <div style="font-size: 10.5px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;">Total Project Cost</div>
-                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">₹{{ number_format($grandTotalProjectCost ?? $totalExpenses, 2) }}</div>
+                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">{{ formatIndianCurrency($grandTotalProjectCost ?? $totalExpenses) }}</div>
             </div>
         </div>
 
@@ -1974,7 +1974,7 @@ function toggleProjectIncomeTab(tab) {
             </div>
             <div>
                 <div style="font-size: 10.5px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;">PO &amp; Materials</div>
-                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">₹{{ number_format($poExpensesTotal, 2) }}</div>
+                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">{{ formatIndianCurrency($poExpensesTotal) }}</div>
             </div>
         </div>
 
@@ -1984,7 +1984,7 @@ function toggleProjectIncomeTab(tab) {
             </div>
             <div>
                 <div style="font-size: 10.5px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;">Direct Site Expenses</div>
-                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">₹{{ number_format($directExpensesTotal, 2) }}</div>
+                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">{{ formatIndianCurrency($directExpensesTotal) }}</div>
             </div>
         </div>
 
@@ -1994,7 +1994,7 @@ function toggleProjectIncomeTab(tab) {
             </div>
             <div>
                 <div style="font-size: 10.5px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;">Contractors</div>
-                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">₹{{ number_format($contractorPaymentsTotal ?? 0, 2) }}</div>
+                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">{{ formatIndianCurrency($contractorPaymentsTotal ?? 0) }}</div>
             </div>
         </div>
 
@@ -2004,7 +2004,7 @@ function toggleProjectIncomeTab(tab) {
             </div>
             <div>
                 <div style="font-size: 10.5px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;">Brokers</div>
-                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">₹{{ number_format($brokerCommissionsTotal ?? 0, 2) }}</div>
+                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">{{ formatIndianCurrency($brokerCommissionsTotal ?? 0) }}</div>
             </div>
         </div>
 
@@ -2014,7 +2014,7 @@ function toggleProjectIncomeTab(tab) {
             </div>
             <div>
                 <div style="font-size: 10.5px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;">Land Acquisition</div>
-                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">₹{{ number_format($landPaymentsTotal ?? 0, 2) }}</div>
+                <div style="font-size: 17px; font-weight: 800; color: #FFFFFF !important; line-height: 1.2; margin-top: 2px;">{{ formatIndianCurrency($landPaymentsTotal ?? 0) }}</div>
             </div>
         </div>
     </div>
@@ -2119,7 +2119,7 @@ function toggleProjectIncomeTab(tab) {
                                     {{ $exp->paid_to ?: ($exp->purchaseOrder?->vendor?->vendor_name ?? '—') }}
                                 </td>
                                 <td>
-                                    <strong style="color: #FFFFFF !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">₹{{ number_format($exp->amount, 2) }}</strong>
+                                    <strong style="color: #FFFFFF !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">{{ formatIndianCurrency($exp->amount) }}</strong>
                                 </td>
                                 <td>
                                     <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap;">
@@ -2215,7 +2215,7 @@ function toggleProjectIncomeTab(tab) {
                                     @endif
                                 </td>
                                 <td>
-                                    <strong style="color: #FFFFFF !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">₹{{ number_format($cp->amount, 2) }}</strong>
+                                    <strong style="color: #FFFFFF !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">{{ formatIndianCurrency($cp->amount) }}</strong>
                                 </td>
                                 <td>
                                     <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11.5px; white-space: nowrap;">
@@ -2317,7 +2317,7 @@ function toggleProjectIncomeTab(tab) {
                                     </span>
                                 </td>
                                 <td>
-                                    <strong style="color: #FFFFFF !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">₹{{ number_format($bc->commission_amount, 2) }}</strong>
+                                    <strong style="color: #FFFFFF !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">{{ formatIndianCurrency($bc->commission_amount) }}</strong>
                                 </td>
                                 <td>
                                     <span class="badge badge-active">
@@ -2393,7 +2393,7 @@ function toggleProjectIncomeTab(tab) {
                                     </span>
                                 </td>
                                 <td>
-                                    <strong style="color: #FFFFFF !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">₹{{ number_format($lp->amount, 2) }}</strong>
+                                    <strong style="color: #FFFFFF !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px;">{{ formatIndianCurrency($lp->amount) }}</strong>
                                 </td>
                                 <td>
                                     <span style="background: rgba(255, 255, 255, 0.08); color: #E2E8F0; padding: 2px 7px; border-radius: 5px; font-size: 11.5px; white-space: nowrap;">

@@ -166,7 +166,7 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
 
     <div class="total-bar">
         <i class="fa-solid fa-circle-plus" style="color:#34D399;font-size:22px;"></i>
-        <div><div class="tl">Total Credit Amount</div><div class="tv">₹{{ number_format($totalCredit,2) }}</div></div>
+        <div><div class="tl">Total Credit Amount</div><div class="tv">{{ formatIndianCurrency($totalCredit) }}</div></div>
         <div class="tc"><i class="fa-solid fa-list-ul"></i> {{ $creditNotes->total() }} record{{ $creditNotes->total()!=1?'s':'' }}</div>
     </div>
 
@@ -199,9 +199,9 @@ select.filter-ctrl option { background: #101622 !important; color: #FFFFFF !impo
                     <td style="font-size:13px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#CBD5E1;">
                         {{ $cn->reason ? \Illuminate\Support\Str::limit($cn->reason, 35) : '—' }}
                     </td>
-                    <td style="text-align:right;font-size:13px;color:#E2E8F0;">₹{{ number_format($cn->taxable_amount,2) }}</td>
-                    <td style="text-align:right;color:#F87171;font-weight:700;">₹{{ number_format($cn->total_gst,2) }}</td>
-                    <td style="text-align:right;color:#34D399;font-weight:800;font-size:14.5px;">₹{{ number_format($cn->credit_amount,2) }}</td>
+                    <td style="text-align:right;font-size:13px;color:#E2E8F0;">{{ formatIndianCurrency($cn->taxable_amount) }}</td>
+                    <td style="text-align:right;color:#F87171;font-weight:700;">{{ formatIndianCurrency($cn->total_gst) }}</td>
+                    <td style="text-align:right;color:#34D399;font-weight:800;font-size:14.5px;">{{ formatIndianCurrency($cn->credit_amount) }}</td>
                     <td style="text-align:center;"><span class="cn-badge {{ $badge }}">{{ $cn->status }}</span></td>
                     <td>
                         <div class="action-buttons-wrap">

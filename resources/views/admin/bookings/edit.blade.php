@@ -408,7 +408,7 @@ textarea.form-control { resize: vertical; min-height: 85px; }
                                 </div>
                                 <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px;">
                                     <div style="font-size: 12px; font-weight: 700; color: #34D399;">
-                                        ₹ {{ number_format($p->price ?? 0, 2) }}
+                                        {{ formatIndianCurrency($p->price ?? 0) }}
                                     </div>
                                     <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; background: {{ $statusBg }}; color: {{ $statusColor }};">
                                         {{ ucfirst($p->status) }}

@@ -125,7 +125,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
         </div>
         <div class="kpi-info">
             <h4>Total Agri Expenses</h4>
-            <div class="kpi-val" style="color:#F87171;">₹{{ number_format($totalAmount, 2) }}</div>
+            <div class="kpi-val" style="color:#F87171;">{{ formatIndianCurrency($totalAmount) }}</div>
         </div>
     </div>
     <div class="kpi-card">
@@ -267,7 +267,7 @@ select.filter-control option { background: #101622 !important; color: #FFFFFF !i
                         @endif
                     </td>
                     <td>
-                        <strong style="color:#F87171;font-size:14.5px;">₹{{ number_format($exp->amount, 2) }}</strong>
+                        <strong style="color:#F87171;font-size:14.5px;">{{ formatIndianCurrency($exp->amount) }}</strong>
                     </td>
                     <td>
                         <div style="color:#FFFFFF;font-weight:600;">{{ $exp->payment_method ?: 'Cash' }}</div>

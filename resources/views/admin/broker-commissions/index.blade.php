@@ -178,28 +178,28 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     <div class="kpi-card">
         <div class="kpi-info">
             <h4>Total Commission</h4>
-            <p>₹{{ number_format($totalCommission, 2) }}</p>
+            <p>{{ formatIndianCurrency($totalCommission) }}</p>
         </div>
         <div class="kpi-icon-box bg-light-blue"><i class="fa-solid fa-indian-rupee-sign"></i></div>
     </div>
     <div class="kpi-card">
         <div class="kpi-info">
             <h4>Paid Commission</h4>
-            <p>₹{{ number_format($paidCommission, 2) }}</p>
+            <p>{{ formatIndianCurrency($paidCommission) }}</p>
         </div>
         <div class="kpi-icon-box bg-light-green"><i class="fa-solid fa-check"></i></div>
     </div>
     <div class="kpi-card">
         <div class="kpi-info">
             <h4>Pending Commission</h4>
-            <p>₹{{ number_format($pendingCommission, 2) }}</p>
+            <p>{{ formatIndianCurrency($pendingCommission) }}</p>
         </div>
         <div class="kpi-icon-box bg-light-red"><i class="fa-solid fa-clock"></i></div>
     </div>
     <div class="kpi-card">
         <div class="kpi-info">
             <h4>This Month</h4>
-            <p>₹{{ number_format($thisMonthCommission, 2) }}</p>
+            <p>{{ formatIndianCurrency($thisMonthCommission) }}</p>
         </div>
         <div class="kpi-icon-box bg-light-orange"><i class="fa-solid fa-calendar-days"></i></div>
     </div>
@@ -331,11 +331,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
                                 @if($c->commission_type == 'percentage')
                                     {{ number_format($c->commission_value, 2) }}%
                                 @else
-                                    ₹{{ number_format($c->commission_value, 2) }}
+                                    {{ formatIndianCurrency($c->commission_value) }}
                                 @endif
                             </span>
                         </td>
-                        <td><strong>₹{{ number_format($c->commission_amount, 2) }}</strong></td>
+                        <td><strong>{{ formatIndianCurrency($c->commission_amount) }}</strong></td>
                         <td>
                             <span class="badge badge-{{ $c->payment_status }}">
                                 {{ ucfirst($c->payment_status) }}
