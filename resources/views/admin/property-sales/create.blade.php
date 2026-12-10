@@ -793,11 +793,11 @@ textarea.form-control { resize: vertical; min-height: 85px; }
                         <label class="form-label" style="color: #FBBF24; font-weight: 700;">
                             <i class="fa-solid fa-hand-holding-dollar"></i> Brokerage Due (₹)
                         </label>
-                        <div class="input-luxury-group border-amber bg-readonly">
+                        <div class="input-luxury-group border-amber">
                             <span class="input-luxury-addon text-amber">₹</span>
-                            <input type="number" step="0.01" name="broker_commission_due" id="sale_broker_comm_due" value="{{ old('broker_commission_due', 0) }}" placeholder="0.00" readonly>
+                            <input type="number" step="0.01" min="0" name="broker_commission_due" id="sale_broker_comm_due" value="{{ old('broker_commission_due', 0) }}" placeholder="0.00">
                         </div>
-                        <small style="color: #FDE68A; font-size: 11.5px; margin-top: 4px; display: block;">Auto-calculated (Total - Paid)</small>
+                        <small style="color: #FDE68A; font-size: 11.5px; margin-top: 4px; display: block;">Auto-calculated (Total - Paid) &bull; Editable</small>
                         @error('broker_commission_due') <div class="text-error">{{ $message }}</div> @enderror
                     </div>
 

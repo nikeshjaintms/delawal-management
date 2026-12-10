@@ -67,7 +67,7 @@ class PropertyMasterRequest extends FormRequest
             'broker_id'      => 'nullable|exists:brokers,id',
             'broker_name'    => 'nullable|string|max:255',
             'broker_commission_type' => 'nullable|in:percentage,fixed',
-            'broker_commission_rate' => 'nullable|numeric|min:0|max:1000',
+            'broker_commission_rate' => 'nullable|numeric|min:0',
             'broker_commission_amount' => 'nullable|numeric|min:0|max:999999999999999',
             'broker_commission_paid' => 'nullable|numeric|min:0|max:999999999999999',
             'broker_commission_due' => 'nullable|numeric|min:0|max:999999999999999',

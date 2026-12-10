@@ -142,9 +142,13 @@ class PropertyMasterController extends Controller
         $brokerCommAmount = $request->filled('broker_commission_amount') ? floatval($request->broker_commission_amount) : 0.0;
         if ($brokerCommType === 'percentage' && $brokerCommRate && $brokerCommAmount == 0 && $purchasePrice > 0) {
             $brokerCommAmount = round(($purchasePrice * $brokerCommRate) / 100, 2);
+        } elseif ($brokerCommType === 'fixed' && $brokerCommRate && $brokerCommAmount == 0) {
+            $brokerCommAmount = round($brokerCommRate, 2);
         }
         $brokerCommPaid = $request->filled('broker_commission_paid') ? floatval($request->broker_commission_paid) : 0.0;
-        $brokerCommDue = max(0.0, $brokerCommAmount - $brokerCommPaid);
+        $brokerCommDue = $request->filled('broker_commission_due')
+            ? max(0.0, floatval($request->broker_commission_due))
+            : max(0.0, $brokerCommAmount - $brokerCommPaid);
         $brokerCommStatus = $request->broker_commission_status;
         if (empty($brokerCommStatus)) {
             if ($brokerCommAmount > 0) {
@@ -433,9 +437,13 @@ class PropertyMasterController extends Controller
         $brokerCommAmount = $request->filled('broker_commission_amount') ? floatval($request->broker_commission_amount) : ($propertyMaster->broker_commission_amount ?? 0.0);
         if ($brokerCommType === 'percentage' && $brokerCommRate && ($brokerCommAmount == 0 || $request->filled('broker_commission_rate')) && $purchasePrice > 0) {
             $brokerCommAmount = round(($purchasePrice * $brokerCommRate) / 100, 2);
+        } elseif ($brokerCommType === 'fixed' && $brokerCommRate && $brokerCommAmount == 0) {
+            $brokerCommAmount = round($brokerCommRate, 2);
         }
         $brokerCommPaid = $request->filled('broker_commission_paid') ? floatval($request->broker_commission_paid) : ($propertyMaster->broker_commission_paid ?? 0.0);
-        $brokerCommDue = max(0.0, $brokerCommAmount - $brokerCommPaid);
+        $brokerCommDue = $request->filled('broker_commission_due')
+            ? max(0.0, floatval($request->broker_commission_due))
+            : max(0.0, $brokerCommAmount - $brokerCommPaid);
         $brokerCommStatus = $request->broker_commission_status;
         if (empty($brokerCommStatus)) {
             if ($brokerCommAmount > 0) {

@@ -674,8 +674,8 @@
                                 <option value="fixed" {{ old('broker_commission_type') === 'fixed' ? 'selected' : '' }}>Fixed ₹</option>
                             </select>
                             <div class="input-luxury-group border-purple">
-                                <input type="number" step="0.01" name="broker_commission_rate" id="pm_broker_commission_rate" value="{{ old('broker_commission_rate') }}" placeholder="Rate" oninput="recalculateBrokerage()">
-                                <span class="input-luxury-addon text-purple" id="commRateSuffix" style="border-right: none; border-left: 1px solid rgba(255,255,255,0.10);">%</span>
+                                <input type="number" step="0.01" min="0" name="broker_commission_rate" id="pm_broker_commission_rate" value="{{ old('broker_commission_rate') }}" placeholder="Rate or Fixed ₹" oninput="recalculateBrokerage()">
+                                <span class="input-luxury-addon text-purple" id="commRateSuffix" style="border-right: none; border-left: 1px solid rgba(255,255,255,0.10);">{{ old('broker_commission_type') === 'fixed' ? '₹' : '%' }}</span>
                             </div>
                         </div>
                         <small style="color: #C4B5FD; font-size: 11.5px; margin-top: 4px; display: block;">e.g. 1% or 2% of purchase price</small>
@@ -716,11 +716,11 @@
                         <label class="form-label" style="color: #FBBF24; font-weight: 700;">
                             <i class="fa-solid fa-hand-holding-dollar"></i> Brokerage Due (₹)
                         </label>
-                        <div class="input-luxury-group border-amber bg-readonly">
+                        <div class="input-luxury-group border-amber">
                             <span class="input-luxury-addon text-amber">₹</span>
-                            <input type="number" step="0.01" name="broker_commission_due" id="pm_broker_commission_due" value="{{ old('broker_commission_due', 0) }}" placeholder="0.00" readonly>
+                            <input type="number" step="0.01" min="0" name="broker_commission_due" id="pm_broker_commission_due" value="{{ old('broker_commission_due', 0) }}" placeholder="0.00">
                         </div>
-                        <small style="color: #FDE68A; font-size: 11.5px; margin-top: 4px; display: block;">Auto-calculated (Total - Paid)</small>
+                        <small style="color: #FDE68A; font-size: 11.5px; margin-top: 4px; display: block;">Auto-calculated (Total - Paid) &bull; Editable</small>
                         @error('broker_commission_due') <span class="invalid-feedback">{{ $message }}</span> @enderror
                     </div>
 
