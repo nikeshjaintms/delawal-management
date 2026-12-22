@@ -3310,6 +3310,11 @@
                         <i class="fa-solid fa-sliders"></i><span>Company Settings</span>
                     </a>
                 </li>
+                <li class="submenu-item">
+                    <a href="{{ route('invoice-item-types.index') }}" class="submenu-link {{ str_starts_with($currentRoute ?? '', 'invoice-item-types.') ? 'active' : '' }}">
+                        <i class="fa-solid fa-tags" style="color: #34D399;"></i><span>Item Type Master</span>
+                    </a>
+                </li>
                 @if($authUser->hasPermission('user_management_view'))
                 <li class="submenu-item">
                     <a href="{{ route('users.index') }}" class="submenu-link {{ str_starts_with($currentRoute ?? '', 'users.') ? 'active' : '' }}">

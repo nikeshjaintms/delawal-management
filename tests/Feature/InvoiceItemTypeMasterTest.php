@@ -143,11 +143,13 @@ class InvoiceItemTypeMasterTest extends TestCase
         $this->assertTrue(InvoiceItemType::where('code', 'plot_unit')->exists());
         $this->assertTrue(InvoiceItemType::where('code', 'custom')->exists());
 
-        // Master page renders
+        // Master page renders with sidebar links
         $this->actingAs($this->admin)
             ->withSession(['login_type' => 'admin'])
             ->get(route('invoice-item-types.index'))
             ->assertOk()
+            ->assertSee('Invoice Item Types')
+            ->assertSee('Item Type Master')
             ->assertSee('Plot / Unit')
             ->assertSee('Custom Item');
 
