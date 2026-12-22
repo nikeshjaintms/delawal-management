@@ -129,6 +129,17 @@
             if ($allBookedProps->isEmpty() && $linkedSale->property) {
                 $allBookedProps = collect([$linkedSale->property]);
             }
+        } elseif ($invoice->rental_id) {
+            $linkedRental = $invoice->rental ?: \App\Models\Rental::with(['properties.project', 'property.project'])->find($invoice->rental_id);
+            if ($linkedRental) {
+                $allBookedProps = $linkedRental->all_properties;
+                if ($allBookedProps->isEmpty() && $linkedRental->property) {
+                    $allBookedProps = collect([$linkedRental->property]);
+                }
+                if (!$projectName) {
+                    $projectName = $allBookedProps->first()?->project?->project_name ?? $linkedRental->property?->project?->project_name;
+                }
+            }
         }
 
         // Check if same customer has booked multiple plots / shops across bookings or sales
@@ -696,16 +707,9 @@
     <!-- Header Section -->
     <div class="inv-header-box">
         <div class="inv-brand-col">
-            @if(!empty($activeFirm->firm_logo) && file_exists(public_path('storage/' . $activeFirm->firm_logo)))
-                <img src="{{ asset('storage/' . $activeFirm->firm_logo) }}" alt="{{ $firmDisplayName }}" class="inv-logo-img" onerror="this.style.display='none';">
-            @elseif(file_exists(public_path('images/logo 1.png')))
-                <img src="{{ asset('images/logo 1.png') }}?v={{ filemtime(public_path('images/logo 1.png')) }}" alt="{{ $firmDisplayName }}" class="inv-logo-img" onerror="this.style.display='none';">
-            @elseif(file_exists(public_path('images/pdf-logo.png')))
-                <img src="{{ asset('images/pdf-logo.png') }}?v={{ filemtime(public_path('images/pdf-logo.png')) }}" alt="{{ $firmDisplayName }}" class="inv-logo-img" onerror="this.style.display='none';">
-            @elseif(file_exists(public_path('assets/logos/logo 1.png')))
-                <img src="{{ asset('assets/logos/logo 1.png') }}?v={{ filemtime(public_path('assets/logos/logo 1.png')) }}" alt="{{ $firmDisplayName }}" class="inv-logo-img" onerror="this.style.display='none';">
-            @else
-                <img src="{{ asset('images/logo.png') }}" alt="{{ $firmDisplayName }}" class="inv-logo-img" onerror="this.style.display='none';">
+            @php $invLogoUrl = resolveFirmLogoUrl($activeFirm); @endphp
+            @if(!empty($invLogoUrl))
+                <img src="{{ $invLogoUrl }}" alt="{{ $firmDisplayName }}" class="inv-logo-img" onerror="this.style.display='none';">
             @endif
             <div>
                 <div class="inv-firm-name">{{ $firmDisplayName }}</div>
@@ -802,7 +806,7 @@
                 </div>
                 @if($allBookedProps->isNotEmpty())
                 <div class="inv-row">
-                    <span class="inv-lbl">{{ $allBookedProps->count() > 1 ? 'Booked Units (' . $allBookedProps->count() . '):' : 'Booked Unit:' }}</span>
+                    <span class="inv-lbl">{{ $invoice->invoice_type === 'rental' ? ($allBookedProps->count() > 1 ? 'Rented Units (' . $allBookedProps->count() . '):' : 'Rented Unit:') : ($allBookedProps->count() > 1 ? 'Booked Units (' . $allBookedProps->count() . '):' : 'Booked Unit:') }}</span>
                     <span class="inv-val" style="color: #0F172A; font-weight: 700;">
                         {{ $allBookedProps->pluck('property_name')->join(', ') }}
                     </span>
@@ -822,7 +826,7 @@
                 </div>
                 <div class="inv-row">
                     <span class="inv-lbl">Reference No:</span>
-                    <span class="inv-val">{{ $invoice->property_sale_id ? ('Sale Ref #' . $invoice->property_sale_id) : ($linkedBooking ? ('Booking #' . ($linkedBooking->booking_code ?: $linkedBooking->id)) : ($invoice->rental_id ? ('Rental #' . $invoice->rental_id) : 'Direct Invoice')) }}</span>
+                    <span class="inv-val">{{ $invoice->property_sale_id ? ('Sale Ref #' . $invoice->property_sale_id) : ($linkedBooking ? ('Booking #' . ($linkedBooking->booking_code ?: $linkedBooking->id)) : ($invoice->rental_id ? ($invoice->rental?->agreement_no ?: ('Rental #' . $invoice->rental_id)) : 'Direct Invoice')) }}</span>
                 </div>
                 <div class="inv-row">
                     <span class="inv-lbl">Supply Type:</span>

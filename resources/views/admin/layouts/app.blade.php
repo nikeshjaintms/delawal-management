@@ -3047,7 +3047,7 @@
 
         {{-- 5. Rental Management --}}
         <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link submenu-toggle {{ (str_starts_with($currentRoute ?? '', 'tenants.') || str_starts_with($currentRoute ?? '', 'rentals.') || str_starts_with($currentRoute ?? '', 'rental-payments.') || $currentRoute == 'reports.rentals' || $isRentalExpenseActive) ? 'parent-active' : '' }}" data-label="5. Rental Management">
+            <a href="javascript:void(0);" class="menu-link submenu-toggle {{ (str_starts_with($currentRoute ?? '', 'tenants.') || str_starts_with($currentRoute ?? '', 'rentals.') || str_starts_with($currentRoute ?? '', 'rental-payments.') || str_starts_with($currentRoute ?? '', 'rental-invoices.') || $currentRoute == 'reports.rentals' || $isRentalExpenseActive) ? 'parent-active' : '' }}" data-label="5. Rental Management">
                 <i class="fa-solid fa-house"></i><span>5. Rental Management</span>
                 <i class="fa-solid fa-chevron-right submenu-arrow"></i>
             </a>
@@ -3063,6 +3063,11 @@
                 <li class="submenu-item">
                     <a href="{{ route('rentals.index', ['collect' => 1]) }}" class="submenu-link {{ (request()->has('collect') || str_starts_with($currentRoute ?? '', 'rental-payments.')) ? 'active' : '' }}">
                         <i class="fa-solid fa-hand-holding-dollar"></i><span>Rent Collection</span>
+                    </a>
+                </li>
+                <li class="submenu-item">
+                    <a href="{{ route('rental-invoices.index') }}" class="submenu-link {{ str_starts_with($currentRoute ?? '', 'rental-invoices.') ? 'active' : '' }}">
+                        <i class="fa-solid fa-file-invoice-dollar" style="color: #60A5FA;"></i><span>Rental Invoices</span>
                     </a>
                 </li>
                 @endif

@@ -160,6 +160,11 @@ select.search-input option { background: #101622 !important; color: #FFFFFF !imp
         <a href="{{ route('rentals.pdf', request()->query()) }}" target="_blank" class="btn-gold" style="background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important; border: 1px solid #F87171 !important; color: #FFFFFF !important; box-shadow: 0 4px 16px rgba(239, 68, 68, 0.40);">
             <i class="fa-solid fa-file-pdf"></i> Export PDF
         </a>
+        @if(request()->has('collect'))
+        <a href="{{ route('rental-invoices.index') }}" class="btn-gold" style="background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%) !important; border: 1px solid #2DD4BF !important; color: #FFFFFF !important; box-shadow: 0 4px 16px rgba(13, 148, 136, 0.40);">
+            <i class="fa-solid fa-file-invoice-dollar"></i> Rental Invoices
+        </a>
+        @endif
         @if(!request()->has('collect'))
         <a href="{{ route('tenants.create') }}" class="btn-gold" style="background: rgba(255, 255, 255, 0.08) !important; border-color: rgba(255, 255, 255, 0.20) !important;">
             <i class="fa-solid fa-user-plus"></i>
@@ -318,6 +323,11 @@ select.search-input option { background: #101622 !important; color: #FFFFFF !imp
                                     <a href="{{ route('rental-payments.create', $rental->id) }}" class="btn-collect"
                                        title="Collect Rent">
                                         <i class="fa-solid fa-hand-holding-dollar"></i> Collect Rent
+                                    </a>
+                                    <a href="{{ route('rental-invoices.create', ['rental_id' => $rental->id]) }}" class="btn-view"
+                                       style="background: rgba(13, 148, 136, 0.18) !important; color: #5EEAD4 !important; border: 1px solid rgba(45, 212, 191, 0.35) !important;"
+                                       title="Create / Give Rent Invoice">
+                                        <i class="fa-solid fa-file-invoice-dollar"></i> Make Invoice
                                     </a>
                                     <a href="{{ route('rental-payments.statement-pdf', $rental->id) }}" target="_blank" class="btn-view"
                                        style="background: rgba(239, 68, 68, 0.15) !important; color: #F87171 !important; border: 1px solid rgba(239, 68, 68, 0.30) !important;"

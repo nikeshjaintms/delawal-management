@@ -163,6 +163,11 @@ Route::middleware(['erp.auth', \App\Http\Middleware\AuditLogMiddleware::class])-
     Route::put('rentals/{rental}/payments/{rentalPayment}', [RentalPaymentController::class, 'update'])->name('rental-payments.update')->middleware(['permission:rental_view']);
     Route::delete('rentals/{rental}/payments/{rentalPayment}', [RentalPaymentController::class, 'destroy'])->name('rental-payments.destroy')->middleware(['permission:rental_view']);
 
+    Route::get('rental-invoices', [\App\Http\Controllers\RentalInvoiceController::class, 'index'])->name('rental-invoices.index')->middleware(['permission:rental_view']);
+    Route::get('rental-invoices/create', [\App\Http\Controllers\RentalInvoiceController::class, 'create'])->name('rental-invoices.create')->middleware(['permission:rental_view']);
+    Route::post('rental-invoices', [\App\Http\Controllers\RentalInvoiceController::class, 'store'])->name('rental-invoices.store')->middleware(['permission:rental_view']);
+    Route::post('rental-invoices/quick-generate', [\App\Http\Controllers\RentalInvoiceController::class, 'quickGenerate'])->name('rental-invoices.quick-generate')->middleware(['permission:rental_view']);
+
     // ── Booking & Purchase ───────────────────────────────────────────
     Route::get('bookings/export-pdf', [\App\Http\Controllers\BookingController::class, 'exportPdf'])->name('bookings.pdf')->middleware(['permission:booking_view']);
     Route::get('bookings/{booking}/pdf', [\App\Http\Controllers\BookingController::class, 'downloadPdf'])->name('bookings.receipt-pdf')->middleware(['permission:booking_view']);

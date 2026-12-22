@@ -34,17 +34,7 @@
         $fullAddress .= ' - ' . $firmPin;
     }
 
-    // Determine custom logo for the active firm
-    $customLogo = null;
-    if (!empty($activeFirm?->firm_logo)) {
-        if (file_exists(public_path('storage/' . $activeFirm->firm_logo))) {
-            $customLogo = asset('storage/' . $activeFirm->firm_logo);
-        } elseif (file_exists(public_path($activeFirm->firm_logo))) {
-            $customLogo = asset($activeFirm->firm_logo);
-        } elseif (\Illuminate\Support\Facades\Storage::disk('public')->exists($activeFirm->firm_logo)) {
-            $customLogo = \Illuminate\Support\Facades\Storage::disk('public')->url($activeFirm->firm_logo);
-        }
-    }
+    $customLogo = resolveFirmLogoUrl($activeFirm);
 @endphp
 
 @if(!$skipWrapper)
@@ -52,19 +42,11 @@
 @endif
 <div class="delawala-pdf-header">
     <div class="dph-left">
+        @if(!empty($customLogo))
         <div class="dph-logo-wrap">
-            @if($customLogo)
-                <img src="{{ $customLogo }}" alt="{{ $firmDisplayName }}" class="dph-logo" onerror="this.style.display='none';">
-            @elseif(file_exists(public_path('images/logo 1.png')))
-                <img src="{{ asset('images/logo 1.png') }}?v={{ filemtime(public_path('images/logo 1.png')) }}" alt="{{ $firmDisplayName }}" class="dph-logo" onerror="this.style.display='none';">
-            @elseif(file_exists(public_path('images/pdf-logo.png')))
-                <img src="{{ asset('images/pdf-logo.png') }}?v={{ filemtime(public_path('images/pdf-logo.png')) }}" alt="{{ $firmDisplayName }}" class="dph-logo" onerror="this.style.display='none';">
-            @elseif(file_exists(public_path('assets/logos/logo 1.png')))
-                <img src="{{ asset('assets/logos/logo 1.png') }}?v={{ filemtime(public_path('assets/logos/logo 1.png')) }}" alt="{{ $firmDisplayName }}" class="dph-logo" onerror="this.style.display='none';">
-            @else
-                <img src="{{ asset('images/logo.png') }}" alt="{{ $firmDisplayName }}" class="dph-logo" onerror="this.style.display='none';">
-            @endif
+            <img src="{{ $customLogo }}" alt="{{ $firmDisplayName }}" class="dph-logo" onerror="this.style.display='none';">
         </div>
+        @endif
         <div class="dph-company-details">
             <div class="dph-company-name">{{ $firmDisplayName }}</div>
             @if(!empty($firmTradeSub))

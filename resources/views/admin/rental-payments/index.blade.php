@@ -102,6 +102,9 @@
         <p>Monthly rent payment records for this rental.</p>
     </div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="{{ route('rental-invoices.create', ['rental_id' => $rental->id]) }}" class="btn-outline" style="background: rgba(13, 148, 136, 0.18) !important; color: #5EEAD4 !important; border: 1px solid rgba(45, 212, 191, 0.38) !important;" title="Create Rent Invoice for Tenant">
+            <i class="fa-solid fa-file-invoice-dollar"></i> Create Rent Invoice
+        </a>
         <a href="{{ route('rental-payments.statement-pdf', $rental->id) }}" target="_blank" class="btn-outline" style="background: rgba(239, 68, 68, 0.15) !important; color: #F87171 !important; border: 1px solid rgba(239, 68, 68, 0.35) !important;" title="Print / Download Personal Statement PDF">
             <i class="fa-solid fa-file-pdf"></i> Statement PDF
         </a>
@@ -233,6 +236,9 @@
                             </td>
                             <td>
                                 <div class="action-buttons-wrap">
+                                    <a href="{{ route('rental-invoices.create', ['rental_id' => $rental->id, 'rental_payment_id' => $pay->id]) }}" class="btn-view" style="background: rgba(13, 148, 136, 0.18) !important; color: #5EEAD4 !important; border: 1px solid rgba(45, 212, 191, 0.35) !important;" title="Make / Give Invoice for {{ $pay->payment_month }} {{ $pay->payment_year }}">
+                                        <i class="fa-solid fa-file-invoice-dollar"></i> Invoice
+                                    </a>
                                     <a href="{{ route('rental-payments.receipt-pdf', [$rental->id, $pay->id]) }}" target="_blank" class="btn-view" style="background: rgba(59, 130, 246, 0.15) !important; color: #60A5FA !important; border: 1px solid rgba(59, 130, 246, 0.35) !important;" title="Print / Download Receipt">
                                         <i class="fa-solid fa-receipt"></i> Receipt
                                     </a>

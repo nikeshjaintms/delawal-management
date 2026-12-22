@@ -7,16 +7,7 @@
     $barSigUrl = $barFirm?->digital_signature_url;
     $barFirmName = $barFirm->firm_name ?? 'PDF Document';
 
-    $barCustomLogo = null;
-    if (!empty($barFirm?->firm_logo)) {
-        if (file_exists(public_path('storage/' . $barFirm->firm_logo))) {
-            $barCustomLogo = asset('storage/' . $barFirm->firm_logo);
-        } elseif (file_exists(public_path($barFirm->firm_logo))) {
-            $barCustomLogo = asset($barFirm->firm_logo);
-        } elseif (\Illuminate\Support\Facades\Storage::disk('public')->exists($barFirm->firm_logo)) {
-            $barCustomLogo = \Illuminate\Support\Facades\Storage::disk('public')->url($barFirm->firm_logo);
-        }
-    }
+    $barCustomLogo = resolveFirmLogoUrl($barFirm);
 @endphp
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -164,19 +155,11 @@
 
 <div class="delawala-pdf-toolbar no-print">
     <div class="pdf-bar-brand">
+        @if(!empty($barCustomLogo))
         <div class="pdf-bar-logo-wrap">
-            @if($barCustomLogo)
-                <img src="{{ $barCustomLogo }}" alt="{{ $barFirmName }}">
-            @elseif(file_exists(public_path('images/logo 1.png')))
-                <img src="{{ asset('images/logo 1.png') }}?v={{ filemtime(public_path('images/logo 1.png')) }}" alt="{{ $barFirmName }}">
-            @elseif(file_exists(public_path('images/pdf-logo.png')))
-                <img src="{{ asset('images/pdf-logo.png') }}?v={{ filemtime(public_path('images/pdf-logo.png')) }}" alt="{{ $barFirmName }}">
-            @elseif(file_exists(public_path('assets/logos/logo 1.png')))
-                <img src="{{ asset('assets/logos/logo 1.png') }}?v={{ filemtime(public_path('assets/logos/logo 1.png')) }}" alt="{{ $barFirmName }}">
-            @else
-                <img src="{{ asset('images/logo.png') }}" alt="{{ $barFirmName }}">
-            @endif
+            <img src="{{ $barCustomLogo }}" alt="{{ $barFirmName }}">
         </div>
+        @endif
         <div>
             <div class="pdf-bar-title">{{ $pageTitle }}</div>
         </div>

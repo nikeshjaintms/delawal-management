@@ -31,8 +31,8 @@ class InvoiceController extends Controller
     {
         $user = Auth::user();
         $isFirm = session('login_type') === 'firm' && session('firm_id');
-        $isAdmin = ($user && $user->isAdmin()) || $isFirm;
-        $firmId = $isFirm ? session('firm_id') : ($user ? $user->firm_id : session('firm_id'));
+        $isAdmin = $user && $user->isAdmin() && !$isFirm;
+        $firmId = $isFirm ? (int) session('firm_id') : ($user ? $user->firm_id : session('firm_id'));
 
         return [$isAdmin, $firmId, $user];
     }
@@ -801,6 +801,8 @@ class InvoiceController extends Controller
             'creator',
             'propertySale.properties.project',
             'propertySale.property.project',
+            'rental.properties.project',
+            'rental.property.project',
         ]);
 
   
@@ -1255,25 +1257,36 @@ class InvoiceController extends Controller
             }
 
             if ($sourceType === 'rental') {
-                $rental = Rental::with(['tenant', 'property.project', 'firm'])->findOrFail($sourceId);
+                $rental = Rental::with(['tenant', 'property.project', 'properties.project', 'firm'])->findOrFail($sourceId);
 
                 $activeFirm = $rental->firm ?: ($rental->property?->project?->firm ?: ($firmId ? Firm::find($firmId) : Firm::first()));
                 $firmActualId = $activeFirm ? $activeFirm->id : ($firmId ?: 1);
                 $invoiceNo = Invoice::generateNextInvoiceNumber('rental', $firmActualId);
 
-                $propName = $rental->property->property_name ?? 'Rental Unit';
-                $subtotal = (float) $rental->monthly_rent;
+                $allRentalProps = $rental->all_properties;
+                $propName = $allRentalProps->isNotEmpty()
+                    ? $allRentalProps->pluck('property_name')->filter()->join(', ')
+                    : ($rental->property->property_name ?? 'Rental Unit');
+                $projectId = $rental->property?->project_id ?? $allRentalProps->first()?->project_id;
+
+                $rentSubtotal = (float) ($rental->rent_amount ?? 0);
+                $maintSubtotal = (float) ($rental->maintenance_amount ?? 0);
+                $subtotal = $rentSubtotal + $maintSubtotal;
 
                 if ($isGst) {
                     $taxType = 'gst_intra';
                     $taxPercent = 18.0;
-                    $totalTax = ($subtotal * $taxPercent) / 100;
+                    $rentTax = ($rentSubtotal * $taxPercent) / 100;
+                    $maintTax = ($maintSubtotal * $taxPercent) / 100;
+                    $totalTax = $rentTax + $maintTax;
                     $cgst = $totalTax / 2;
                     $sgst = $totalTax / 2;
                     $grandTotal = $subtotal + $totalTax;
                 } else {
                     $taxType = 'none';
                     $taxPercent = 0.0;
+                    $rentTax = 0.0;
+                    $maintTax = 0.0;
                     $totalTax = 0.0;
                     $cgst = 0.0;
                     $sgst = 0.0;
@@ -1289,6 +1302,7 @@ class InvoiceController extends Controller
                     : "1. Official Rent Invoice / Bill issued by {$firmTitle}.\n2. Subject to Bharuch Jurisdiction.";
 
                 $notesPrefix = $isGst ? 'Auto-generated GST Rent Invoice' : 'Auto-generated Non-GST Rent Invoice';
+                $periodLabel = now()->format('F Y');
 
                 $invoice = Invoice::create([
                     'firm_id' => $firmActualId,
@@ -1298,12 +1312,12 @@ class InvoiceController extends Controller
                     'due_date' => now()->addDays(10),
                     'recipient_name' => $rental->tenant_name ?? ($rental->tenant?->name ?? 'Tenant'),
                     'recipient_phone' => $rental->tenant_mobile ?? ($rental->tenant?->mobile ?? null),
-                    'recipient_email' => $rental->tenant?->email ?? null,
+                    'recipient_email' => $rental->tenant_email ?? ($rental->tenant?->email ?? null),
                     'recipient_address' => $rental->tenant?->address ?? 'Dahegam, Bharuch',
                     'recipient_gstin' => $rental->tenant?->gst_no ?? null,
                     'tenant_id' => $rental->tenant_id,
                     'rental_id' => $rental->id,
-                    'project_id' => $rental->property?->project_id,
+                    'project_id' => $projectId,
                     'subtotal' => $subtotal,
                     'tax_type' => $taxType,
                     'tax_percent' => $taxPercent,
@@ -1323,21 +1337,36 @@ class InvoiceController extends Controller
                     'bank_ifsc' => $activeFirm->bank_ifsc ?? '',
                     'bank_branch' => $activeFirm->bank_branch ?? 'Dahegam Branch',
                     'terms_conditions' => $terms,
-                    'notes' => "{$notesPrefix} from Rental Agreement: " . ($rental->agreement_no ?: ('RA-' . $rental->id)),
+                    'notes' => "{$notesPrefix} from Rental Agreement: " . ($rental->agreement_no ?: ('RA-' . $rental->id)) . " | [Rent Period: {$periodLabel}]",
                 ]);
 
                 $invoice->items()->create([
                     'item_type' => 'rental',
-                    'item_description' => "Monthly Rent for {$propName} (Agreement: " . ($rental->agreement_no ?: ('RA-' . $rental->id)) . ')',
+                    'item_description' => "Monthly Rent for {$propName} — {$periodLabel} (Agreement: " . ($rental->agreement_no ?: ('RA-' . $rental->id)) . ')',
                     'hsn_sac_code' => $isGst ? '9972' : '',
                     'quantity' => 1,
                     'unit' => 'Month',
-                    'unit_price' => $subtotal,
+                    'unit_price' => $rentSubtotal,
                     'discount_amount' => 0,
                     'tax_percent' => $taxPercent,
-                    'tax_amount' => $totalTax,
-                    'total_price' => $grandTotal,
+                    'tax_amount' => $rentTax,
+                    'total_price' => $rentSubtotal + $rentTax,
                 ]);
+
+                if ($maintSubtotal > 0) {
+                    $invoice->items()->create([
+                        'item_type' => 'rental',
+                        'item_description' => "Monthly Maintenance Charges — {$periodLabel}",
+                        'hsn_sac_code' => $isGst ? '9972' : '',
+                        'quantity' => 1,
+                        'unit' => 'Month',
+                        'unit_price' => $maintSubtotal,
+                        'discount_amount' => 0,
+                        'tax_percent' => $taxPercent,
+                        'tax_amount' => $maintTax,
+                        'total_price' => $maintSubtotal + $maintTax,
+                    ]);
+                }
 
                 DB::commit();
                 $typeLabel = $isGst ? 'GST Rent Invoice' : 'Non-GST Rent Invoice';
@@ -1711,20 +1740,24 @@ class InvoiceController extends Controller
                 ]);
 
             case 'rental':
-                $rental = Rental::with(['tenant', 'property.project.firm', 'firm'])->find($id);
+                $rental = Rental::with(['tenant', 'property.project.firm', 'properties.project', 'firm'])->find($id);
                 if (!$rental)
                     return response()->json(['error' => 'Rental not found'], 404);
-                $propName = $rental->property->property_name ?? 'Rental Unit';
+                $allRentalProps = $rental->all_properties;
+                $propName = $allRentalProps->isNotEmpty()
+                    ? $allRentalProps->pluck('property_name')->filter()->join(', ')
+                    : ($rental->property->property_name ?? 'Rental Unit');
                 $firm = $rental->firm ?: ($rental->property?->project?->firm);
                 $firmId = $firm?->id ?? ($rental->firm_id ?? '');
                 $nextInvoiceNo = $firmId ? Invoice::generateNextInvoiceNumber('rental', $firmId) : null;
+                $rentTotal = (float) ($rental->rent_amount ?? 0) + (float) ($rental->maintenance_amount ?? 0);
                 return response()->json([
                     'recipient_name' => $rental->tenant_name ?? ($rental->tenant?->name ?? ''),
                     'recipient_phone' => $rental->tenant_mobile ?? ($rental->tenant?->mobile ?? ''),
-                    'recipient_email' => $rental->tenant?->email ?? '',
+                    'recipient_email' => $rental->tenant_email ?? ($rental->tenant?->email ?? ''),
                     'recipient_address' => $rental->tenant?->address ?? '',
                     'recipient_gstin' => $rental->tenant?->gst_no ?? '',
-                    'project_id' => $rental->property?->project_id ?? '',
+                    'project_id' => $rental->property?->project_id ?? ($allRentalProps->first()?->project_id ?? ''),
                     'firm_id' => $firmId,
                     'bank_name' => $firm->bank_name ?? '',
                     'bank_account_no' => $firm->bank_account_no ?? '',
@@ -1733,7 +1766,7 @@ class InvoiceController extends Controller
                     'next_invoice_no' => $nextInvoiceNo,
                     'item_description' => "Monthly Rent for {$propName} (Agreement: " . ($rental->agreement_no ?: ('RA-' . $rental->id)) . ')',
                     'hsn_sac_code' => '9972',
-                    'unit_price' => (float) $rental->monthly_rent,
+                    'unit_price' => $rentTotal,
                     'paid_amount' => 0,
                     'rental_id' => $rental->id,
                 ]);

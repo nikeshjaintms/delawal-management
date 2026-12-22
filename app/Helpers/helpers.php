@@ -339,3 +339,29 @@ if (!function_exists('getActiveFirmName')) {
     }
 }
 
+if (!function_exists('resolveFirmLogoUrl')) {
+    /**
+     * Resolve a Firm's uploaded logo URL strictly from its firm_logo field.
+     * Returns null when the firm has no logo image configured or the file does not exist.
+     */
+    function resolveFirmLogoUrl(?\App\Models\Firm $firm = null): ?string
+    {
+        $logo = $firm?->firm_logo;
+        if (empty($logo)) {
+            return null;
+        }
+
+        if (file_exists(public_path('storage/' . $logo))) {
+            return asset('storage/' . $logo);
+        }
+        if (file_exists(public_path($logo))) {
+            return asset($logo);
+        }
+        if (\Illuminate\Support\Facades\Storage::disk('public')->exists($logo)) {
+            return \Illuminate\Support\Facades\Storage::disk('public')->url($logo);
+        }
+
+        return null;
+    }
+}
+

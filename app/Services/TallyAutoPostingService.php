@@ -593,6 +593,11 @@ class TallyAutoPostingService
     private static function syncInvoicePayment(InvoicePayment $ip): void
     {
         $tag = "INVP#{$ip->id}";
+        if (str_contains((string) $ip->notes, '[SKIP_TALLY:')) {
+            self::deleteSyncedRecords($tag);
+            return;
+        }
+
         $amount = (float) ($ip->amount ?? 0);
         $ip->loadMissing('invoice');
         $inv = $ip->invoice;
