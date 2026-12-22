@@ -222,6 +222,7 @@ Route::middleware(['erp.auth', \App\Http\Middleware\AuditLogMiddleware::class])-
     Route::post('invoices/{invoice}/remove-signature', [InvoiceController::class, 'removeSignature'])->name('invoices.remove-signature');
     Route::post('pdf/upload-signature', [\App\Http\Controllers\FirmController::class, 'uploadPdfSignature'])->name('pdf.upload-signature');
     Route::post('pdf/remove-signature', [\App\Http\Controllers\FirmController::class, 'removePdfSignature'])->name('pdf.remove-signature');
+    Route::resource('invoice-item-types', \App\Http\Controllers\InvoiceItemTypeController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('invoices', InvoiceController::class);
 
     Route::resource('incomes', \App\Http\Controllers\IncomeController::class)->middleware(['permission:income_view']);

@@ -8,6 +8,7 @@ use App\Models\Customer;
 use App\Models\Firm;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
+use App\Models\InvoiceItemType;
 use App\Models\InvoicePayment;
 use App\Models\InvoiceSetting;
 use App\Models\PaymentMode;
@@ -174,6 +175,7 @@ class InvoiceController extends Controller
 
         // Suggest Firm-wise Invoice Number
         $suggestedNo = Invoice::generateNextInvoiceNumber($selectedType === 'sale' ? 'sales' : ($selectedType === 'rental' ? 'rental' : 'payment'), $defaultFirm?->id);
+        $itemTypes = InvoiceItemType::availableFor($defaultFirm?->id ?? $firmId, $isAdmin);
 
         return view('admin.invoices.create', compact(
             'firms',
@@ -189,7 +191,8 @@ class InvoiceController extends Controller
             'selectedProject',
             'selectedType',
             'suggestedNo',
-            'defaultFirm'
+            'defaultFirm',
+            'itemTypes'
         ));
     }
 
@@ -446,6 +449,7 @@ class InvoiceController extends Controller
         $contractors = Contractor::where('status', 'active')->orderBy('contractor_name')->get();
         $vendors = Vendor::where('status', 'active')->orderBy('name')->get();
         $paymentModes = PaymentMode::where('status', 'active')->orderBy('name')->get();
+        $itemTypes = InvoiceItemType::availableFor($invoice->firm_id ?? $firmId, $isAdmin);
 
         return view('admin.invoices.edit', compact(
             'invoice',
@@ -455,7 +459,8 @@ class InvoiceController extends Controller
             'tenants',
             'contractors',
             'vendors',
-            'paymentModes'
+            'paymentModes',
+            'itemTypes'
         ));
     }
 
@@ -1612,6 +1617,12 @@ class InvoiceController extends Controller
                     'bookings' => $bookings,
                     'rentals' => $rentals,
                     'customers' => $customers,
+                    'item_types' => InvoiceItemType::availableFor($firm->id, false)->map(fn($t) => [
+                        'code' => $t->code,
+                        'name' => $t->name,
+                        'default_hsn_sac' => $t->default_hsn_sac ?? '',
+                        'default_unit' => $t->default_unit ?? 'Nos',
+                    ])->values(),
                 ]);
 
             case 'next_number':

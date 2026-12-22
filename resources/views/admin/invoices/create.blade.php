@@ -799,9 +799,14 @@
     <div class="form-section-card">
         <div class="section-head" style="justify-content: space-between;">
             <div><i class="fa-solid fa-list-check"></i> 3. Line Items &amp; Charges</div>
-            <button type="button" class="btn-add-item" onclick="addItemRow()">
-                <i class="fa-solid fa-plus"></i> Add Item Row
-            </button>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn-add-item" style="background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.40);color:#6EE7B7;" onclick="openQuickItemTypeModal()">
+                    <i class="fa-solid fa-tags"></i> + Item Type Master
+                </button>
+                <button type="button" class="btn-add-item" onclick="addItemRow()">
+                    <i class="fa-solid fa-plus"></i> Add Item Row
+                </button>
+            </div>
         </div>
 
         <div style="overflow-x: auto;">
@@ -822,13 +827,12 @@
                 <tbody id="itemsBody">
                     <tr class="item-row" data-index="0">
                         <td>
-                            <select name="items[0][item_type]" class="f-control item-type">
-                                <option value="plot_unit">Plot / Unit</option>
-                                <option value="rent_month">Rent / Lease</option>
-                                <option value="labour_work">Labour Work</option>
-                                <option value="material">Material</option>
-                                <option value="service">Service Charge</option>
-                                <option value="custom" selected>Custom Item</option>
+                            <select name="items[0][item_type]" class="f-control item-type" onchange="onItemTypeChange(this)">
+                                @foreach($itemTypes as $it)
+                                    <option value="{{ $it->code }}" data-hsn="{{ $it->default_hsn_sac ?? '' }}" data-unit="{{ $it->default_unit ?? 'Nos' }}" {{ $it->code === 'custom' ? 'selected' : '' }}>
+                                        {{ $it->name }}
+                                    </option>
+                                @endforeach
                             </select>
                         </td>
                         <td>
@@ -1171,6 +1175,11 @@ function handleFirmChange(firmId) {
                     custEl.innerHTML = html;
                 }
             }
+
+            if (data.item_types && typeof syncAllItemTypeDropdowns === 'function') {
+                window.invoiceItemTypes = data.item_types;
+                syncAllItemTypeDropdowns();
+            }
         })
         .catch(err => console.error('Error updating firm data:', err));
 }
@@ -1183,13 +1192,8 @@ function addItemRow() {
 
     tr.innerHTML = `
         <td>
-            <select name="items[${rowIndex}][item_type]" class="f-control item-type">
-                <option value="plot_unit">Plot / Unit</option>
-                <option value="rent_month">Rent / Lease</option>
-                <option value="labour_work">Labour Work</option>
-                <option value="material">Material</option>
-                <option value="service">Service Charge</option>
-                <option value="custom" selected>Custom Item</option>
+            <select name="items[${rowIndex}][item_type]" class="f-control item-type" onchange="onItemTypeChange(this)">
+                ${buildItemTypeOptions('custom')}
             </select>
         </td>
         <td>
@@ -1436,4 +1440,5 @@ document.addEventListener('DOMContentLoaded', function() {
     calculateTotals();
 });
 </script>
+@include('admin.invoices._item_types_js', ['itemTypes' => $itemTypes])
 @endsection

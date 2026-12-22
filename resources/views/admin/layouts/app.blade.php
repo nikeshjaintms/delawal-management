@@ -3091,7 +3091,7 @@
 
         {{-- 6. Finance & Accounts --}}
         <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link submenu-toggle {{ (str_starts_with($currentRoute ?? '', 'invoices.') || str_starts_with($currentRoute ?? '', 'incomes.') || str_starts_with($currentRoute ?? '', 'receipts.') || str_starts_with($currentRoute ?? '', 'loans.') || str_starts_with($currentRoute ?? '', 'emi-schedules.') || $isGeneralExpenseActive) ? 'parent-active' : '' }}" data-label="6. Finance & Accounts">
+            <a href="javascript:void(0);" class="menu-link submenu-toggle {{ (str_starts_with($currentRoute ?? '', 'invoices.') || str_starts_with($currentRoute ?? '', 'invoice-item-types.') || str_starts_with($currentRoute ?? '', 'incomes.') || str_starts_with($currentRoute ?? '', 'receipts.') || str_starts_with($currentRoute ?? '', 'loans.') || str_starts_with($currentRoute ?? '', 'emi-schedules.') || $isGeneralExpenseActive) ? 'parent-active' : '' }}" data-label="6. Finance & Accounts">
                 <i class="fa-solid fa-calculator"></i><span>6. Finance & Accounts</span>
                 <i class="fa-solid fa-chevron-right submenu-arrow"></i>
             </a>
@@ -3099,6 +3099,11 @@
                 <li class="submenu-item">
                     <a href="{{ route('invoices.index') }}" class="submenu-link {{ str_starts_with($currentRoute ?? '', 'invoices.') ? 'active' : '' }}">
                         <i class="fa-solid fa-file-invoice-dollar" style="color: #60A5FA;"></i><span>Invoices &amp; Billing</span>
+                    </a>
+                </li>
+                <li class="submenu-item">
+                    <a href="{{ route('invoice-item-types.index') }}" class="submenu-link {{ str_starts_with($currentRoute ?? '', 'invoice-item-types.') ? 'active' : '' }}">
+                        <i class="fa-solid fa-tags" style="color: #34D399;"></i><span>Invoice Item Types</span>
                     </a>
                 </li>
                 @if($authUser->hasPermission('income_view'))

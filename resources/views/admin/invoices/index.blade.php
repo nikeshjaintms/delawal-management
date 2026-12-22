@@ -427,6 +427,9 @@
         <p>Generate, manage and track customer, rental, contractor, purchase and project invoices</p>
     </div>
     <div class="crud-header-actions" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="{{ route('invoice-item-types.index') }}" class="btn-pdf" style="background: rgba(16, 185, 129, 0.16) !important; color: #6EE7B7 !important; border: 1px solid rgba(16, 185, 129, 0.38) !important;">
+            <i class="fa-solid fa-tags"></i> Item Type Master
+        </a>
         <a href="{{ route('invoices.pdf', request()->query()) }}" target="_blank" class="btn-pdf">
             <i class="fa-solid fa-file-pdf"></i> Export PDF List
         </a>
